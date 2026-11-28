@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:piantala/data/repositories/auth_repository_impl.dart';
 import 'package:piantala/data/services/fcm_service.dart';
 import 'package:piantala/domain/entities/user_entity.dart';
@@ -9,7 +8,7 @@ part 'auth_providers.g.dart';
 
 @Riverpod(keepAlive: true)
 IAuthRepository authRepository(AuthRepositoryRef ref) {
-  return AuthRepositoryImpl(firestore: FirebaseFirestore.instance);
+  return AuthRepositoryImpl();
 }
 
 @Riverpod(keepAlive: true)

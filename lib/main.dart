@@ -18,6 +18,7 @@ Future<void> main() async {
   // 1. Inizializza Firebase
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
+    
   );
 
   // 1.b Inizializza Firebase App Check (DebugProvider in debug, PlayIntegrity in release)

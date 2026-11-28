@@ -5,7 +5,7 @@ import 'package:piantala/core/theme/app_colors.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/l10n/app_localizations.dart';
 import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
-import 'package:piantala/presentation/screens/profile/widgets/profile_corkboard_painters.dart';
+import 'package:piantala/presentation/screens/profile/widgets/permission_status_disc.dart';
 import 'package:piantala/presentation/widgets/common/hanging_tag.dart';
 import 'package:piantala/presentation/widgets/common/paper_dialog.dart';
 import 'package:piantala/presentation/widgets/common/paper_dialog_scaffold.dart';
@@ -578,6 +578,175 @@ Future<void> showAccountDialog({
       );
     },
   );
+}
+
+Future<String?> showAvatarDialog({
+  required BuildContext context,
+  required String? initialAvatarId,
+}) {
+  return showPaperDialog<String>(
+    context: context,
+    builder: (dialogContext) => _AvatarDialog(initialAvatarId: initialAvatarId),
+  );
+}
+
+class _AvatarDialog extends StatefulWidget {
+  const _AvatarDialog({required this.initialAvatarId});
+
+  final String? initialAvatarId;
+
+  @override
+  State<_AvatarDialog> createState() => _AvatarDialogState();
+}
+
+class _AvatarDialogState extends State<_AvatarDialog> {
+  static const _availableAvatars = [
+    'boy',
+    'girl',
+    'frog',
+    'mago',
+    'gatto',
+    'cactus',
+  ];
+
+  late String? _selected;
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = widget.initialAvatarId;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = context.piantala;
+
+    final previewAsset = _selected != null && _selected!.isNotEmpty
+        ? 'assets/avatars/avatar_$_selected.png'
+        : 'assets/avatars/default_avatar.png';
+
+    return PaperDialogScaffold(
+      title: l10n.profileAvatarDialogTitle,
+      shrinkWrap: true,
+      actions: [
+        HangingTag(
+          label: l10n.commonCancel,
+          variant: HangingTagVariant.secondary,
+          mirrored: true,
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        HangingTag(
+          label: l10n.commonSave,
+          onPressed: () => Navigator.of(context).pop(_selected),
+        ),
+      ],
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: AppSpacing.sm),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              mainAxisSpacing: ProfileMetrics.avatarGridSpacing,
+              crossAxisSpacing: ProfileMetrics.avatarGridSpacing,
+              childAspectRatio: 1,
+            ),
+            itemCount: _availableAvatars.length,
+            itemBuilder: (context, index) {
+              final id = _availableAvatars[index];
+              final isSelected = _selected == id;
+              final assetPath = 'assets/avatars/avatar_$id.png';
+
+              return InkWell(
+                onTap: () => setState(() => _selected = id),
+                borderRadius: BorderRadius.circular(ProfileMetrics.avatarItemRadius),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: theme.cream,
+                    borderRadius: BorderRadius.circular(ProfileMetrics.avatarItemRadius),
+                    border: Border.all(
+                      color: isSelected
+                          ? theme.deepGreen
+                          : theme.ink.withValues(alpha: ProfileMetrics.dividerOpacity),
+                      width: isSelected
+                          ? ProfileMetrics.avatarItemBorderWidth
+                          : AppStroke.hairline,
+                    ),
+                  ),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(AppSpacing.xs),
+                        child: Image.asset(
+                          assetPath,
+                        ),
+                      ),
+                      if (isSelected)
+                        Positioned(
+                          top: AppSpacing.xs,
+                          right: AppSpacing.xs,
+                          child: Icon(
+                            Icons.check_circle,
+                            size: ProfileMetrics.avatarCheckSize,
+                            color: theme.deepGreen,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            l10n.profileAvatarPreviewLabel,
+            style: theme.label.copyWith(color: theme.softInk),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Container(
+            height: ProfileMetrics.avatarPreviewHeight,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            decoration: BoxDecoration(
+              color: theme.cream,
+              borderRadius: BorderRadius.circular(ProfileMetrics.avatarItemRadius),
+              border: Border.all(
+                color: theme.ink.withValues(alpha: ProfileMetrics.dividerOpacity),
+              ),
+            ),
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(ProfileMetrics.avatarItemRadius),
+                  child: SizedBox(
+                    width: ProfileMetrics.avatarPreviewImageSize,
+                    height: ProfileMetrics.avatarPreviewImageSize,
+                    child: Image.asset(
+                      previewAsset,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Text(
+                    l10n.profilePolaroidDefaultName,
+                    style: theme.body.copyWith(
+                      color: theme.ink,
+                      fontSize: ProfileMetrics.avatarPreviewFontSize,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 Future<bool?> showDeleteAccountConfirmDialog({

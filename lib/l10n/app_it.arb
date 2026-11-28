@@ -214,30 +214,9 @@
       }
     }
   },
-  "settingsScreenTitle": "Impostazioni",
   "settingsLogout": "Esci dall'account",
-  "settingsSectionGeneral": "Generale",
   "settingsLanguageTitle": "Lingua",
-  "settingsLanguageSubtitle": "Scegli la lingua dell'app",
-  "settingsLanguageItalian": "Italiano",
-  "settingsLanguageEnglish": "Inglese",
-  "settingsSectionNotifications": "Notifiche",
-  "settingsSectionAbout": "Informazioni",
-  "settingsNotifPermissionTitle": "Permesso Notifiche",
-  "settingsNotifPermissionSubtitle": "Concedi il permesso per ricevere avvisi sulle piante che necessitano attenzione.",
-  "settingsNotifPermissionButton": "Richiedi Permesso",
-  "settingsNotifPermissionGranted": "✅ Permesso concesso!",
-  "settingsNotifPermissionDenied": "❌ Permesso negato.",
   "settingsReminderTitle": "Orario promemoria mattutino",
-  "settingsReminderSubtitle": "Ogni mattina alle {time}",
-  "@settingsReminderSubtitle": {
-    "placeholders": {
-      "time": {
-        "type": "String",
-        "example": "08:00"
-      }
-    }
-  },
   "settingsReminderUpdated": "⏰ Promemoria aggiornato: {time}",
   "@settingsReminderUpdated": {
     "placeholders": {
@@ -247,15 +226,11 @@
       }
     }
   },
-  "settingsReminderPickerHelpText": "Scegli orario promemoria",
   "settingsAboutVersion": "Versione",
   "settingsAboutVersionNumber": "0.1.0",
-  "settingsAboutDataSource": "Dati specie",
-  "settingsAboutDataSourceSubtitle": "Forniti da Open Plantbook API",
   "navHome": "Mensola",
   "navRooms": "Stanze",
   "navEncyclopedia": "Enciclopedia",
-  "navSettings": "Impostazioni",
   "navProfile": "Profilo",
   "navNewPlant": "nuova pianta",
   "navNewRoom": "nuova stanza",
@@ -293,15 +268,11 @@
   "@settingsDeleteAccountConfirm": {
     "description": "Etichetta cartellino conferma eliminazione account"
   },
-  "settingsDeleteAccountRecentLoginError": "Per sicurezza, effettua nuovamente il login prima di eliminare il profilo.",
-  "@settingsDeleteAccountRecentLoginError": {
-    "description": "Errore quando il login e troppo vecchio"
-  },
   "profilePolaroidDefaultName": "Il tuo nome",
   "profileEditNameTitle": "Il tuo nome",
   "profileEditNameLabel": "NOME",
-  "profileAvatarUpdated": "Foto profilo aggiornata",
-  "profileAvatarUpdateError": "Impossibile aggiornare la foto profilo",
+  "profileAvatarDialogTitle": "Il tuo avatar",
+  "profileAvatarPreviewLabel": "Così ti vedono",
   "profileReminderPostItTitle": "Promemoria\nmattutino",
   "profileReminderEveryMorning": "Ogni mattina",
   "profileLanguageDialogSubtitle": "Cambia subito la lingua dell'app.",

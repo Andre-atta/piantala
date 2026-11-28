@@ -364,55 +364,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get settingsScreenTitle => 'Impostazioni';
-
-  @override
   String get settingsLogout => 'Esci dall\'account';
-
-  @override
-  String get settingsSectionGeneral => 'Generale';
 
   @override
   String get settingsLanguageTitle => 'Lingua';
 
   @override
-  String get settingsLanguageSubtitle => 'Scegli la lingua dell\'app';
-
-  @override
-  String get settingsLanguageItalian => 'Italiano';
-
-  @override
-  String get settingsLanguageEnglish => 'Inglese';
-
-  @override
-  String get settingsSectionNotifications => 'Notifiche';
-
-  @override
-  String get settingsSectionAbout => 'Informazioni';
-
-  @override
-  String get settingsNotifPermissionTitle => 'Permesso Notifiche';
-
-  @override
-  String get settingsNotifPermissionSubtitle =>
-      'Concedi il permesso per ricevere avvisi sulle piante che necessitano attenzione.';
-
-  @override
-  String get settingsNotifPermissionButton => 'Richiedi Permesso';
-
-  @override
-  String get settingsNotifPermissionGranted => '✅ Permesso concesso!';
-
-  @override
-  String get settingsNotifPermissionDenied => '❌ Permesso negato.';
-
-  @override
   String get settingsReminderTitle => 'Orario promemoria mattutino';
-
-  @override
-  String settingsReminderSubtitle(String time) {
-    return 'Ogni mattina alle $time';
-  }
 
   @override
   String settingsReminderUpdated(String time) {
@@ -420,19 +378,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get settingsReminderPickerHelpText => 'Scegli orario promemoria';
-
-  @override
   String get settingsAboutVersion => 'Versione';
 
   @override
   String get settingsAboutVersionNumber => '0.1.0';
-
-  @override
-  String get settingsAboutDataSource => 'Dati specie';
-
-  @override
-  String get settingsAboutDataSourceSubtitle => 'Forniti da Open Plantbook API';
 
   @override
   String get navHome => 'Mensola';
@@ -442,9 +391,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get navEncyclopedia => 'Enciclopedia';
-
-  @override
-  String get navSettings => 'Impostazioni';
 
   @override
   String get navProfile => 'Profilo';
@@ -524,10 +470,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsDeleteAccountConfirm => 'Elimina definitivamente';
 
   @override
-  String get settingsDeleteAccountRecentLoginError =>
-      'Per sicurezza, effettua nuovamente il login prima di eliminare il profilo.';
-
-  @override
   String get profilePolaroidDefaultName => 'Il tuo nome';
 
   @override
@@ -537,11 +479,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profileEditNameLabel => 'NOME';
 
   @override
-  String get profileAvatarUpdated => 'Foto profilo aggiornata';
+  String get profileAvatarDialogTitle => 'Il tuo avatar';
 
   @override
-  String get profileAvatarUpdateError =>
-      'Impossibile aggiornare la foto profilo';
+  String get profileAvatarPreviewLabel => 'Così ti vedono';
 
   @override
   String get profileReminderPostItTitle => 'Promemoria\nmattutino';
