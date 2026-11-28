@@ -27,7 +27,7 @@ class SettingsScreen extends ConsumerStatefulWidget {
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen>
     with WidgetsBindingObserver {
-  static const _defaultAvatarAsset = 'assets/avatars/default_avatar.png';
+  static const _defaultAvatarAsset = 'assets/avatars/avatar_frog.png';
 
   bool _notificationsGranted = false;
   bool _cameraGranted = false;

@@ -47,17 +47,66 @@ class _WallPainter extends CustomPainter {
       );
 
     final random = math.Random(7);
+
+    // Macchie morbide d'intonaco: zone più chiare e più scure.
+    for (var i = 0; i < ProfileMetrics.wallBlotchCount; i++) {
+      final at = Offset(
+        random.nextDouble() * size.width,
+        random.nextDouble() * size.height,
+      );
+      final radius = 30 + random.nextDouble() * 70;
+      canvas.drawCircle(
+        at,
+        radius,
+        Paint()
+          ..color = (i.isEven ? ProfilePalette.wallLight : ProfilePalette.wallShade)
+              .withValues(alpha: i.isEven ? 0.22 : 0.10)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.6),
+      );
+    }
+
+    // Passate di spatola: tratti lunghi e leggeri, quasi orizzontali.
+    for (var i = 0; i < ProfileMetrics.wallStrokeCount; i++) {
+      final start = Offset(
+        random.nextDouble() * size.width,
+        random.nextDouble() * size.height,
+      );
+      final length = 40 + random.nextDouble() * 90;
+      final bend = (random.nextDouble() - 0.5) * 14;
+      final path = Path()
+        ..moveTo(start.dx, start.dy)
+        ..quadraticBezierTo(
+          start.dx + length / 2,
+          start.dy + bend,
+          start.dx + length,
+          start.dy + bend / 3,
+        );
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = (i.isEven ? ProfilePalette.wallLight : ProfilePalette.wallShade)
+              .withValues(alpha: i.isEven ? 0.35 : 0.12)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1 + random.nextDouble() * 2.2
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+
+    // Grana fine.
     final light = Paint()
-      ..color = ProfilePalette.wallLight.withValues(alpha: 0.5);
+      ..color = ProfilePalette.wallLight.withValues(alpha: 0.6);
     final dark = Paint()
-      ..color = ProfilePalette.wallShade.withValues(alpha: 0.16);
+      ..color = ProfilePalette.wallShade.withValues(alpha: 0.22);
     for (var i = 0; i < ProfileMetrics.wallGrainCount; i++) {
       final at = Offset(
         random.nextDouble() * size.width,
         random.nextDouble() * size.height,
       );
-      canvas.drawCircle(at, 0.5 + random.nextDouble() * 0.9,
-          i.isEven ? light : dark);
+      canvas.drawCircle(
+        at,
+        0.5 + random.nextDouble() * 1.1,
+        i.isEven ? light : dark,
+      );
     }
 
     canvas.drawRect(

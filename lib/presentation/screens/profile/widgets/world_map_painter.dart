@@ -1,18 +1,7 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
 import 'package:piantala/presentation/screens/profile/profile_palette.dart';
 import 'package:piantala/presentation/screens/profile/widgets/paper_depth.dart';
-
-class _Landmass {
-  const _Landmass(this.center, this.width, this.height, this.seed);
-
-  final Offset center;
-  final double width;
-  final double height;
-  final int seed;
-}
 
 /// Mappa invecchiata: carta con alone, pieghe, righello, sentieri, isole,
 /// rosa dei venti, percorso puntinato e due spille agli angoli.
@@ -33,15 +22,56 @@ class WorldMapPainter extends CustomPainter {
   final Color rightPinColor;
   final Color highlightColor;
 
-  static const _landmasses = [
-    _Landmass(Offset(71, 49), 80, 40, 1),
-    _Landmass(Offset(120, 30), 27, 15, 2),
-    _Landmass(Offset(95, 115), 32, 64, 3),
-    _Landmass(Offset(174, 53), 36, 26, 4),
-    _Landmass(Offset(190, 104), 46, 64, 5),
-    _Landmass(Offset(153, 141), 24, 16, 6),
-    _Landmass(Offset(252, 46), 68, 26, 7),
-    _Landmass(Offset(288, 133), 48, 26, 8),
+  /// Continenti a spigoli (coordinate della mappa 326 x 180).
+  static const List<List<Offset>> _landmasses = [
+    // Nord America
+    [
+      Offset(31, 36), Offset(44, 30), Offset(62, 31), Offset(76, 26),
+      Offset(96, 32), Offset(108, 40), Offset(100, 48), Offset(104, 56),
+      Offset(92, 62), Offset(86, 71), Offset(78, 63), Offset(70, 67),
+      Offset(62, 58), Offset(52, 61), Offset(46, 52), Offset(36, 48),
+    ],
+    // Groenlandia
+    [
+      Offset(107, 24), Offset(120, 19), Offset(134, 23), Offset(131, 32),
+      Offset(124, 41), Offset(116, 38), Offset(110, 32),
+    ],
+    // Sud America
+    [
+      Offset(84, 84), Offset(96, 82), Offset(108, 90), Offset(112, 100),
+      Offset(104, 112), Offset(102, 124), Offset(98, 136), Offset(94, 148),
+      Offset(90, 138), Offset(88, 122), Offset(82, 108), Offset(80, 94),
+    ],
+    // Europa
+    [
+      Offset(156, 46), Offset(166, 40), Offset(178, 39), Offset(190, 44),
+      Offset(193, 52), Offset(184, 58), Offset(187, 66), Offset(176, 67),
+      Offset(172, 60), Offset(164, 65), Offset(158, 58),
+    ],
+    // Africa
+    [
+      Offset(170, 82), Offset(184, 77), Offset(198, 80), Offset(210, 88),
+      Offset(215, 98), Offset(208, 106), Offset(210, 116), Offset(202, 128),
+      Offset(196, 137), Offset(188, 134), Offset(184, 122), Offset(178, 108),
+      Offset(170, 96),
+    ],
+    // Isola
+    [
+      Offset(141, 136), Offset(150, 132), Offset(160, 135), Offset(166, 142),
+      Offset(158, 149), Offset(147, 148),
+    ],
+    // Asia
+    [
+      Offset(218, 40), Offset(234, 31), Offset(256, 27), Offset(280, 29),
+      Offset(298, 36), Offset(305, 46), Offset(294, 53), Offset(284, 59),
+      Offset(270, 56), Offset(262, 63), Offset(252, 56), Offset(240, 61),
+      Offset(228, 54), Offset(220, 48),
+    ],
+    // Australia
+    [
+      Offset(265, 126), Offset(278, 119), Offset(292, 122), Offset(306, 128),
+      Offset(311, 138), Offset(300, 147), Offset(284, 148), Offset(272, 142),
+    ],
   ];
 
   @override
@@ -169,14 +199,14 @@ class WorldMapPainter extends CustomPainter {
       ..color = ProfilePalette.landHalo.withValues(alpha: 0.5)
       ..strokeWidth = 4.5
       ..style = PaintingStyle.stroke
-      ..strokeJoin = StrokeJoin.round;
+      ..strokeJoin = StrokeJoin.miter;
     final outline = Paint()
       ..color = outlineColor
       ..strokeWidth = 1.3
       ..style = PaintingStyle.stroke
-      ..strokeJoin = StrokeJoin.round;
+      ..strokeJoin = StrokeJoin.miter;
     for (final land in _landmasses) {
-      final path = _blobPath(land);
+      final path = _polygon(land);
       canvas
         ..drawPath(path, halo)
         ..drawPath(path, fill)
@@ -184,30 +214,10 @@ class WorldMapPainter extends CustomPainter {
     }
   }
 
-  Path _blobPath(_Landmass land) {
-    final random = math.Random(land.seed);
-    const count = 8;
-    final points = <Offset>[
-      for (var i = 0; i < count; i++)
-        Offset(
-          land.center.dx +
-              math.cos(2 * math.pi * i / count) *
-                  land.width /
-                  2 *
-                  (0.82 + random.nextDouble() * 0.3),
-          land.center.dy +
-              math.sin(2 * math.pi * i / count) *
-                  land.height /
-                  2 *
-                  (0.82 + random.nextDouble() * 0.3),
-        ),
-    ];
-    Offset mid(Offset a, Offset b) => Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
-    final start = mid(points[count - 1], points[0]);
-    final path = Path()..moveTo(start.dx, start.dy);
-    for (var i = 0; i < count; i++) {
-      final end = mid(points[i], points[(i + 1) % count]);
-      path.quadraticBezierTo(points[i].dx, points[i].dy, end.dx, end.dy);
+  Path _polygon(List<Offset> points) {
+    final path = Path()..moveTo(points.first.dx, points.first.dy);
+    for (final point in points.skip(1)) {
+      path.lineTo(point.dx, point.dy);
     }
     return path..close();
   }

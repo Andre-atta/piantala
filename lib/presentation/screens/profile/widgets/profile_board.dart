@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/l10n/app_localizations.dart';
@@ -13,8 +15,8 @@ import 'package:piantala/presentation/screens/profile/widgets/reminder_post_it.d
 import 'package:piantala/presentation/screens/profile/widgets/version_hanging_tag.dart';
 
 /// La Bacheca: filo, cornice, sughero e gli oggetti appuntati.
-/// Si disegna alle misure del design (390 x 732) e si scala per entrare
-/// per intero nello spazio disponibile (niente scroll).
+/// Si disegna in larghezza 390 e altezza variabile (700-780, secondo lo
+/// schermo); le righe di oggetti si distribuiscono sullo spazio. Niente scroll.
 class ProfileBoard extends StatelessWidget {
   const ProfileBoard({
     required this.displayName,
@@ -76,6 +78,12 @@ class ProfileBoard extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        final boardHeight = (constraints.maxHeight *
+                ProfileMetrics.boardWidth /
+                constraints.maxWidth)
+            .clamp(ProfileMetrics.minBoardHeight, ProfileMetrics.maxBoardHeight)
+            .toDouble();
+        final y = _RowTops.compute(boardHeight);
         return SizedBox(
           width: constraints.maxWidth,
           height: constraints.maxHeight,
@@ -86,7 +94,7 @@ class ProfileBoard extends StatelessWidget {
               maxScaleFactor: ProfileMetrics.maxTextScale,
               child: SizedBox(
                 width: ProfileMetrics.boardWidth,
-                height: ProfileMetrics.boardHeight,
+                height: boardHeight,
                 child: Stack(
                   clipBehavior: Clip.none,
                   children: [
@@ -94,19 +102,19 @@ class ProfileBoard extends StatelessWidget {
                       left: ProfileMetrics.frameLeft,
                       top: ProfileMetrics.frameTop,
                       width: ProfileMetrics.frameWidth,
-                      height: ProfileMetrics.frameHeight,
+                      height: y.frameHeight,
                       child: RepaintBoundary(
                         child: CustomPaint(
                           painter: CorkboardFramePainter(inkColor: theme.ink),
                         ),
                       ),
                     ),
-                    const Positioned(
+                    Positioned(
                       left: ProfileMetrics.corkLeft,
                       top: ProfileMetrics.corkTop,
                       width: ProfileMetrics.corkWidth,
-                      height: ProfileMetrics.corkHeight,
-                      child: RepaintBoundary(
+                      height: y.corkHeight,
+                      child: const RepaintBoundary(
                         child: CustomPaint(
                           painter: CorkboardSurfacePainter(),
                         ),
@@ -117,7 +125,7 @@ class ProfileBoard extends StatelessWidget {
                     ),
                     _placed(
                       left: ProfileMetrics.polaroidLeft,
-                      top: ProfileMetrics.polaroidTop,
+                      top: y.polaroid,
                       width: ProfileMetrics.polaroidWidth,
                       height: ProfileMetrics.polaroidHeight,
                       rotation: ProfileMetrics.polaroidRotation,
@@ -132,7 +140,7 @@ class ProfileBoard extends StatelessWidget {
                     ),
                     _placed(
                       left: ProfileMetrics.postItLeft,
-                      top: ProfileMetrics.postItTop,
+                      top: y.postIt,
                       width: ProfileMetrics.postItSize,
                       height: ProfileMetrics.postItSize,
                       rotation: ProfileMetrics.postItRotation,
@@ -145,7 +153,7 @@ class ProfileBoard extends StatelessWidget {
                     ),
                     _placed(
                       left: ProfileMetrics.mapLeft,
-                      top: ProfileMetrics.mapTop,
+                      top: y.map,
                       width: ProfileMetrics.mapWidth,
                       height: ProfileMetrics.mapHeight,
                       rotation: ProfileMetrics.mapRotation,
@@ -156,7 +164,7 @@ class ProfileBoard extends StatelessWidget {
                     ),
                     _placed(
                       left: ProfileMetrics.permissionsLeft,
-                      top: ProfileMetrics.permissionsTop,
+                      top: y.permissions,
                       width: ProfileMetrics.permissionsWidth,
                       height: ProfileMetrics.permissionsHeight,
                       rotation: ProfileMetrics.permissionsRotation,
@@ -168,7 +176,7 @@ class ProfileBoard extends StatelessWidget {
                     ),
                     _placed(
                       left: ProfileMetrics.versionLeft,
-                      top: ProfileMetrics.versionTop,
+                      top: y.version,
                       width: ProfileMetrics.versionWidth,
                       height: ProfileMetrics.versionHeight,
                       rotation: ProfileMetrics.versionRotation,
@@ -179,7 +187,7 @@ class ProfileBoard extends StatelessWidget {
                     ),
                     _placed(
                       left: ProfileMetrics.accountLeft,
-                      top: ProfileMetrics.accountTop,
+                      top: y.account,
                       width: ProfileMetrics.accountWidth,
                       height: ProfileMetrics.accountHeight,
                       rotation: ProfileMetrics.accountRotation,
@@ -198,4 +206,58 @@ class ProfileBoard extends StatelessWidget {
       },
     );
   }
+}
+
+/// Posizioni verticali (in coordinate di design) per una data altezza.
+class _RowTops {
+  const _RowTops({
+    required this.frameHeight,
+    required this.corkHeight,
+    required this.polaroid,
+    required this.postIt,
+    required this.map,
+    required this.permissions,
+    required this.version,
+    required this.account,
+  });
+
+  factory _RowTops.compute(double boardHeight) {
+    final frameHeight = boardHeight -
+        ProfileMetrics.frameTop -
+        ProfileMetrics.boardBottomMargin;
+    final corkHeight = frameHeight - 2 * ProfileMetrics.frameBevel;
+    final start = ProfileMetrics.corkTop + ProfileMetrics.corkContentTopInset;
+    final end = ProfileMetrics.corkTop +
+        corkHeight +
+        ProfileMetrics.accountOverhang;
+    const rows = ProfileMetrics.polaroidHeight +
+        ProfileMetrics.mapHeight +
+        ProfileMetrics.permissionsHeight +
+        ProfileMetrics.accountHeight;
+    final gap = math.max(
+      ProfileMetrics.rowGapMin,
+      (end - start - rows) / 3,
+    );
+    final map = start + ProfileMetrics.polaroidHeight + gap;
+    final permissions = map + ProfileMetrics.mapHeight + gap;
+    return _RowTops(
+      frameHeight: frameHeight,
+      corkHeight: corkHeight,
+      polaroid: start,
+      postIt: start + ProfileMetrics.postItTopOffset,
+      map: map,
+      permissions: permissions,
+      version: permissions + ProfileMetrics.versionTopOffset,
+      account: permissions + ProfileMetrics.permissionsHeight + gap,
+    );
+  }
+
+  final double frameHeight;
+  final double corkHeight;
+  final double polaroid;
+  final double postIt;
+  final double map;
+  final double permissions;
+  final double version;
+  final double account;
 }

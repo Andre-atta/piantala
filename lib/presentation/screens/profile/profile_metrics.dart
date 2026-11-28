@@ -18,12 +18,22 @@ abstract class ProfileMetrics {
   static const double degreesToRadians = math.pi / 180;
 
   static const double boardWidth = 390;
-  static const double boardHeight = 732;
+  /// Altezza del design: si adatta allo schermo tra questi due valori.
+  static const double minBoardHeight = 700;
+  static const double maxBoardHeight = 780;
+  static const double boardBottomMargin = 8;
+  static const double corkContentTopInset = 22;
+  static const double accountOverhang = 6;
+  static const double rowGapMin = 2;
+  static const double postItTopOffset = 4;
+  static const double versionTopOffset = 6;
   static const double maxTextScale = 1.15;
 
   /// Spazio in basso occupato dalla barra di navigazione (px logici).
-  static const double navigationReserve = 96;
-  static const int wallGrainCount = 900;
+  static const double navigationReserve = 12;
+  static const int wallGrainCount = 1600;
+  static const int wallBlotchCount = 36;
+  static const int wallStrokeCount = 90;
 
   static const Offset wireLeft = Offset(52, 82);
   static const Offset wireLeftControlA = Offset(90, 60);
@@ -42,10 +52,9 @@ abstract class ProfileMetrics {
   static const double nailRadius = 5;
   static const double ringRadius = 5;
 
-  static const double frameLeft = 6;
+  static const double frameLeft = 4;
   static const double frameTop = 68;
-  static const double frameWidth = 366;
-  static const double frameHeight = 664;
+  static const double frameWidth = 382;
   static const double frameRadius = 18;
   static const double frameBevel = 15;
   static const double frameOutlineWidth = 1.4;
@@ -57,10 +66,9 @@ abstract class ProfileMetrics {
     PaperShadowLayer(7, 11, 0.10, 12),
   ];
 
-  static const double corkLeft = 21;
+  static const double corkLeft = 19;
   static const double corkTop = 83;
-  static const double corkWidth = 336;
-  static const double corkHeight = 634;
+  static const double corkWidth = 352;
   static const double corkRadius = 6;
   static const int corkSeed = 7;
   static const int corkSpeckCount = 520;
@@ -79,8 +87,7 @@ abstract class ProfileMetrics {
   static const double pinRadius = 7;
   static const double pinBoxFactor = 3.2;
 
-  static const double polaroidLeft = 43;
-  static const double polaroidTop = 109;
+  static const double polaroidLeft = 38;
   static const double polaroidWidth = 146;
   static const double polaroidHeight = 166;
   static const double polaroidRotation = -4;
@@ -98,8 +105,7 @@ abstract class ProfileMetrics {
   static const int avatarMaxDimensionPx = 512;
   static const int avatarImageQuality = 85;
 
-  static const double postItLeft = 203;
-  static const double postItTop = 113;
+  static const double postItLeft = 204;
   static const double postItSize = 148;
   static const double postItRotation = 3;
   static const double postItFold = 34;
@@ -110,8 +116,7 @@ abstract class ProfileMetrics {
   static const double postItPinCenterY = 8;
   static const double postItGap = 6;
 
-  static const double mapLeft = 33;
-  static const double mapTop = 293;
+  static const double mapLeft = 32;
   static const double mapWidth = 326;
   static const double mapHeight = 180;
   static const double mapRotation = -1;
@@ -127,8 +132,7 @@ abstract class ProfileMetrics {
   static const double mapPillGap = 5;
   static const double chevronSize = 16;
 
-  static const double permissionsLeft = 39;
-  static const double permissionsTop = 491;
+  static const double permissionsLeft = 36;
   static const double permissionsWidth = 208;
   static const double permissionsHeight = 178;
   static const double permissionsRotation = 1;
@@ -146,8 +150,7 @@ abstract class ProfileMetrics {
   static const double permissionsLabelFontSize = 12;
   static const double permissionsStatusFontSize = 11;
 
-  static const double versionLeft = 270;
-  static const double versionTop = 497;
+  static const double versionLeft = 274;
   static const double versionWidth = 82;
   static const double versionHeight = 98;
   static const double versionRotation = -3;
@@ -162,9 +165,8 @@ abstract class ProfileMetrics {
   static const double versionTitleFontSize = 11;
   static const double versionNumberFontSize = 16;
 
-  static const double accountLeft = 39;
-  static const double accountTop = 679;
-  static const double accountWidth = 214;
+  static const double accountLeft = 45;
+  static const double accountWidth = 300;
   static const double accountHeight = 44;
   static const double accountRotation = -0.6;
   static const double accountPaddingH = 12;

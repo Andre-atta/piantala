@@ -624,7 +624,7 @@ class _AvatarDialogState extends State<_AvatarDialog> {
 
     final previewAsset = _selected != null && _selected!.isNotEmpty
         ? 'assets/avatars/avatar_$_selected.png'
-        : 'assets/avatars/default_avatar.png';
+        : 'assets/avatars/avatar_frog.png';
 
     return PaperDialogScaffold(
       title: l10n.profileAvatarDialogTitle,
