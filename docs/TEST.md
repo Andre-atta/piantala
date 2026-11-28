@@ -6,25 +6,25 @@ Come si compila: nella colonna **Esito** metti ✅ (ok), ❌ (non va) o ⚠️ (
 
 Prima di cominciare: build di debug o release installata sul telefono, versione e commit scritti qui sotto.
 
-| Data       | Build (debug/release) | Commit | Telefono / Android |
-|------------|---|---|--------------------|
-| 28/11/2026 | | | Samsung s25plus    |
+| Data       | Build (debug/release) | Commit   | Telefono / Android |
+|------------|-----------------------|----------|--------------------|
+| 28/11/2026 | 0.1.0 | 4bae6713 | Samsung s25plus    |
 
 ---
 
 ## A — Account
 
-| ID | Cosa provare | Atteso | Data | Esito | Note |
-|---|---|---|-|---|---|
-| A-01 | Registrati con email e password (account nuovo) | Entri nell'app; nome = quello scritto | 28/11/2026 |✅| |
-| A-02 | Esci e rientra con email e password | Rientri; piante e stanze ci sono ancora || | |
-| A-03 | Entra con Google (account mai usato) | Entri; nome e foto di Google | | | |
-| A-04 | Dopo A-01, esci ed entra con Google usando LA STESSA email | Annota cosa succede (unione degli account? errore? due utenti?) | | | |
-| A-05 | Controlla su Firebase Console → Authentication gli utenti creati in A-01 e A-03 | Stessa forma: un utente ciascuno | | | |
-| A-06 | Controlla Firestore: dopo la sola registrazione NON c'è `users/{uid}` scritto dalla registrazione (può comparire dopo, con il token FCM) | Nessun campo `email`/`displayName` in `users/{uid}` | | | |
-| A-07 | «Ho dimenticato la password» con un'email esistente e con una inesistente | Stesso messaggio neutro in entrambi i casi | | | |
-| A-08 | Password sbagliata, poi email inesistente | Stesso messaggio neutro | | | |
-| A-09 | Esci con l'app offline (modalità aereo) | Esci comunque entro pochi secondi | | | |
+| ID | Cosa provare | Atteso | Data        | Esito | Note                                                                      |
+|---|---|---|-------------|-------|---------------------------------------------------------------------------|
+| A-01 | Registrati con email e password (account nuovo) | Entri nell'app; nome = quello scritto | 28/11/2026  | ✅     |                                                                           |
+| A-02 | Esci e rientra con email e password | Rientri; piante e stanze ci sono ancora | 28/11/2026  | ✅     |                                                                           |
+| A-03 | Entra con Google (account mai usato) | Entri; nome e foto di Google | 28/11/2026  | ✅     |                                                                           |
+| A-04 | Dopo A-01, esci ed entra con Google usando LA STESSA email | Annota cosa succede (unione degli account? errore? due utenti?) | 28/11/2026  | ✅     | viene detto che la mail è già in uso e non lascia creare un nuovo account |
+| A-05 | Controlla su Firebase Console → Authentication gli utenti creati in A-01 e A-03 | Stessa forma: un utente ciascuno | 28/11/2026  | ✅     |                                                                           |
+| A-06 | Controlla Firestore: dopo la sola registrazione NON c'è `users/{uid}` scritto dalla registrazione (può comparire dopo, con il token FCM) | Nessun campo `email`/`displayName` in `users/{uid}` | 28/11/2026  | ✅     |                                                                           |
+| A-07 | «Ho dimenticato la password» con un'email esistente e con una inesistente | Stesso messaggio neutro in entrambi i casi | 28/11/2026  | ✅     |                                                                           |
+| A-08 | Password sbagliata, poi email inesistente | Stesso messaggio neutro | 28/11/2026  | ✅     |                                                                           |
+| A-09 | Esci con l'app offline (modalità aereo) | Esci comunque entro pochi secondi | 28/11/2026  | ✅     |                                                                           |
 
 ## P — Piante
 

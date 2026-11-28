@@ -6,9 +6,27 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Regole utente standard
-    match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+    // Documento profilo/preferenze utente
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // In creazione il client può al massimo impostare tier = 'free' (o ometterlo)
+      allow create: if request.auth != null
+          && request.auth.uid == userId
+          && (!('tier' in request.resource.data) || request.resource.data.tier == 'free');
+
+      // In aggiornamento il campo 'tier' non può essere aggiunto, modificato né rimosso dal client
+      allow update: if request.auth != null
+          && request.auth.uid == userId
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['tier']);
+
+      // Eliminazione account gestita esclusivamente dalla Cloud Function deleteMyAccount
+      allow delete: if false;
+
+      // Sottocollezioni utente (rooms, plants, ecc.)
+      match /{document=**} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
     }
   }
 }

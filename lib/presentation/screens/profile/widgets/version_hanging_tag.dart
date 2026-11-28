@@ -1,27 +1,28 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
+import 'package:piantala/domain/entities/user_entity.dart';
+import 'package:piantala/presentation/providers/user_tier_providers.dart';
 import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
 import 'package:piantala/presentation/screens/profile/widgets/paper_depth.dart';
 import 'package:piantala/presentation/screens/profile/widgets/tactile_pin_dot.dart';
 
 /// Etichetta «Versione» appesa a una spilla con un filo.
-class VersionHangingTag extends StatelessWidget {
+class VersionHangingTag extends ConsumerWidget {
   const VersionHangingTag({
     required this.title,
     required this.version,
-    this.isPro = false,
     super.key,
   });
 
   final String title;
   final String version;
 
-  /// Con il livello pro compare una fogliolina dopo il numero (verifica beta).
-  final bool isPro;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = context.piantala;
+    final isPro = ref.watch(userTierProvider).valueOrNull == UserTier.pro;
     const pinSide = ProfileMetrics.pinRadius * ProfileMetrics.pinBoxFactor;
 
     return Semantics(
