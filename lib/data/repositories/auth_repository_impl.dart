@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -16,18 +15,15 @@ class AuthRepositoryImpl implements IAuthRepository {
   AuthRepositoryImpl({
     FirebaseAuth? firebaseAuth,
     GoogleSignIn? googleSignIn,
-    FirebaseFirestore? firestore,
     FirebaseFunctions? functions,
     Isar? isar,
   })  : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance,
         _googleSignIn = googleSignIn ?? GoogleSignIn.instance,
-        _firestore = firestore,
         _functionsOverride = functions,
         _isar = isar;
 
   final FirebaseAuth _firebaseAuth;
   final GoogleSignIn _googleSignIn;
-  final FirebaseFirestore? _firestore;
   final FirebaseFunctions? _functionsOverride;
   final Isar? _isar;
   Future<void>? _init;
@@ -195,18 +191,6 @@ class AuthRepositoryImpl implements IAuthRepository {
       await user.reload();
       final refreshedUser = _firebaseAuth.currentUser;
 
-      await (_firestore ?? FirebaseFirestore.instance)
-          .doc('users/${user.uid}')
-          .set(
-        {
-          'uid': user.uid,
-          'email': normalizedEmail,
-          'displayName': normalizedDisplayName,
-          'updatedAt': FieldValue.serverTimestamp(),
-        },
-        SetOptions(merge: true),
-      );
-
       return _mapFirebaseUser(refreshedUser ?? user);
     } on FirebaseAuthException catch (e) {
       throw _mapEmailAuthException(e, isRegistration: true);
@@ -263,6 +247,28 @@ class AuthRepositoryImpl implements IAuthRepository {
       default:
         return AppAuthStrings.errAuthFallback;
     }
+  }
+
+  @override
+  Future<UserEntity?> updateDisplayName(String displayName) async {
+    final trimmed = displayName.trim();
+    if (trimmed.isEmpty) {
+      throw const AuthException(AppAuthStrings.errAllFieldsRequired);
+    }
+    final user = _firebaseAuth.currentUser;
+    if (user == null) return null;
+    await user.updateDisplayName(trimmed);
+    await user.reload();
+    return _mapFirebaseUser(_firebaseAuth.currentUser ?? user);
+  }
+
+  @override
+  Future<UserEntity?> updatePhotoUrl(String? photoUrl) async {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) return null;
+    await user.updatePhotoURL(photoUrl);
+    await user.reload();
+    return _mapFirebaseUser(_firebaseAuth.currentUser ?? user);
   }
 
   @override

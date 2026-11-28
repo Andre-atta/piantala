@@ -205,30 +205,9 @@
       }
     }
   },
-  "settingsScreenTitle": "Settings",
   "settingsLogout": "Sign out",
-  "settingsSectionGeneral": "General",
   "settingsLanguageTitle": "Language",
-  "settingsLanguageSubtitle": "Choose the app language",
-  "settingsLanguageItalian": "Italian",
-  "settingsLanguageEnglish": "English",
-  "settingsSectionNotifications": "Notifications",
-  "settingsSectionAbout": "About",
-  "settingsNotifPermissionTitle": "Notification Permission",
-  "settingsNotifPermissionSubtitle": "Grant permission to receive alerts about plants that need attention.",
-  "settingsNotifPermissionButton": "Request Permission",
-  "settingsNotifPermissionGranted": "✅ Permission granted!",
-  "settingsNotifPermissionDenied": "❌ Permission denied.",
   "settingsReminderTitle": "Morning reminder time",
-  "settingsReminderSubtitle": "Every morning at {time}",
-  "@settingsReminderSubtitle": {
-    "placeholders": {
-      "time": {
-        "type": "String",
-        "example": "08:00"
-      }
-    }
-  },
   "settingsReminderUpdated": "⏰ Reminder updated: {time}",
   "@settingsReminderUpdated": {
     "placeholders": {
@@ -238,15 +217,11 @@
       }
     }
   },
-  "settingsReminderPickerHelpText": "Choose reminder time",
   "settingsAboutVersion": "Version",
   "settingsAboutVersionNumber": "0.1.0",
-  "settingsAboutDataSource": "Species data",
-  "settingsAboutDataSourceSubtitle": "Provided by Open Plantbook API",
   "navHome": "Shelf",
   "navRooms": "Rooms",
   "navEncyclopedia": "Encyclopedia",
-  "navSettings": "Settings",
   "navProfile": "Profile",
   "navNewPlant": "new plant",
   "navNewRoom": "new room",
@@ -284,8 +259,37 @@
   "@settingsDeleteAccountConfirm": {
     "description": "Delete account confirm tag label"
   },
-  "settingsDeleteAccountRecentLoginError": "For security reasons, please sign in again before deleting your account.",
-  "@settingsDeleteAccountRecentLoginError": {
-    "description": "Error shown when session is too old to delete account"
-  }
+  "profilePolaroidDefaultName": "Your name",
+  "profileEditNameTitle": "Your name",
+  "profileEditNameLabel": "NAME",
+  "profileAvatarDialogTitle": "Your avatar",
+  "profileAvatarPreviewLabel": "How you appear",
+  "profileReminderPostItTitle": "Morning\nreminder",
+  "profileReminderEveryMorning": "Every morning",
+  "profileLanguageDialogSubtitle": "Change the app language right away.",
+  "profileLanguageNativeItalian": "Italiano",
+  "profileLanguageNativeEnglish": "English",
+  "profilePermissionsTitle": "Permissions",
+  "profilePermissionsSubtitle": "What Piantala can do on your phone and why.",
+  "profilePermissionNotificationsName": "Notifications",
+  "profilePermissionNotificationsActive": "Active",
+  "profilePermissionNotificationsInactive": "Inactive",
+  "profilePermissionNotificationsReason": "They let you know when a plant needs water or fertilizer.",
+  "profilePermissionCameraName": "Camera",
+  "profilePermissionCameraGranted": "Active",
+  "profilePermissionCameraNotAsked": "Not asked yet",
+  "profilePermissionCameraReason": "Only when you take a photo of a plant. Your photos belong to you and stay private.",
+  "profilePermissionLocationName": "Location",
+  "profilePermissionLocationUnused": "Not used",
+  "profilePermissionLocationReason": "If we ever use it for weather, your city will be enough, never your exact location.",
+  "profilePermissionsOpenSettings": "Open\nsettings",
+  "profileAccountSectionTitle": "ACCOUNT",
+  "profileAccountStripSubtitle": "Sign out, export, delete",
+  "profileAccountDialogTitle": "Account",
+  "profileAccountAccessLabel": "SIGNED IN AS",
+  "profileAccountPrivacyLink": "Privacy policy",
+  "profileAccountSignOutTag": "Sign out",
+  "profileDeleteConfirmWord": "DELETE",
+  "profileDeleteConfirmPrompt": "Type DELETE below to confirm.",
+  "profileDeleteConfirmLabel": "CONFIRMATION WORD"
 }

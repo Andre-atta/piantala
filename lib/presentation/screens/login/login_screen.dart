@@ -138,16 +138,6 @@ class _LoginBodyState extends State<_LoginBody> {
                 children: [
                   Column(
                     children: [
-                      Text(
-                        l10n.greetingDay,
-                        style: theme.body.copyWith(
-                          fontSize: LoginMetrics.greetingFontSize,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(
-                        height: LoginMetrics.greetingTitleSpacing,
-                      ),
                       Semantics(
                         container: true,
                         header: true,

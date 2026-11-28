@@ -68,5 +68,21 @@ final reminderMinuteProvider = NotifierProvider<ReminderMinute, int>.internal(
 );
 
 typedef _$ReminderMinute = Notifier<int>;
+String _$profileAvatarIdHash() => r'a39d482e1858b91c817293a52d3a9581f1b519d0';
+
+/// See also [ProfileAvatarId].
+@ProviderFor(ProfileAvatarId)
+final profileAvatarIdProvider =
+    NotifierProvider<ProfileAvatarId, String?>.internal(
+  ProfileAvatarId.new,
+  name: r'profileAvatarIdProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$profileAvatarIdHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef _$ProfileAvatarId = Notifier<String?>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

@@ -364,55 +364,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get settingsScreenTitle => 'Impostazioni';
-
-  @override
   String get settingsLogout => 'Esci dall\'account';
-
-  @override
-  String get settingsSectionGeneral => 'Generale';
 
   @override
   String get settingsLanguageTitle => 'Lingua';
 
   @override
-  String get settingsLanguageSubtitle => 'Scegli la lingua dell\'app';
-
-  @override
-  String get settingsLanguageItalian => 'Italiano';
-
-  @override
-  String get settingsLanguageEnglish => 'Inglese';
-
-  @override
-  String get settingsSectionNotifications => 'Notifiche';
-
-  @override
-  String get settingsSectionAbout => 'Informazioni';
-
-  @override
-  String get settingsNotifPermissionTitle => 'Permesso Notifiche';
-
-  @override
-  String get settingsNotifPermissionSubtitle =>
-      'Concedi il permesso per ricevere avvisi sulle piante che necessitano attenzione.';
-
-  @override
-  String get settingsNotifPermissionButton => 'Richiedi Permesso';
-
-  @override
-  String get settingsNotifPermissionGranted => '✅ Permesso concesso!';
-
-  @override
-  String get settingsNotifPermissionDenied => '❌ Permesso negato.';
-
-  @override
   String get settingsReminderTitle => 'Orario promemoria mattutino';
-
-  @override
-  String settingsReminderSubtitle(String time) {
-    return 'Ogni mattina alle $time';
-  }
 
   @override
   String settingsReminderUpdated(String time) {
@@ -420,19 +378,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get settingsReminderPickerHelpText => 'Scegli orario promemoria';
-
-  @override
   String get settingsAboutVersion => 'Versione';
 
   @override
   String get settingsAboutVersionNumber => '0.1.0';
-
-  @override
-  String get settingsAboutDataSource => 'Dati specie';
-
-  @override
-  String get settingsAboutDataSourceSubtitle => 'Forniti da Open Plantbook API';
 
   @override
   String get navHome => 'Mensola';
@@ -442,9 +391,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get navEncyclopedia => 'Enciclopedia';
-
-  @override
-  String get navSettings => 'Impostazioni';
 
   @override
   String get navProfile => 'Profilo';
@@ -524,6 +470,107 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsDeleteAccountConfirm => 'Elimina definitivamente';
 
   @override
-  String get settingsDeleteAccountRecentLoginError =>
-      'Per sicurezza, effettua nuovamente il login prima di eliminare il profilo.';
+  String get profilePolaroidDefaultName => 'Il tuo nome';
+
+  @override
+  String get profileEditNameTitle => 'Il tuo nome';
+
+  @override
+  String get profileEditNameLabel => 'NOME';
+
+  @override
+  String get profileAvatarDialogTitle => 'Il tuo avatar';
+
+  @override
+  String get profileAvatarPreviewLabel => 'Così ti vedono';
+
+  @override
+  String get profileReminderPostItTitle => 'Promemoria\nmattutino';
+
+  @override
+  String get profileReminderEveryMorning => 'Ogni mattina';
+
+  @override
+  String get profileLanguageDialogSubtitle =>
+      'Cambia subito la lingua dell\'app.';
+
+  @override
+  String get profileLanguageNativeItalian => 'Italiano';
+
+  @override
+  String get profileLanguageNativeEnglish => 'English';
+
+  @override
+  String get profilePermissionsTitle => 'Permessi';
+
+  @override
+  String get profilePermissionsSubtitle =>
+      'Cosa può fare Piantala sul telefono e perché.';
+
+  @override
+  String get profilePermissionNotificationsName => 'Notifiche';
+
+  @override
+  String get profilePermissionNotificationsActive => 'Attive';
+
+  @override
+  String get profilePermissionNotificationsInactive => 'Non attive';
+
+  @override
+  String get profilePermissionNotificationsReason =>
+      'Ti avvisano quando una pianta ha bisogno di acqua o di concime.';
+
+  @override
+  String get profilePermissionCameraName => 'Fotocamera';
+
+  @override
+  String get profilePermissionCameraGranted => 'Attiva';
+
+  @override
+  String get profilePermissionCameraNotAsked => 'Non ancora chiesta';
+
+  @override
+  String get profilePermissionCameraReason =>
+      'Solo quando scatti la foto di una pianta. Le foto sono tue e restano private.';
+
+  @override
+  String get profilePermissionLocationName => 'Posizione';
+
+  @override
+  String get profilePermissionLocationUnused => 'Non usata';
+
+  @override
+  String get profilePermissionLocationReason =>
+      'Se un giorno la useremo per il meteo, basterà la città, mai la posizione precisa.';
+
+  @override
+  String get profilePermissionsOpenSettings => 'Apri\nimpostazioni';
+
+  @override
+  String get profileAccountSectionTitle => 'ACCOUNT';
+
+  @override
+  String get profileAccountStripSubtitle => 'Esci, esporta, elimina';
+
+  @override
+  String get profileAccountDialogTitle => 'Account';
+
+  @override
+  String get profileAccountAccessLabel => 'ACCESSO';
+
+  @override
+  String get profileAccountPrivacyLink => 'Informativa sulla privacy';
+
+  @override
+  String get profileAccountSignOutTag => 'Esci';
+
+  @override
+  String get profileDeleteConfirmWord => 'ELIMINA';
+
+  @override
+  String get profileDeleteConfirmPrompt =>
+      'Per confermare scrivi ELIMINA qui sotto.';
+
+  @override
+  String get profileDeleteConfirmLabel => 'PAROLA DI CONFERMA';
 }

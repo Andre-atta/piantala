@@ -27,7 +27,6 @@ abstract final class AppStrings {
   static const plant = AppPlantNamespace();
   static const rooms = AppRoomsNamespace();
   static const encyclopedia = AppEncyclopediaNamespace();
-  static const settings = AppSettingsNamespace();
   static const nav = AppNavNamespace();
   static const errors = AppErrorsNamespace();
   static const common = AppCommonNamespace();
@@ -369,70 +368,6 @@ class AppEncyclopediaNamespace {
   String error(Object error) => AppEncyclopediaStrings.error(error);
 }
 
-// ── Settings ──────────────────────────────────────────────────────────────
-
-abstract final class AppSettingsStrings {
-  static const screenTitle = 'Impostazioni';
-  static const sectionGeneral = 'Generale';
-  static const languageTitle = 'Lingua';
-  static const languageSubtitle = "Scegli la lingua dell'app";
-  static const languageItalian = 'Italiano';
-  static const languageEnglish = 'Inglese';
-  static const sectionNotifications = 'Notifiche';
-  static const sectionAbout = 'Informazioni';
-
-  static const notifPermissionTitle = 'Permesso Notifiche';
-  static const notifPermissionSubtitle =
-      'Concedi il permesso per ricevere avvisi '
-      'sulle piante che necessitano attenzione.';
-  static const notifPermissionButton = 'Richiedi Permesso';
-  static const notifPermissionGranted = '✅ Permesso concesso!';
-  static const notifPermissionDenied = '❌ Permesso negato.';
-
-  static const reminderTitle = 'Orario promemoria mattutino';
-  static String reminderSubtitle(String time) => 'Ogni mattina alle $time';
-  static String reminderUpdated(String time) =>
-      '⏰ Promemoria aggiornato: $time';
-  static const reminderPickerHelpText = 'Scegli orario promemoria';
-
-  static const aboutVersion = 'Versione';
-  static const aboutVersionNumber = '0.1.0';
-  static const aboutDataSource = 'Dati specie';
-  static const aboutDataSourceSubtitle =
-      'Forniti da Open Plantbook API';
-}
-
-class AppSettingsNamespace {
-  const AppSettingsNamespace();
-  String get screenTitle => AppSettingsStrings.screenTitle;
-  String get sectionGeneral => AppSettingsStrings.sectionGeneral;
-  String get languageTitle => AppSettingsStrings.languageTitle;
-  String get languageSubtitle => AppSettingsStrings.languageSubtitle;
-  String get languageItalian => AppSettingsStrings.languageItalian;
-  String get languageEnglish => AppSettingsStrings.languageEnglish;
-  String get sectionNotifications => AppSettingsStrings.sectionNotifications;
-  String get sectionAbout => AppSettingsStrings.sectionAbout;
-  String get notifPermissionTitle => AppSettingsStrings.notifPermissionTitle;
-  String get notifPermissionSubtitle =>
-      AppSettingsStrings.notifPermissionSubtitle;
-  String get notifPermissionButton => AppSettingsStrings.notifPermissionButton;
-  String get notifPermissionGranted =>
-      AppSettingsStrings.notifPermissionGranted;
-  String get notifPermissionDenied => AppSettingsStrings.notifPermissionDenied;
-  String get reminderTitle => AppSettingsStrings.reminderTitle;
-  String reminderSubtitle(String time) =>
-      AppSettingsStrings.reminderSubtitle(time);
-  String reminderUpdated(String time) =>
-      AppSettingsStrings.reminderUpdated(time);
-  String get reminderPickerHelpText =>
-      AppSettingsStrings.reminderPickerHelpText;
-  String get aboutVersion => AppSettingsStrings.aboutVersion;
-  String get aboutVersionNumber => AppSettingsStrings.aboutVersionNumber;
-  String get aboutDataSource => AppSettingsStrings.aboutDataSource;
-  String get aboutDataSourceSubtitle =>
-      AppSettingsStrings.aboutDataSourceSubtitle;
-}
-
 // ── Navigazione ───────────────────────────────────────────────────────────
 
 abstract final class AppNavStrings {
@@ -512,7 +447,6 @@ typedef HomeStrings = AppHomeStrings;
 typedef PlantStrings = AppPlantStrings;
 typedef RoomsStrings = AppRoomsStrings;
 typedef EncyclopediaStrings = AppEncyclopediaStrings;
-typedef SettingsStrings = AppSettingsStrings;
 typedef NavStrings = AppNavStrings;
 typedef ErrorsStrings = AppErrorsStrings;
 typedef CommonStrings = AppCommonStrings;

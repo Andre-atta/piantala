@@ -20,9 +20,10 @@ class PiantalaApp extends ConsumerWidget {
     // Osserva lo stato di autenticazione per inizializzare FCM dopo il login
     final currentUser = ref.watch(currentUserProvider);
     if (currentUser != null) {
-      // Carica le impostazioni notifiche salvate (solo una volta)
+      // Carica le impostazioni notifiche salvate e l'avatar profilato
       ref.read(reminderHourProvider.notifier).loadFromPrefs();
       ref.read(reminderMinuteProvider.notifier).loadFromPrefs();
+      ref.read(profileAvatarIdProvider.notifier).loadFromPrefs();
 
       // Avvia FCM token management (idempotente, safe da richiamare)
       FcmService.instance.init();

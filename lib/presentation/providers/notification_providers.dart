@@ -8,6 +8,28 @@ part 'notification_providers.g.dart';
 
 const _kReminderHourKey = 'reminder_hour';
 const _kReminderMinuteKey = 'reminder_minute';
+const _kProfileAvatarIdKey = 'profile_avatar_id';
+
+@Riverpod(keepAlive: true)
+class ProfileAvatarId extends _$ProfileAvatarId {
+  @override
+  String? build() => null;
+
+  Future<void> loadFromPrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    state = prefs.getString(_kProfileAvatarIdKey);
+  }
+
+  Future<void> set(String? avatarId) async {
+    state = avatarId;
+    final prefs = await SharedPreferences.getInstance();
+    if (avatarId == null || avatarId.isEmpty) {
+      await prefs.remove(_kProfileAvatarIdKey);
+    } else {
+      await prefs.setString(_kProfileAvatarIdKey, avatarId);
+    }
+  }
+}
 
 @Riverpod(keepAlive: true)
 class ReminderHour extends _$ReminderHour {
