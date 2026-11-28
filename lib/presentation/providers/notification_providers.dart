@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:piantala/data/services/notification_service.dart';
 import 'package:piantala/presentation/providers/plant_providers.dart';
 import 'package:piantala/presentation/providers/scheduling_providers.dart';
@@ -74,12 +75,19 @@ Future<void> notificationsSyncController(
   NotificationsSyncControllerRef ref,
 ) async {
   final service = ref.watch(notificationServiceProvider);
-  final plants = ref.watch(plantsProvider).valueOrNull ?? [];
+  final plantsAsync = ref.watch(plantsProvider);
+  // Finché le piante non sono caricate non si tocca nulla: una lista vuota
+  // provvisoria cancellerebbe le notifiche già programmate.
+  if (!plantsAsync.hasValue) return;
+  final plants = plantsAsync.requireValue;
   final infos = <PlantSchedulingInfo>[];
   for (final plant in plants) {
     if (plant.isArchived) continue;
     final schedule = ref.watch(plantScheduleProvider(plant.id));
-    if (schedule == null) return;
+    if (schedule == null) {
+      debugPrint('Notifiche: nessun calendario per ${plant.id}, pianta saltata');
+      continue;
+    }
     infos.add(
       PlantSchedulingInfo(
         plantId: plant.id,

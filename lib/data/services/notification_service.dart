@@ -114,8 +114,16 @@ class NotificationService {
         await _plugin.cancel(id: _kDailyReminderId + i);
         continue;
       }
+      // Conta le piante da innaffiare entro la fine di quel giorno, comprese
+      // quelle già scadute e non ancora innaffiate.
+      final endOfDay = tz.TZDateTime(
+        tz.local,
+        date.year,
+        date.month,
+        date.day + 1,
+      );
       final count = schedulingInfos
-          .where((info) => _sameDay(info.nextWateringAt, scheduled))
+          .where((info) => info.nextWateringAt.isBefore(endOfDay))
           .length;
       if (count == 0) {
         await _plugin.cancel(id: _kDailyReminderId + i);
@@ -189,13 +197,6 @@ class NotificationService {
         await _plugin.cancel(id: request.id);
       }
     }
-  }
-
-  bool _sameDay(DateTime event, tz.TZDateTime scheduled) {
-    final local = tz.TZDateTime.from(event, tz.local);
-    return local.year == scheduled.year &&
-        local.month == scheduled.month &&
-        local.day == scheduled.day;
   }
 
   void _onTap(NotificationResponse response) {
