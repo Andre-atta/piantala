@@ -122,19 +122,25 @@ class NotificationService {
         date.month,
         date.day + 1,
       );
-      final count = schedulingInfos
+      final waterCount = schedulingInfos
           .where((info) => info.nextWateringAt.isBefore(endOfDay))
           .length;
-      if (count == 0) {
+      final fertilizeCount = schedulingInfos
+          .where(
+            (info) =>
+                info.cultivationMethod != 'hydro' &&
+                info.nextFertilizingAt.isBefore(endOfDay),
+          )
+          .length;
+      if (waterCount == 0 && fertilizeCount == 0) {
         await _plugin.cancel(id: _kDailyReminderId + i);
         continue;
       }
+      final message = _dailyMessage(waterCount, fertilizeCount);
       await _plugin.zonedSchedule(
         id: _kDailyReminderId + i,
-        title: '🌿 Momento di innaffiare!',
-        body: count == 1
-            ? '1 pianta ha bisogno di acqua oggi.'
-            : '$count piante hanno bisogno di acqua oggi.',
+        title: message.title,
+        body: message.body,
         scheduledDate: scheduled,
         notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
@@ -188,6 +194,11 @@ class NotificationService {
     }
 
     final pending = await _plugin.pendingNotificationRequests();
+    debugPrint(
+      'Notifiche: ${pending.length} in coda alle $hour:'
+      '${minute.toString().padLeft(2, '0')} '
+      '(piante: ${schedulingInfos.length})',
+    );
     for (final request in pending) {
       if (request.id >= _kDailyReminderId &&
           request.id < _kDailyReminderId + 14) {
@@ -197,6 +208,31 @@ class NotificationService {
         await _plugin.cancel(id: request.id);
       }
     }
+  }
+
+  ({String title, String body}) _dailyMessage(int water, int fertilize) {
+    if (fertilize == 0) {
+      return (
+        title: '🌿 Momento di innaffiare!',
+        body: water == 1
+            ? '1 pianta ha bisogno di acqua oggi.'
+            : '$water piante hanno bisogno di acqua oggi.',
+      );
+    }
+    if (water == 0) {
+      return (
+        title: '🌱 Momento di concimare!',
+        body: fertilize == 1
+            ? '1 pianta ha bisogno di concime.'
+            : '$fertilize piante hanno bisogno di concime.',
+      );
+    }
+    final waterText =
+        water == 1 ? '1 pianta da innaffiare' : '$water piante da innaffiare';
+    return (
+      title: '🌿 Momento di curare le piante',
+      body: '$waterText e $fertilize da concimare.',
+    );
   }
 
   void _onTap(NotificationResponse response) {

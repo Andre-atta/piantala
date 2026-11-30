@@ -1,0 +1,162 @@
+[
+  {
+    "pid": "epipremnum aureum",
+    "scientificName": "Epipremnum aureum",
+    "family": "Araceae",
+    "commonName": { "it": "Pothos", "en": "Golden pothos" },
+    "origin": { "it": "Polinesia francese", "en": "French Polynesia" },
+    "description": {
+      "it": "Rampicante dalle foglie a cuore, verdi e screziate di giallo. Nelle foreste tropicali sale lungo i tronchi e, arrivata in alto, sviluppa foglie molto più grandi; in casa si lascia pendere da una mensola o la si guida su un sostegno. È la compagna perfetta di chi comincia: perdona molte distrazioni.",
+      "en": "A climber with heart-shaped leaves, green and splashed with yellow. In tropical forests it climbs tree trunks and, once high up, grows much larger leaves; at home you can let it trail from a shelf or train it up a support. It is the perfect companion for beginners: it forgives plenty of forgetfulness."
+    },
+    "funFacts": {
+      "it": [
+        "In inglese è detta «devil's ivy», l'edera del diavolo: è così difficile da uccidere che resiste anche in angoli bui.",
+        "Con poca luce le screziature gialle sbiadiscono e le foglie diventano di un verde più uniforme.",
+        "Ogni nodo del fusto può mettere radici: basta immergerne un pezzetto nell'acqua per ottenere una pianta nuova."
+      ],
+      "en": [
+        "In English it is called «devil's ivy» because it is so hard to kill that it survives even in dark corners.",
+        "In low light the yellow variegation fades and the leaves turn a more uniform green.",
+        "Every node on the stem can grow roots: a cutting in water is enough to start a new plant."
+      ]
+    },
+    "propagation": {
+      "it": "Per talea di fusto: taglia un pezzo con almeno un nodo e una foglia, mettilo in acqua e aspetta che compaiano le radici (di solito poche settimane), poi invasalo.",
+      "en": "By stem cutting: cut a piece with at least one node and a leaf, place it in water and wait for roots to appear (usually a few weeks), then pot it."
+    },
+    "toxicity": { "pets": null, "humans": null, "source": null },
+    "easeOverride": null,
+    "winterRest": null,
+    "sources": [],
+    "reviewedAt": null
+  },
+  {
+    "pid": "pilea peperomioides",
+    "scientificName": "Pilea peperomioides",
+    "family": "Urticaceae",
+    "commonName": { "it": "Pianta delle monete cinesi", "en": "Chinese money plant" },
+    "origin": { "it": "Cina meridionale", "en": "Southern China" },
+    "description": {
+      "it": "Foglie rotonde e lucide, ciascuna attaccata al centro come una moneta, su un fusto che con gli anni si fa legnoso. Originaria delle montagne dello Yunnan e del Sichuan, ama la luce chiara ma senza sole diretto. Cresce rivolgendosi verso la finestra: gira il vaso ogni tanto per tenerla dritta.",
+      "en": "Round, glossy leaves, each one attached at its centre like a coin, on a stem that turns woody with age. Native to the mountains of Yunnan and Sichuan, it loves bright light but no direct sun. It leans towards the window as it grows: turn the pot now and then to keep it straight."
+    },
+    "funFacts": {
+      "it": [
+        "È chiamata anche «pianta missionaria»: negli anni Quaranta un missionario norvegese la portò dalla Cina in Norvegia.",
+        "Si è diffusa per anni di mano in mano, grazie ai piccoli polloni che la pianta madre regala volentieri agli amici.",
+        "Le foglie guardano sempre la luce: un vaso mai girato la fa crescere inclinata."
+      ],
+      "en": [
+        "It is also known as the «missionary plant»: in the 1940s a Norwegian missionary brought it from China to Norway.",
+        "It spread for years from hand to hand, thanks to the little offshoots the mother plant readily gives away to friends.",
+        "Its leaves always face the light: a pot that is never turned makes it grow crooked."
+      ]
+    },
+    "propagation": {
+      "it": "Per polloni: quando un germoglio alla base misura circa 5 cm e ha le sue radici, staccalo con un coltellino pulito e invasalo a parte.",
+      "en": "By offshoots: when a shoot at the base is about 5 cm tall and has its own roots, detach it with a clean knife and pot it separately."
+    },
+    "toxicity": { "pets": null, "humans": null, "source": null },
+    "easeOverride": null,
+    "winterRest": null,
+    "sources": [],
+    "reviewedAt": null
+  },
+  {
+    "pid": "chlorophytum comosum",
+    "scientificName": "Chlorophytum comosum",
+    "family": "Asparagaceae",
+    "commonName": { "it": "Pianta ragno", "en": "Spider plant" },
+    "origin": { "it": "Africa meridionale", "en": "Southern Africa" },
+    "description": {
+      "it": "Ciuffo di foglie lunghe e arcuate, verdi con una striscia chiara al centro o sui bordi. Dalla pianta partono steli sottili che portano in punta tanti piccoli ciuffi, come ragnetti appesi a un filo. Si adatta bene a mensole e vasi sospesi e perdona le dimenticanze.",
+      "en": "A tuft of long, arching leaves, green with a pale stripe down the middle or along the edges. Thin stems shoot out from the plant, each carrying little tufts at the tip, like spiders hanging on a thread. It suits shelves and hanging pots well and forgives forgetfulness."
+    },
+    "funFacts": {
+      "it": [
+        "I piccoli ciuffi sulle punte degli steli si chiamano «ragnetti» e sono vere piantine già pronte a radicare.",
+        "Le radici sono spesse e carnose e fanno da riserva d'acqua: per questo sopporta qualche giorno senza annaffiature.",
+        "Le punte marroni delle foglie sono comuni: spesso dipendono da aria secca o dal calcare dell'acqua, non da una malattia."
+      ],
+      "en": [
+        "The little tufts at the end of the stems are called «spiderettes» and are real plantlets ready to root.",
+        "The roots are thick and fleshy and act as a water store, which is why it tolerates a few days without watering.",
+        "Brown leaf tips are common: they often come from dry air or from minerals in the water, not from a disease."
+      ]
+    },
+    "propagation": {
+      "it": "Appoggia un ragnetto su un vasetto di terriccio (anche senza staccarlo dalla madre) oppure mettilo in acqua finché compaiono le radici; poi taglia lo stelo.",
+      "en": "Rest a spiderette on a small pot of soil (even while still attached to the mother plant) or put it in water until roots appear; then cut the stem."
+    },
+    "toxicity": { "pets": null, "humans": null, "source": null },
+    "easeOverride": null,
+    "winterRest": null,
+    "sources": [],
+    "reviewedAt": null
+  },
+  {
+    "pid": "fittonia verschaffeltii",
+    "scientificName": "Fittonia albivenis",
+    "family": "Acanthaceae",
+    "commonName": { "it": "Fittonia", "en": "Nerve plant" },
+    "origin": { "it": "Foreste del Sud America", "en": "South American rainforests" },
+    "description": {
+      "it": "Piccola pianta bassa e strisciante, con foglie ovali attraversate da una rete di nervature bianche, rosa o rosse. Nel sottobosco delle foreste sudamericane vive all'ombra e nell'aria umida: in casa vuole luce morbida, terriccio sempre leggermente umido e niente correnti d'aria. Non è la più facile, ma ricambia con colori che non si dimenticano.",
+      "en": "A small, low, creeping plant with oval leaves crossed by a network of white, pink or red veins. On the floor of South American forests it lives in shade and humid air: at home it wants soft light, soil that stays slightly moist and no draughts. It is not the easiest, but it rewards you with colours you will not forget."
+    },
+    "funFacts": {
+      "it": [
+        "Quando ha sete si affloscia di colpo, in modo teatrale, ma bastano un po' d'acqua e qualche ora per vederla rialzarsi.",
+        "Il nome «pianta dei nervi» viene dal disegno delle nervature, che ricorda una rete di vasi.",
+        "Ama il bagno e i terrari: l'aria umida è quello che le somiglia di più al sottobosco di casa sua."
+      ],
+      "en": [
+        "When thirsty it collapses dramatically all at once, but some water and a few hours are enough to see it stand up again.",
+        "The name «nerve plant» comes from the pattern of its veins, which looks like a network of vessels.",
+        "It loves bathrooms and terrariums: humid air is the closest thing to the forest floor it comes from."
+      ]
+    },
+    "propagation": {
+      "it": "Per talea: taglia un fusto con 2–3 coppie di foglie, mettilo in acqua o in terriccio leggero e tienilo umido e al caldo finché radica. Si può anche dividere il cespo.",
+      "en": "By cutting: take a stem with 2–3 pairs of leaves, put it in water or light soil and keep it moist and warm until it roots. You can also divide the clump."
+    },
+    "toxicity": { "pets": null, "humans": null, "source": null },
+    "easeOverride": null,
+    "winterRest": null,
+    "sources": [],
+    "reviewedAt": null
+  },
+  {
+    "pid": "burgundy phalaenopsis",
+    "scientificName": "Phalaenopsis (ibrido)",
+    "family": "Orchidaceae",
+    "commonName": { "it": "Orchidea (falena)", "en": "Moth orchid" },
+    "origin": { "it": "Asia sud-orientale", "en": "South-East Asia" },
+    "description": {
+      "it": "L'orchidea più diffusa nelle case: foglie spesse e lucide alla base e uno stelo che regge fiori larghi e piatti, in questo caso color borgogna. In natura cresce sui rami degli alberi, quindi vuole radici che respirino e poca acqua alla volta. I fiori durano anche due o tre mesi.",
+      "en": "The orchid most often found in homes: thick, glossy leaves at the base and a stem carrying broad, flat flowers, burgundy in this case. In nature it grows on tree branches, so it wants roots that can breathe and a little water at a time. The flowers can last two or three months."
+    },
+    "funFacts": {
+      "it": [
+        "«Phalaenopsis» viene dal greco e significa «simile a una falena»: i fiori ricordano farfalle notturne in volo.",
+        "Le radici verdi e argentate fanno la fotosintesi, per questo si coltiva in vasi trasparenti e senza coprirle.",
+        "Per rifiorire ha bisogno di qualche notte un po' più fresca: è lo scarto di temperatura a far partire un nuovo stelo."
+      ],
+      "en": [
+        "«Phalaenopsis» comes from Greek and means «moth-like»: the flowers look like night moths in flight.",
+        "The green and silvery roots photosynthesise, which is why it is grown in clear pots and the roots are left uncovered.",
+        "To flower again it needs a few slightly cooler nights: the drop in temperature is what starts a new spike."
+      ]
+    },
+    "propagation": {
+      "it": "In casa è difficile: ogni tanto lo stelo fa un «keiki», una piccola pianta con le sue radici; si stacca quando ha 2–3 radici lunghe qualche centimetro e si invasa a parte.",
+      "en": "Tricky at home: occasionally the spike grows a «keiki», a small plant with its own roots; detach it when it has 2–3 roots a few centimetres long and pot it separately."
+    },
+    "toxicity": { "pets": null, "humans": null, "source": null },
+    "easeOverride": null,
+    "winterRest": null,
+    "sources": [],
+    "reviewedAt": null
+  }
+]
