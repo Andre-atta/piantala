@@ -15,7 +15,7 @@ import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
 import 'package:piantala/presentation/screens/profile/profile_palette.dart';
 import 'package:piantala/presentation/screens/profile/widgets/profile_board.dart';
 import 'package:piantala/presentation/screens/profile/widgets/profile_dialogs.dart';
-import 'package:piantala/presentation/screens/profile/widgets/wall_backdrop.dart';
+import 'package:piantala/presentation/widgets/common/wall_backdrop.dart';
 import 'package:piantala/presentation/widgets/main_scaffold.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -109,7 +109,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
     unawaited(ref.refresh(notificationsSyncControllerProvider.future));
 
     if (!mounted) return;
-    final formatted = '${picked.hour.toString().padLeft(2, '0')}:'
+    final formatted =
+        '${picked.hour.toString().padLeft(2, '0')}:'
         '${picked.minute.toString().padLeft(2, '0')}';
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -143,10 +144,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
           ? error.message
           : l10n.settingsDeleteAccountDialogTitle;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-        ),
+        SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
       );
     }
   }
@@ -176,7 +174,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
       resolvedDefaultAvatar = _defaultAvatarAsset;
     }
 
-    final timeText = '${hour.toString().padLeft(2, '0')}:'
+    final timeText =
+        '${hour.toString().padLeft(2, '0')}:'
         '${minute.toString().padLeft(2, '0')}';
     final languageLabel = locale.languageCode == 'en'
         ? l10n.profileLanguageNativeEnglish
@@ -186,40 +185,43 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
       backgroundColor: ProfilePalette.wall,
       waveBackdrop: ProfilePalette.wall,
       child: WallBackdrop(
+        wallColor: ProfilePalette.wall,
+        lightColor: ProfilePalette.wallLight,
+        shadeColor: ProfilePalette.wallShade,
         child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.only(
-            bottom: ProfileMetrics.navigationReserve,
-          ),
-          child: ProfileBoard(
-            displayName: _resolveDisplayName(user, l10n),
-            photoUrl: resolvedPhotoUrl,
-            defaultAvatarAsset: resolvedDefaultAvatar,
-            isUploadingAvatar: false,
-            reminderText: timeText,
-            languageLabel: languageLabel,
-            notificationsGranted: _notificationsGranted,
-            cameraGranted: _cameraGranted,
-            onPhotoTap: () => _pickAvatar(avatarId),
-            onNameTap: () => _editName(user, l10n),
-            onReminderTap: () => _pickReminderTime(hour, minute, l10n),
-            onLanguageTap: () => _pickLanguage(locale),
-            onPermissionsTap: () => showPermissionsDialog(
-              context: context,
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.only(
+              bottom: ProfileMetrics.navigationReserve,
+            ),
+            child: ProfileBoard(
+              displayName: _resolveDisplayName(user, l10n),
+              photoUrl: resolvedPhotoUrl,
+              defaultAvatarAsset: resolvedDefaultAvatar,
+              isUploadingAvatar: false,
+              reminderText: timeText,
+              languageLabel: languageLabel,
               notificationsGranted: _notificationsGranted,
               cameraGranted: _cameraGranted,
-              onReturnedFromSettings: _refreshPermissions,
-            ),
-            onAccountTap: () => showAccountDialog(
-              context: context,
-              email: user?.email,
-              onSignOut: () =>
-                  ref.read(authControllerProvider.notifier).signOut(),
-              onDeleteAccount: () => _confirmAndDeleteAccount(l10n),
+              onPhotoTap: () => _pickAvatar(avatarId),
+              onNameTap: () => _editName(user, l10n),
+              onReminderTap: () => _pickReminderTime(hour, minute, l10n),
+              onLanguageTap: () => _pickLanguage(locale),
+              onPermissionsTap: () => showPermissionsDialog(
+                context: context,
+                notificationsGranted: _notificationsGranted,
+                cameraGranted: _cameraGranted,
+                onReturnedFromSettings: _refreshPermissions,
+              ),
+              onAccountTap: () => showAccountDialog(
+                context: context,
+                email: user?.email,
+                onSignOut: () =>
+                    ref.read(authControllerProvider.notifier).signOut(),
+                onDeleteAccount: () => _confirmAndDeleteAccount(l10n),
+              ),
             ),
           ),
-        ),
         ),
       ),
     );

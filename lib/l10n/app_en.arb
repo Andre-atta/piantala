@@ -247,10 +247,19 @@
   "addPlantRoomEmptyTitle": "No rooms yet",
   "addPlantRoomEmptyBody": "Create a room to assign your plant to it.",
   "addPlantRoomCreateDefault": "Create Living room",
+  "addPlantRoomDefaultName": "Living room",
   "addPlantRoomCreateDefaultSemantics": "Create and select the Living room",
   "addPlantRoomSelectionLabel": "Choose a room",
   "addPlantRoomSelectionValidation": "Select a room to continue.",
   "addPlantRoomLoadingError": "Couldn't load rooms: {error}",
+  "addPlantRoomCreateError": "Couldn't create the room: {error}",
+  "@addPlantRoomCreateError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
   "@addPlantRoomLoadingError": {
     "placeholders": {
       "error": {
@@ -261,7 +270,7 @@
   "addPlantCultivationTitle": "How do you grow it?",
   "addPlantCultivationSoil": "In soil",
   "addPlantCultivationHydro": "Hydroponics",
-  "addPlantPhotoTitle": "A photo of {plantName}",
+  "addPlantPhotoTitle": "a photo of {plantName}",
   "@addPlantPhotoTitle": {
     "placeholders": {
       "plantName": {
@@ -269,16 +278,13 @@
       }
     }
   },
-  "addPlantPhotoOptional": "A photo is optional.",
+  "addPlantPhotoEmpty": "no photo (optional)",
   "addPlantPhotoGallery": "Gallery",
   "addPlantPhotoCamera": "Take photo",
   "addPlantPhotoGallerySemantics": "Choose a photo from your gallery",
   "addPlantPhotoCameraSemantics": "Take a photo of the plant",
-  "addPlantCameraNoteTitle": "Would you like to take a photo?",
-  "addPlantCameraNoteBody": "You can use the camera to add a photo. It is optional; you can continue without one.",
-  "addPlantCameraNoteContinue": "Continue",
-  "addPlantCameraNoteCancel": "Not now",
-  "addPlantPhotoPickerError": "Couldn't open photos: {error}",
+  "addPlantPhotoGuidance": "From the front, with the whole pot and plant in view: this will become its card.",
+  "addPlantPhotoPickerError": "Couldn't choose a photo: {error}",
   "@addPlantPhotoPickerError": {
     "placeholders": {
       "error": {

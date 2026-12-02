@@ -68,6 +68,11 @@ L'app è Android-first ma la struttura deve essere cross-platform dal giorno 1.
 Ogni plugin aggiunto DEVE avere supporto iOS documentato nel suo README.  
 Se un plugin non supporta iOS, usare un'interfaccia con stub implementation iOS.
 
+### 1.5 Nessuna modifica non richiesta
+
+Modifica solo i file elencati nella richiesta. Se serve toccarne altri, fermati e chiedi.
+A fine lavoro elenca i file toccati con una riga di motivo ciascuno. Per gli spostamenti usa un solo commit con git mv.
+
 ---
 
 ## 2. Struttura dei File

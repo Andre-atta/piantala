@@ -1,22 +1,21 @@
 # 008 — Piano refactor UI "Aggiungi pianta"
 
-**Stato:** Fasi 1, 2 e 3a completate; in attesa del via per la Fase 3b.
+**Stato:** Fasi 1, 2, 3a, 3b e 3c completate; resta la verifica finale.
 
 ## Approccio
 
 Rifare solo l'interfaccia del flusso di aggiunta pianta in tre passi — Specie, Posto, Foto — mantenendo la logica dati esistente, `image_picker`, provider, repository e schema. Seguire le tavole per composizione e aspetto; usare il tema e metriche centralizzate per colori, tipografia e misure; usare le stringhe ARB italiane e inglesi anche per tutte le etichette Semantics.
 
-`GridPhotoBackdrop` segue tavola e misure richieste: la schermata Enciclopedia attuale non contiene una griglia fotografica riusabile. Con zero stanze, la creazione rapida mantiene la logica corrente: crea "Soggiorno" e la seleziona automaticamente; cambia solo la presentazione in stile carta. Una spiegazione cartacea minima precede l'apertura della camera da Scatta e chiarisce che la foto è facoltativa.
+`GridPhotoBackdrop` segue tavola e misure richieste: la schermata Enciclopedia attuale non contiene una griglia fotografica riusabile. Con zero stanze, la creazione rapida mantiene la logica corrente: crea "Soggiorno" e la seleziona automaticamente; cambia solo la presentazione in stile carta. `WallBackdrop` è condiviso tra Profilo e flusso Aggiungi pianta.
 
 ### Stato delle fasi
 
 - [x] Fase 1 — Localizzazione e metriche
 - [x] Fase 2 — Componenti comuni
 - [x] Fase 3a — Specie
-- [ ] Fase 3b — Posto
-- [ ] Fase 3c — Foto
-- [ ] Fase 4 — Spiegazione facoltativa della fotocamera
-- [ ] Fase 5 — Verifica e documentazione test
+- [x] Fase 3b — Posto
+- [x] Fase 3c — Foto
+- [ ] Fase 4 — Verifica e documentazione test
 
 ## Fasi
 
@@ -27,10 +26,10 @@ Rifare solo l'interfaccia del flusso di aggiunta pianta in tre passi — Specie,
 - `lib/l10n/app_en.arb`
 
 **File da creare**
-- `lib/presentation/widgets/common/add_plant_metrics.dart`
+- `../lib/presentation/screens/add_plant/add_plant_metrics.dart`
 
 **Lavoro**
-- Aggiungere stringhe IT/EN per titoli, passi, campi, ricerca, risultati e stati vuoti/loading/errore, inserimento manuale, posto, stanze, metodo di coltivazione, foto, validazione, dialog camera e navigazione.
+- Aggiungere stringhe IT/EN per titoli, passi, campi, ricerca, risultati e stati vuoti/loading/errore, inserimento manuale, posto, stanze, metodo di coltivazione, foto, validazione e navigazione.
 - Includere etichette, hint e descrizioni Semantics in entrambe le lingue.
 - Centralizzare le metriche della feature e dei nuovi componenti, comprese misure, rotazioni e ombre. La griglia fotografica usa celle 19,2 × 19,3 px, linee `rgba(41,45,37,.45)`, bordo 1 px `#292D25` e rotazione lieve; i valori cromatici sono ricavati dal tema/tokens, non hardcodati nei widget.
 
@@ -43,7 +42,7 @@ Rifare solo l'interfaccia del flusso di aggiunta pianta in tre passi — Specie,
 **File da creare**
 - `lib/presentation/widgets/common/icon_pill_button.dart`
 - `test/widget/common/icon_pill_button_test.dart`
-- `lib/presentation/widgets/common/add_plant_stepper.dart`
+- `../lib/presentation/screens/add_plant/add_plant_stepper.dart`
 - `test/widget/common/add_plant_stepper_test.dart`
 - `lib/presentation/widgets/common/grid_photo_backdrop.dart`
 - `test/widget/common/grid_photo_backdrop_test.dart`
@@ -115,7 +114,7 @@ Rifare solo l'interfaccia del flusso di aggiunta pianta in tre passi — Specie,
 - `lib/l10n/app_en.arb`
 
 **Lavoro**
-- Mostrare anteprima foto sul `GridPhotoBackdrop`, o la griglia vuota illustrata dalla tavola.
+- Mostrare anteprima foto sul `GridPhotoBackdrop`, o la griglia vuota con messaggio facoltativo al centro.
 - Mantenere `image_picker` per galleria e camera. Galleria e Scatta sono `IconPillButton` con label localizzate.
 - Gestire annullamento del picker senza errore o perdita delle scelte precedenti; mostrare errori effettivi del picker/salvataggio con dialog carta o nota inline, mai SnackBar.
 - La foto resta facoltativa; solo il cartellino Salva pianta conclude il flusso.
@@ -127,32 +126,7 @@ Rifare solo l'interfaccia del flusso di aggiunta pianta in tre passi — Specie,
 - Estendere `test/widget/add_plant/add_plant_screen_test.dart`: rendering anteprima/griglia, azioni Galleria e Scatta, annullamento del picker, mantenimento stato e errori senza SnackBar.
 - Verificare target minimo 48 dp e Semantics localizzate delle due azioni.
 
-### 4. Spiegazione minima prima della fotocamera
-
-**File da creare**
-- `lib/presentation/widgets/common/optional_camera_note.dart`
-- `test/widget/common/optional_camera_note_test.dart`
-
-**File da modificare**
-- `lib/presentation/screens/add_plant/add_plant_screen.dart`
-- `lib/l10n/app_it.arb`
-- `lib/l10n/app_en.arb`
-
-**Lavoro**
-- Creare un widget dedicato che presenta una breve spiegazione su carta: usare la fotocamera è facoltativo e la pianta può essere salvata anche senza foto.
-- Punto d'ingresso: al tocco di Scatta, prima di chiamare `image_picker` con `ImageSource.camera`, mostrare la nota; proseguire con il picker solo dopo conferma esplicita, chiudere senza aprire la camera in caso di annullamento.
-- Aggiungere testo e Semantics equivalenti in italiano e inglese. Non introdurre gestione del permesso negato/negato per sempre o accesso alle impostazioni in questa feature.
-- Verifica del manifest Android: `android/app/src/main/AndroidManifest.xml` non dichiara `android.permission.CAMERA`. Annotare lo stato; mantenere il flusso tramite `image_picker` senza modificare il manifest nell'ambito UI, salvo diversa decisione esplicita.
-
-**Riferimenti visivi**
-- `ai_specs/img/008-references/008-Aggiungi-pianta-foto.png` per l'azione Scatta e il flusso corrente.
-- `ai_specs/img/008-references/008-Aggiungi-pianta-fotocamera-guidata.png` è solo riferimento del follow-up, non va implementata la camera guidata.
-
-**Test**
-- `test/widget/common/optional_camera_note_test.dart`: rendering, Semantics, testo a scala 1,5 e assenza overflow.
-- `test/widget/add_plant/add_plant_screen_test.dart`: Scatta apre prima la nota; conferma prosegue col picker camera; annullamento della nota non lo apre.
-
-### 5. Verifica e documentazione
+### 4. Verifica e documentazione
 
 **File da modificare**
 - `docs/TEST.md`
@@ -161,7 +135,6 @@ Rifare solo l'interfaccia del flusso di aggiunta pianta in tre passi — Specie,
 - `test/widget/common/icon_pill_button_test.dart`
 - `test/widget/common/add_plant_stepper_test.dart`
 - `test/widget/common/grid_photo_backdrop_test.dart`
-- `test/widget/common/optional_camera_note_test.dart`
 - `test/widget/add_plant/add_plant_screen_test.dart`
 
 **Lavoro e test automatici**
@@ -169,7 +142,7 @@ Rifare solo l'interfaccia del flusso di aggiunta pianta in tre passi — Specie,
 - Testare tastiera aperta senza overflow; testo ingrandito 1,5 per tutti i componenti condivisi.
 - Comandi da eseguire, se pertinenti:
   - `fvm flutter gen-l10n` (se cambiano gli ARB)
-  - `fvm flutter test test/widget/common/icon_pill_button_test.dart test/widget/common/add_plant_stepper_test.dart test/widget/common/grid_photo_backdrop_test.dart test/widget/common/optional_camera_note_test.dart test/widget/add_plant/add_plant_screen_test.dart`
+  - `fvm flutter test test/widget/common/icon_pill_button_test.dart test/widget/common/add_plant_stepper_test.dart test/widget/common/grid_photo_backdrop_test.dart test/widget/add_plant/add_plant_screen_test.dart`
   - `fvm flutter analyze`
 - Aggiornare `docs/TEST.md` con casi manuali per: camera annullata dall'utente, scelta dalla galleria, nessuna stanza e creazione rapida, tastiera aperta e testo ingrandito. Annotare esito e dispositivo seguendo il formato esistente.
 - Generare/aggiornare i golden solo dopo la revisione visuale. Eseguire i casi manuali sul telefono; registrare ciò che resta da fare senza dichiararlo verificato.
@@ -187,7 +160,7 @@ Rifare solo l'interfaccia del flusso di aggiunta pianta in tre passi — Specie,
 - Ricerca OPB e stanze hanno stati asincroni: mostrarne loading/error/vuoto senza cambiare provider.
 - La creazione rapida usa la logica esistente per creare "Soggiorno" e preselezionarla; `RoomDialog` non viene usato in questo flusso.
 - Il manifest Android principale non dichiara CAMERA; il piano conserva `image_picker` e non propone una modifica al manifest in questa feature.
-- Follow-up esclusi: fotocamera guidata con sagoma/linea di base; spiegazione dettagliata della fotocamera nel Profilo e gestione di permesso negato/negato per sempre/apertura impostazioni; ritaglio; rimozione EXIF.
+- Follow-up escluso: fotocamera guidata della feature 009. Il picker di sistema non richiede una nota introduttiva per il permesso.
 
 ## Vincoli
 

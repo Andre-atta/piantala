@@ -7,7 +7,7 @@ import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/l10n/app_localizations.dart';
 import 'package:piantala/presentation/providers/species_search_providers.dart';
 import 'package:piantala/presentation/screens/add_plant/widgets/inline_paper_note.dart';
-import 'package:piantala/presentation/widgets/common/add_plant_metrics.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_metrics.dart';
 import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
 import 'package:piantala/presentation/widgets/common/paper_field_underline.dart';
 import 'package:piantala/presentation/widgets/common/paper_text_field.dart';

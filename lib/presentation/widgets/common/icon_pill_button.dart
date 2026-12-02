@@ -1,18 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
-import 'package:piantala/presentation/widgets/common/add_plant_metrics.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_metrics.dart';
 
 class IconPillButton extends StatefulWidget {
   const IconPillButton({
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.semanticLabel,
     super.key,
   });
 
   final String label;
   final IconData icon;
   final VoidCallback? onPressed;
+  final String? semanticLabel;
 
   @override
   State<IconPillButton> createState() => _IconPillButtonState();
@@ -43,7 +45,7 @@ class _IconPillButtonState extends State<IconPillButton> {
 
     return Semantics(
       button: true,
-      label: widget.label,
+      label: widget.semanticLabel ?? widget.label,
       enabled: enabled,
       onTap: widget.onPressed,
       child: ExcludeSemantics(

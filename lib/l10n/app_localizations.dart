@@ -872,6 +872,12 @@ abstract class AppLocalizations {
   /// **'Crea stanza Soggiorno'**
   String get addPlantRoomCreateDefault;
 
+  /// No description provided for @addPlantRoomDefaultName.
+  ///
+  /// In it, this message translates to:
+  /// **'Soggiorno'**
+  String get addPlantRoomDefaultName;
+
   /// No description provided for @addPlantRoomCreateDefaultSemantics.
   ///
   /// In it, this message translates to:
@@ -896,6 +902,12 @@ abstract class AppLocalizations {
   /// **'Non è stato possibile caricare le stanze: {error}'**
   String addPlantRoomLoadingError(Object error);
 
+  /// No description provided for @addPlantRoomCreateError.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è stato possibile creare la stanza: {error}'**
+  String addPlantRoomCreateError(Object error);
+
   /// No description provided for @addPlantCultivationTitle.
   ///
   /// In it, this message translates to:
@@ -917,14 +929,14 @@ abstract class AppLocalizations {
   /// No description provided for @addPlantPhotoTitle.
   ///
   /// In it, this message translates to:
-  /// **'Una foto di {plantName}'**
+  /// **'una foto di {plantName}'**
   String addPlantPhotoTitle(String plantName);
 
-  /// No description provided for @addPlantPhotoOptional.
+  /// No description provided for @addPlantPhotoEmpty.
   ///
   /// In it, this message translates to:
-  /// **'La foto è facoltativa.'**
-  String get addPlantPhotoOptional;
+  /// **'nessuna foto (facoltativa)'**
+  String get addPlantPhotoEmpty;
 
   /// No description provided for @addPlantPhotoGallery.
   ///
@@ -950,34 +962,16 @@ abstract class AppLocalizations {
   /// **'Scatta una foto della pianta'**
   String get addPlantPhotoCameraSemantics;
 
-  /// No description provided for @addPlantCameraNoteTitle.
+  /// No description provided for @addPlantPhotoGuidance.
   ///
   /// In it, this message translates to:
-  /// **'Vuoi scattare una foto?'**
-  String get addPlantCameraNoteTitle;
-
-  /// No description provided for @addPlantCameraNoteBody.
-  ///
-  /// In it, this message translates to:
-  /// **'Puoi usare la fotocamera per aggiungere una foto. È facoltativa: puoi continuare anche senza.'**
-  String get addPlantCameraNoteBody;
-
-  /// No description provided for @addPlantCameraNoteContinue.
-  ///
-  /// In it, this message translates to:
-  /// **'Continua'**
-  String get addPlantCameraNoteContinue;
-
-  /// No description provided for @addPlantCameraNoteCancel.
-  ///
-  /// In it, this message translates to:
-  /// **'Non ora'**
-  String get addPlantCameraNoteCancel;
+  /// **'Scatta con vaso e pianta interi: diventerà la sua scheda.'**
+  String get addPlantPhotoGuidance;
 
   /// No description provided for @addPlantPhotoPickerError.
   ///
   /// In it, this message translates to:
-  /// **'Non è stato possibile aprire le foto: {error}'**
+  /// **'Non è stato possibile scegliere la foto: {error}'**
   String addPlantPhotoPickerError(Object error);
 
   /// No description provided for @addPlantSaveError.

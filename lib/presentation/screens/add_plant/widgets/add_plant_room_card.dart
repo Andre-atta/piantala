@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
-import 'package:piantala/presentation/widgets/common/add_plant_metrics.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_metrics.dart';
 import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
 import 'package:piantala/presentation/widgets/common/paper_tape.dart';
 import 'package:piantala/presentation/widgets/common/sketch_paper_painter.dart';

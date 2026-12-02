@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
-import 'package:piantala/presentation/widgets/common/add_plant_metrics.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_metrics.dart';
 
 class GridPhotoBackdrop extends StatelessWidget {
   const GridPhotoBackdrop({this.child, super.key});
@@ -16,13 +16,13 @@ class GridPhotoBackdrop extends StatelessWidget {
     return Transform.rotate(
       angle: AddPlantMetrics.photoGridRotationDegrees * math.pi / 180,
       child: CustomPaint(
-        painter: _PhotoGridBackgroundPainter(color: theme.paper),
-        foregroundPainter: _PhotoGridLinesPainter(
-          color: theme.ink.withValues(
+        painter: _PhotoGridBackgroundPainter(
+          fillColor: theme.cream,
+          lineColor: theme.ink.withValues(
             alpha: AddPlantMetrics.photoGridLineOpacity,
           ),
-          borderColor: theme.ink,
         ),
+        foregroundPainter: _PhotoGridLinesPainter(borderColor: theme.ink),
         child: child,
       ),
     );
@@ -30,33 +30,19 @@ class GridPhotoBackdrop extends StatelessWidget {
 }
 
 class _PhotoGridBackgroundPainter extends CustomPainter {
-  const _PhotoGridBackgroundPainter({required this.color});
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = color);
-  }
-
-  @override
-  bool shouldRepaint(_PhotoGridBackgroundPainter oldDelegate) =>
-      color != oldDelegate.color;
-}
-
-class _PhotoGridLinesPainter extends CustomPainter {
-  const _PhotoGridLinesPainter({
-    required this.color,
-    required this.borderColor,
+  const _PhotoGridBackgroundPainter({
+    required this.fillColor,
+    required this.lineColor,
   });
 
-  final Color color;
-  final Color borderColor;
+  final Color fillColor;
+  final Color lineColor;
 
   @override
   void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size, Paint()..color = fillColor);
     final gridPaint = Paint()
-      ..color = color
+      ..color = lineColor
       ..strokeWidth = AddPlantMetrics.photoGridBorderWidth;
     for (
       var x = AddPlantMetrics.photoGridCellWidth;
@@ -72,6 +58,20 @@ class _PhotoGridLinesPainter extends CustomPainter {
     ) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
     }
+  }
+
+  @override
+  bool shouldRepaint(_PhotoGridBackgroundPainter oldDelegate) =>
+      fillColor != oldDelegate.fillColor || lineColor != oldDelegate.lineColor;
+}
+
+class _PhotoGridLinesPainter extends CustomPainter {
+  const _PhotoGridLinesPainter({required this.borderColor});
+
+  final Color borderColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
     canvas.drawRect(
       (Offset.zero & size).deflate(AddPlantMetrics.photoGridBorderWidth / 2),
       Paint()
@@ -83,5 +83,5 @@ class _PhotoGridLinesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_PhotoGridLinesPainter oldDelegate) =>
-      color != oldDelegate.color || borderColor != oldDelegate.borderColor;
+      borderColor != oldDelegate.borderColor;
 }

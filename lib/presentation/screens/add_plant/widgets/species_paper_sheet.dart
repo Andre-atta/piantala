@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/app_colors.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
-import 'package:piantala/presentation/widgets/common/add_plant_metrics.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_metrics.dart';
 import 'package:piantala/presentation/widgets/common/paper_depth.dart';
 import 'package:piantala/presentation/widgets/common/paper_tape.dart';
 
@@ -21,7 +21,7 @@ class SpeciesPaperSheet extends StatelessWidget {
         ? 0.0
         : AddPlantMetrics.speciesSheetFooterReserve;
     return Transform.rotate(
-      angle: AddPlantMetrics.speciesSheetRotationDegrees * math.pi / 180,
+      angle: AddPlantMetrics.addPlantSheetRotationDegrees * math.pi / 180,
       child: CustomPaint(
         painter: _SpeciesPaperPainter(
           fillColor: theme.paper,
@@ -52,7 +52,7 @@ class SpeciesPaperSheet extends StatelessWidget {
                 bottom: AddPlantMetrics.speciesTagOverlapBelowSheet,
                 child: Transform.rotate(
                   angle:
-                      -AddPlantMetrics.speciesSheetRotationDegrees *
+                      -AddPlantMetrics.addPlantSheetRotationDegrees *
                       math.pi /
                       180,
                   child: footer,
@@ -87,7 +87,7 @@ class _SpeciesPaperPainter extends CustomPainter {
         size.width,
         size.height - bodyBottomInset,
       ),
-      seed: 8,
+      seed: AddPlantMetrics.addPlantSheetSeed,
     );
     paintPaperDepth(
       canvas,

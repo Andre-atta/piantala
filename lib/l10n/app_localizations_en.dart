@@ -441,6 +441,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addPlantRoomCreateDefault => 'Create Living room';
 
   @override
+  String get addPlantRoomDefaultName => 'Living room';
+
+  @override
   String get addPlantRoomCreateDefaultSemantics =>
       'Create and select the Living room';
 
@@ -456,6 +459,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String addPlantRoomCreateError(Object error) {
+    return 'Couldn\'t create the room: $error';
+  }
+
+  @override
   String get addPlantCultivationTitle => 'How do you grow it?';
 
   @override
@@ -466,11 +474,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String addPlantPhotoTitle(String plantName) {
-    return 'A photo of $plantName';
+    return 'a photo of $plantName';
   }
 
   @override
-  String get addPlantPhotoOptional => 'A photo is optional.';
+  String get addPlantPhotoEmpty => 'no photo (optional)';
 
   @override
   String get addPlantPhotoGallery => 'Gallery';
@@ -486,21 +494,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addPlantPhotoCameraSemantics => 'Take a photo of the plant';
 
   @override
-  String get addPlantCameraNoteTitle => 'Would you like to take a photo?';
-
-  @override
-  String get addPlantCameraNoteBody =>
-      'You can use the camera to add a photo. It is optional; you can continue without one.';
-
-  @override
-  String get addPlantCameraNoteContinue => 'Continue';
-
-  @override
-  String get addPlantCameraNoteCancel => 'Not now';
+  String get addPlantPhotoGuidance =>
+      'From the front, with the whole pot and plant in view: this will become its card.';
 
   @override
   String addPlantPhotoPickerError(Object error) {
-    return 'Couldn\'t open photos: $error';
+    return 'Couldn\'t choose a photo: $error';
   }
 
   @override

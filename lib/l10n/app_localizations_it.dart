@@ -447,6 +447,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get addPlantRoomCreateDefault => 'Crea stanza Soggiorno';
 
   @override
+  String get addPlantRoomDefaultName => 'Soggiorno';
+
+  @override
   String get addPlantRoomCreateDefaultSemantics =>
       'Crea la stanza Soggiorno e selezionala';
 
@@ -463,6 +466,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String addPlantRoomCreateError(Object error) {
+    return 'Non è stato possibile creare la stanza: $error';
+  }
+
+  @override
   String get addPlantCultivationTitle => 'Come la coltivi?';
 
   @override
@@ -473,11 +481,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String addPlantPhotoTitle(String plantName) {
-    return 'Una foto di $plantName';
+    return 'una foto di $plantName';
   }
 
   @override
-  String get addPlantPhotoOptional => 'La foto è facoltativa.';
+  String get addPlantPhotoEmpty => 'nessuna foto (facoltativa)';
 
   @override
   String get addPlantPhotoGallery => 'Galleria';
@@ -492,21 +500,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get addPlantPhotoCameraSemantics => 'Scatta una foto della pianta';
 
   @override
-  String get addPlantCameraNoteTitle => 'Vuoi scattare una foto?';
-
-  @override
-  String get addPlantCameraNoteBody =>
-      'Puoi usare la fotocamera per aggiungere una foto. È facoltativa: puoi continuare anche senza.';
-
-  @override
-  String get addPlantCameraNoteContinue => 'Continua';
-
-  @override
-  String get addPlantCameraNoteCancel => 'Non ora';
+  String get addPlantPhotoGuidance =>
+      'Scatta con vaso e pianta interi: diventerà la sua scheda.';
 
   @override
   String addPlantPhotoPickerError(Object error) {
-    return 'Non è stato possibile aprire le foto: $error';
+    return 'Non è stato possibile scegliere la foto: $error';
   }
 
   @override

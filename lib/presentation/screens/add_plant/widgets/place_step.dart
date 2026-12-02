@@ -10,7 +10,7 @@ import 'package:piantala/presentation/screens/add_plant/widgets/add_plant_room_c
 import 'package:piantala/presentation/screens/add_plant/widgets/cultivation_method_card.dart';
 import 'package:piantala/presentation/screens/add_plant/widgets/inline_paper_note.dart';
 import 'package:piantala/presentation/utils/exposure_localization.dart';
-import 'package:piantala/presentation/widgets/common/add_plant_metrics.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_metrics.dart';
 import 'package:piantala/presentation/widgets/common/paper_text_link.dart';
 
 /// Passo 2 di Aggiungi pianta: scelta della stanza e del metodo di coltivazione.

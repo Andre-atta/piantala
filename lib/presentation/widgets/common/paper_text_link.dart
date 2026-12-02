@@ -11,6 +11,7 @@ class PaperTextLink extends StatefulWidget {
     this.enabled = true,
     this.uppercaseLabel = false,
     this.wavyUnderline = false,
+    this.letterSpacing,
     super.key,
   });
 
@@ -19,6 +20,7 @@ class PaperTextLink extends StatefulWidget {
   final bool enabled;
   final bool uppercaseLabel;
   final bool wavyUnderline;
+  final double? letterSpacing;
 
   @override
   State<PaperTextLink> createState() => _PaperTextLinkState();
@@ -76,6 +78,7 @@ class _PaperTextLinkState extends State<PaperTextLink> {
                         style: theme.body.copyWith(
                           color: theme.deepGreen,
                           fontSize: PaperComponentMetrics.paperTextLinkFontSize,
+                          letterSpacing: widget.letterSpacing,
                           decoration: widget.wavyUnderline
                               ? TextDecoration.underline
                               : TextDecoration.none,

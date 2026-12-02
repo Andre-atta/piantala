@@ -14,15 +14,16 @@ import 'package:piantala/presentation/providers/auth_providers.dart';
 import 'package:piantala/presentation/providers/plant_providers.dart';
 import 'package:piantala/presentation/providers/room_providers.dart';
 import 'package:piantala/presentation/providers/species_search_providers.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_metrics.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_stepper.dart';
 import 'package:piantala/presentation/screens/add_plant/widgets/photo_step.dart';
 import 'package:piantala/presentation/screens/add_plant/widgets/place_step.dart';
 import 'package:piantala/presentation/screens/add_plant/widgets/species_paper_sheet.dart';
 import 'package:piantala/presentation/screens/add_plant/widgets/species_step.dart';
 import 'package:piantala/presentation/screens/rooms/widgets/room_dialog.dart';
-import 'package:piantala/presentation/widgets/common/add_plant_metrics.dart';
-import 'package:piantala/presentation/widgets/common/add_plant_stepper.dart';
 import 'package:piantala/presentation/widgets/common/hanging_tag.dart';
 import 'package:piantala/presentation/widgets/common/paper_dialog.dart';
+import 'package:piantala/presentation/widgets/common/wall_backdrop.dart';
 import 'package:piantala/presentation/widgets/opb_contribution_sheet.dart';
 import 'package:uuid/uuid.dart';
 
@@ -44,6 +45,7 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
   String _cultivationMethod = 'soil';
   String? _selectedRoomId;
   File? _selectedImage;
+  String? _photoError;
   bool _isSaving = false;
   bool _isCreatingDefaultRoom = false;
   bool _roomSelectionError = false;
@@ -148,19 +150,33 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
   }
 
   Future<void> _pickImage(ImageSource source) async {
-    final picker = ImagePicker();
-    final picked = await picker.pickImage(
-      source: source,
-      imageQuality: 70,
-      maxWidth: 1024,
-    );
-    if (picked != null && mounted) {
-      setState(() => _selectedImage = File(picked.path));
+    if (mounted) setState(() => _photoError = null);
+    try {
+      final picker = ImagePicker();
+      final picked = await picker.pickImage(
+        source: source,
+        imageQuality: 70,
+        maxWidth: 1024,
+      );
+      if (picked != null && mounted) {
+        setState(() => _selectedImage = File(picked.path));
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _photoError = AppLocalizations.of(
+            context,
+          )!.addPlantPhotoPickerError(error),
+        );
+      }
     }
   }
 
   Future<void> _savePlant() async {
-    setState(() => _isSaving = true);
+    setState(() {
+      _isSaving = true;
+      _photoError = null;
+    });
     try {
       final user = ref.read(currentUserProvider);
       if (user == null) throw Exception('Utente non autenticato');
@@ -266,9 +282,10 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Errore: $e')));
+        setState(
+          () =>
+              _photoError = AppLocalizations.of(context)!.addPlantSaveError(e),
+        );
       }
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -341,120 +358,133 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
     );
 
     return Scaffold(
-      backgroundColor: theme.paperTan,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.md,
-                  AppSpacing.xl,
-                  AppSpacing.md,
-                  0,
-                ),
-                child: SpeciesPaperSheet(
-                  footer: isSpeciesStep ? footerTags : null,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: isSpeciesStep
-                            ? const SizedBox(
-                                height: AddPlantMetrics.iconPillMinimumTarget,
-                              )
-                            : Semantics(
-                                button: true,
-                                label: l10n.commonButtonClose,
-                                child: IconButton(
-                                  key: const ValueKey('add-plant-close'),
-                                  tooltip: l10n.commonButtonClose,
-                                  constraints: const BoxConstraints(
-                                    minWidth:
-                                        AddPlantMetrics.iconPillMinimumTarget,
-                                    minHeight:
-                                        AddPlantMetrics.iconPillMinimumTarget,
-                                  ),
-                                  padding: EdgeInsets.zero,
-                                  onPressed: () => context.pop(),
-                                  icon: Icon(
-                                    Icons.close,
-                                    color: theme.deepGreen,
+      backgroundColor: Colors.transparent,
+      body: WallBackdrop(
+        wallColor: theme.paperTan,
+        lightColor: theme.cream,
+        shadeColor: theme.cabinetSide,
+        child: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.md,
+                    AppSpacing.xl,
+                    AppSpacing.md,
+                    0,
+                  ),
+                  child: SpeciesPaperSheet(
+                    footer: isSpeciesStep ? footerTags : null,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: isSpeciesStep
+                              ? const SizedBox(
+                                  height: AddPlantMetrics.iconPillMinimumTarget,
+                                )
+                              : Semantics(
+                                  button: true,
+                                  label: l10n.commonButtonClose,
+                                  child: IconButton(
+                                    key: const ValueKey('add-plant-close'),
+                                    tooltip: l10n.commonButtonClose,
+                                    constraints: const BoxConstraints(
+                                      minWidth:
+                                          AddPlantMetrics.iconPillMinimumTarget,
+                                      minHeight:
+                                          AddPlantMetrics.iconPillMinimumTarget,
+                                    ),
+                                    padding: EdgeInsets.zero,
+                                    onPressed: () => context.pop(),
+                                    icon: Icon(
+                                      Icons.close,
+                                      color: theme.deepGreen,
+                                    ),
                                   ),
                                 ),
-                              ),
-                      ),
-                      AddPlantStepper(
-                        currentStep: _currentStep,
-                        labels: steps,
-                        semanticsLabels: semanticsLabels,
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      Expanded(
-                        child: SingleChildScrollView(
-                          keyboardDismissBehavior:
-                              ScrollViewKeyboardDismissBehavior.onDrag,
-                          child: _buildCurrentStep(l10n),
                         ),
-                      ),
-                    ],
+                        AddPlantStepper(
+                          currentStep: _currentStep,
+                          labels: steps,
+                          semanticsLabels: semanticsLabels,
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            keyboardDismissBehavior:
+                                ScrollViewKeyboardDismissBehavior.onDrag,
+                            child: _buildCurrentStep(l10n),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            if (!isSpeciesStep)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg,
-                  AppSpacing.xs,
-                  AppSpacing.lg,
-                  AppSpacing.xxl,
+              if (!isSpeciesStep)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    AppSpacing.xs,
+                    AppSpacing.lg,
+                    AppSpacing.xxl,
+                  ),
+                  child: footerTags,
                 ),
-                child: footerTags,
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
-
   Widget _buildCurrentStep(AppLocalizations l10n) {
     return switch (_currentStep) {
       0 => SpeciesStep(
-          searchController: _searchController,
-          manualNameController: _manualNameController,
-          isManualEntry: _isManualEntry,
-          selectedSpecies: _selectedSpecies,
-          validationError: _speciesValidationError,
-          onSearchChanged: _onSearchChanged,
-          onClearSearch: _clearSpeciesSearch,
-          onSelectSpecies: _selectSpecies,
-          onToggleManualEntry: _toggleManualEntry,
-          onEnterManualEntry: _enterManualEntry,
-          onClearManualNameValidation: _clearManualNameValidation,
-        ),
+        searchController: _searchController,
+        manualNameController: _manualNameController,
+        isManualEntry: _isManualEntry,
+        selectedSpecies: _selectedSpecies,
+        validationError: _speciesValidationError,
+        onSearchChanged: _onSearchChanged,
+        onClearSearch: _clearSpeciesSearch,
+        onSelectSpecies: _selectSpecies,
+        onToggleManualEntry: _toggleManualEntry,
+        onEnterManualEntry: _enterManualEntry,
+        onClearManualNameValidation: _clearManualNameValidation,
+      ),
       1 => PlaceStep(
-          selectedRoomId: _selectedRoomId,
-          cultivationMethod: _cultivationMethod,
-          roomSelectionError: _roomSelectionError,
-          roomCreateError: _roomCreateError,
-          isCreatingDefaultRoom: _isCreatingDefaultRoom,
-          onSelectRoom: (id) => setState(() {
-            _selectedRoomId = id;
-            _roomSelectionError = false;
-          }),
-          onCreateDefaultRoom: _createDefaultRoom,
-          onOpenNewRoomDialog: _openNewRoomDialog,
-          onSelectCultivationMethod: (method) =>
-              setState(() => _cultivationMethod = method),
-        ),
+        selectedRoomId: _selectedRoomId,
+        cultivationMethod: _cultivationMethod,
+        roomSelectionError: _roomSelectionError,
+        roomCreateError: _roomCreateError,
+        isCreatingDefaultRoom: _isCreatingDefaultRoom,
+        onSelectRoom: (id) => setState(() {
+          _selectedRoomId = id;
+          _roomSelectionError = false;
+        }),
+        onCreateDefaultRoom: _createDefaultRoom,
+        onOpenNewRoomDialog: _openNewRoomDialog,
+        onSelectCultivationMethod: (method) =>
+            setState(() => _cultivationMethod = method),
+      ),
       _ => PhotoStep(
-          selectedImage: _selectedImage,
-          onPickImage: _pickImage,
-        ),
+        plantName: _photoPlantName(),
+        selectedImage: _selectedImage,
+        error: _photoError,
+        onPickImage: _pickImage,
+      ),
     };
+  }
+
+  String _photoPlantName() {
+    final customName = _manualNameController.text.trim();
+    if (customName.isNotEmpty) return customName;
+    if (_selectedSpecies != null) return _displayCommonName(_selectedSpecies!);
+    return '';
   }
 
   void _clearManualNameValidation() {
