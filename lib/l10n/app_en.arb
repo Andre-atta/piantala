@@ -205,6 +205,104 @@
       }
     }
   },
+  "addPlantStepSpecies": "Species",
+  "addPlantStepPlace": "Place",
+  "addPlantStepPhoto": "Photo",
+  "addPlantStepStatusCurrent": "current",
+  "addPlantStepStatusComplete": "complete",
+  "addPlantStepStatusUpcoming": "up next",
+  "addPlantStepperSemantics": "{step}, {status}",
+  "@addPlantStepperSemantics": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "addPlantSpeciesTitle": "what plant is it?",
+  "addPlantSpeciesLabel": "Species",
+  "addPlantSpeciesSearchHint": "Common or scientific name",
+  "addPlantSpeciesSearchSemantics": "Search for a species",
+  "addPlantSpeciesNoResults": "No species found.",
+  "addPlantSpeciesSearchError": "Couldn't search for species: {error}",
+  "@addPlantSpeciesSearchError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "addPlantSpeciesSelectValidation": "Select a species or choose manual entry.",
+  "addPlantSpeciesManualEntry": "Can't find it? Add it manually",
+  "addPlantSpeciesManualToggle": "Can't find it: enter manually",
+  "addPlantSpeciesManualNameLabel": "Plant name",
+  "addPlantSpeciesManualNameHint": "What do you call it?",
+  "addPlantSpeciesManualNameRequired": "Enter a name for the plant.",
+  "addPlantSpeciesCustomNameLabel": "Custom name (optional)",
+  "addPlantSpeciesCustomNameHint": "What do you call it?",
+  "addPlantPlaceTitle": "Where will it live?",
+  "addPlantRoomEmptyTitle": "No rooms yet",
+  "addPlantRoomEmptyBody": "Create a room to assign your plant to it.",
+  "addPlantRoomCreateDefault": "Create Living room",
+  "addPlantRoomDefaultName": "Living room",
+  "addPlantRoomCreateDefaultSemantics": "Create and select the Living room",
+  "addPlantRoomSelectionLabel": "Choose a room",
+  "addPlantRoomSelectionValidation": "Select a room to continue.",
+  "addPlantRoomLoadingError": "Couldn't load rooms: {error}",
+  "addPlantRoomCreateError": "Couldn't create the room: {error}",
+  "@addPlantRoomCreateError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "@addPlantRoomLoadingError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "addPlantCultivationTitle": "How do you grow it?",
+  "addPlantCultivationSoil": "In soil",
+  "addPlantCultivationHydro": "Hydroponics",
+  "addPlantPhotoTitle": "a photo of {plantName}",
+  "@addPlantPhotoTitle": {
+    "placeholders": {
+      "plantName": {
+        "type": "String"
+      }
+    }
+  },
+  "addPlantPhotoEmpty": "no photo (optional)",
+  "addPlantPhotoGallery": "Gallery",
+  "addPlantPhotoCamera": "Take photo",
+  "addPlantPhotoGallerySemantics": "Choose a photo from your gallery",
+  "addPlantPhotoCameraSemantics": "Take a photo of the plant",
+  "addPlantPhotoGuidance": "From the front, with the whole pot and plant in view: this will become its card.",
+  "addPlantPhotoPickerError": "Couldn't choose a photo: {error}",
+  "@addPlantPhotoPickerError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "addPlantSaveError": "Couldn't save the plant: {error}",
+  "@addPlantSaveError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "addPlantBack": "Back",
+  "addPlantNext": "Next",
+  "addPlantSave": "Save plant",
   "settingsLogout": "Sign out",
   "settingsLanguageTitle": "Language",
   "settingsReminderTitle": "Morning reminder time",

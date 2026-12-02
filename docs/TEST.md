@@ -38,6 +38,19 @@ Prima di cominciare: build di debug o release installata sul telefono, versione 
 | P-06 | Elimina una pianta | Sparisce da Home; su Firestore sparisce dopo qualche secondo | 28/11/2026 |✅ |                                                |
 | P-07 | Sposta una pianta su un'altra stanza | Compare nella nuova stanza, non nella vecchia |            | |                                                |
 
+## AP — Aggiungi pianta (008)
+
+| ID | Cosa provare | Atteso | Data | Esito | Note |
+|---|---|---|---|---|---|
+| AP-01 | Apri il passo Foto senza selezionare un'immagine | La griglia mostra al centro «nessuna foto (facoltativa)»; non compaiono sagoma, steli, linea o etichetta | | | |
+| AP-02 | Scegli un'immagine dalla Galleria | L'immagine riempie la cornice con ritaglio cover; il nome e le scelte precedenti restano invariati | | | |
+| AP-03 | Annulla il picker di Galleria o Fotocamera | La selezione corrente resta invariata e non appare un errore | | | |
+| AP-04 | Se il picker restituisce un errore, prova a scegliere una foto | Appare una nota inline su carta; nessuno SnackBar e nessuna perdita della selezione precedente | | | |
+| AP-05 | Controlla la frase sotto le pill e ingrandisci il testo a 1,5× | La frase completa è leggibile, anche su due righe, senza tagli né overflow | | | |
+| AP-06 | Confronta il bordo del foglio nei passi Specie, Posto e Foto | Rotazione e profilo del foglio coincidono; le spille dei cartellini restano allineate al bordo | | | |
+| AP-07 | Apri il flusso Aggiungi pianta | Lo sfondo WallBackdrop è visibile e continuo in tutti e tre i passi | | | |
+| AP-08 | Tocca Scatta e completa o annulla il picker di sistema | Il picker si apre direttamente, senza nota introduttiva per il permesso | | | |
+
 ## R — Stanze
 
 | ID | Cosa provare | Atteso | Data | Esito | Note |

@@ -1,35 +1,45 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
-import 'package:piantala/presentation/screens/profile/widgets/paper_depth.dart';
+import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
+import 'package:piantala/presentation/widgets/common/paper_depth.dart';
 
 /// Foglio di carta con bordo irregolare, tre ombre sfalsate, contorno a
-/// inchiostro e le crocette agli angoli del design.
+/// inchiostro e crocette opzionali agli angoli.
 class SketchPaperBorderPainter extends CustomPainter {
   const SketchPaperBorderPainter({
     required this.fillColor,
     required this.inkColor,
     required this.seed,
+    this.showCropMarks = true,
+    this.strokeWidth = PaperComponentMetrics.paperOutlineWidth,
+    this.shadowLayers = PaperComponentMetrics.paperShadowLayers,
   });
 
   final Color fillColor;
   final Color inkColor;
   final int seed;
+  final bool showCropMarks;
+  final double strokeWidth;
+  final List<PaperShadowLayer> shadowLayers;
 
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
     final path = irregularRectPath(rect, seed: seed);
-    paintPaperDepth(canvas, path);
+    paintPaperDepth(canvas, path, layers: shadowLayers);
 
-    const overhang = ProfileMetrics.cropMarkOverhang;
     final stroke = Paint()
       ..color = inkColor
-      ..strokeWidth = ProfileMetrics.paperOutlineWidth
+      ..strokeWidth = strokeWidth
       ..style = PaintingStyle.stroke;
 
     canvas
       ..drawPath(path, Paint()..color = fillColor)
-      ..drawPath(path, stroke)
+      ..drawPath(path, stroke);
+
+    if (!showCropMarks) return;
+
+    const overhang = PaperComponentMetrics.cropMarkOverhang;
+    canvas
       ..drawLine(
         const Offset(-overhang, 0),
         Offset(size.width + overhang, 0),
@@ -56,5 +66,8 @@ class SketchPaperBorderPainter extends CustomPainter {
   bool shouldRepaint(SketchPaperBorderPainter oldDelegate) =>
       fillColor != oldDelegate.fillColor ||
       inkColor != oldDelegate.inkColor ||
-      seed != oldDelegate.seed;
+      seed != oldDelegate.seed ||
+      showCropMarks != oldDelegate.showCropMarks ||
+      strokeWidth != oldDelegate.strokeWidth ||
+      shadowLayers != oldDelegate.shadowLayers;
 }

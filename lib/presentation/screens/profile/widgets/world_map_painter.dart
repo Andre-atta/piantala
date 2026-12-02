@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
 import 'package:piantala/presentation/screens/profile/profile_palette.dart';
-import 'package:piantala/presentation/screens/profile/widgets/paper_depth.dart';
+import 'package:piantala/presentation/widgets/common/paper_depth.dart';
 
 /// Mappa invecchiata: carta con alone, pieghe, righello, sentieri, isole,
 /// rosa dei venti, percorso puntinato e due spille agli angoli.

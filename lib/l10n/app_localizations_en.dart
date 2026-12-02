@@ -360,6 +360,163 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get addPlantStepSpecies => 'Species';
+
+  @override
+  String get addPlantStepPlace => 'Place';
+
+  @override
+  String get addPlantStepPhoto => 'Photo';
+
+  @override
+  String get addPlantStepStatusCurrent => 'current';
+
+  @override
+  String get addPlantStepStatusComplete => 'complete';
+
+  @override
+  String get addPlantStepStatusUpcoming => 'up next';
+
+  @override
+  String addPlantStepperSemantics(String step, String status) {
+    return '$step, $status';
+  }
+
+  @override
+  String get addPlantSpeciesTitle => 'what plant is it?';
+
+  @override
+  String get addPlantSpeciesLabel => 'Species';
+
+  @override
+  String get addPlantSpeciesSearchHint => 'Common or scientific name';
+
+  @override
+  String get addPlantSpeciesSearchSemantics => 'Search for a species';
+
+  @override
+  String get addPlantSpeciesNoResults => 'No species found.';
+
+  @override
+  String addPlantSpeciesSearchError(Object error) {
+    return 'Couldn\'t search for species: $error';
+  }
+
+  @override
+  String get addPlantSpeciesSelectValidation =>
+      'Select a species or choose manual entry.';
+
+  @override
+  String get addPlantSpeciesManualEntry => 'Can\'t find it? Add it manually';
+
+  @override
+  String get addPlantSpeciesManualToggle => 'Can\'t find it: enter manually';
+
+  @override
+  String get addPlantSpeciesManualNameLabel => 'Plant name';
+
+  @override
+  String get addPlantSpeciesManualNameHint => 'What do you call it?';
+
+  @override
+  String get addPlantSpeciesManualNameRequired => 'Enter a name for the plant.';
+
+  @override
+  String get addPlantSpeciesCustomNameLabel => 'Custom name (optional)';
+
+  @override
+  String get addPlantSpeciesCustomNameHint => 'What do you call it?';
+
+  @override
+  String get addPlantPlaceTitle => 'Where will it live?';
+
+  @override
+  String get addPlantRoomEmptyTitle => 'No rooms yet';
+
+  @override
+  String get addPlantRoomEmptyBody =>
+      'Create a room to assign your plant to it.';
+
+  @override
+  String get addPlantRoomCreateDefault => 'Create Living room';
+
+  @override
+  String get addPlantRoomDefaultName => 'Living room';
+
+  @override
+  String get addPlantRoomCreateDefaultSemantics =>
+      'Create and select the Living room';
+
+  @override
+  String get addPlantRoomSelectionLabel => 'Choose a room';
+
+  @override
+  String get addPlantRoomSelectionValidation => 'Select a room to continue.';
+
+  @override
+  String addPlantRoomLoadingError(Object error) {
+    return 'Couldn\'t load rooms: $error';
+  }
+
+  @override
+  String addPlantRoomCreateError(Object error) {
+    return 'Couldn\'t create the room: $error';
+  }
+
+  @override
+  String get addPlantCultivationTitle => 'How do you grow it?';
+
+  @override
+  String get addPlantCultivationSoil => 'In soil';
+
+  @override
+  String get addPlantCultivationHydro => 'Hydroponics';
+
+  @override
+  String addPlantPhotoTitle(String plantName) {
+    return 'a photo of $plantName';
+  }
+
+  @override
+  String get addPlantPhotoEmpty => 'no photo (optional)';
+
+  @override
+  String get addPlantPhotoGallery => 'Gallery';
+
+  @override
+  String get addPlantPhotoCamera => 'Take photo';
+
+  @override
+  String get addPlantPhotoGallerySemantics =>
+      'Choose a photo from your gallery';
+
+  @override
+  String get addPlantPhotoCameraSemantics => 'Take a photo of the plant';
+
+  @override
+  String get addPlantPhotoGuidance =>
+      'From the front, with the whole pot and plant in view: this will become its card.';
+
+  @override
+  String addPlantPhotoPickerError(Object error) {
+    return 'Couldn\'t choose a photo: $error';
+  }
+
+  @override
+  String addPlantSaveError(Object error) {
+    return 'Couldn\'t save the plant: $error';
+  }
+
+  @override
+  String get addPlantBack => 'Back';
+
+  @override
+  String get addPlantNext => 'Next';
+
+  @override
+  String get addPlantSave => 'Save plant';
+
+  @override
   String get settingsLogout => 'Sign out';
 
   @override

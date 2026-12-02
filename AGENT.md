@@ -68,6 +68,11 @@ L'app è Android-first ma la struttura deve essere cross-platform dal giorno 1.
 Ogni plugin aggiunto DEVE avere supporto iOS documentato nel suo README.  
 Se un plugin non supporta iOS, usare un'interfaccia con stub implementation iOS.
 
+### 1.5 Nessuna modifica non richiesta
+
+Modifica solo i file elencati nella richiesta. Se serve toccarne altri, fermati e chiedi.
+A fine lavoro elenca i file toccati con una riga di motivo ciascuno. Per gli spostamenti usa un solo commit con git mv.
+
 ---
 
 ## 2. Struttura dei File
@@ -89,6 +94,9 @@ Se un plugin non supporta iOS, usare un'interfaccia con stub implementation iOS.
 | Asset illustrazione (PNG) | `assets/illustrations/<categoria>/<nome>.png` — categoria ∈ `plants`, `rooms`, `icons` |
 | Test unit | `test/unit/<dominio>/<nome>_test.dart` |
 | Test widget | `test/widget/<schermata>/<nome>_test.dart` |
+| Widget di una sola schermata | lib/presentation/screens/<nome>/widgets/<nome>.dart (misure e costanti in lib/presentation/screens/<nome>/<nome>_metrics.dart, come Home e Profilo) |
+
+Regola: un widget si sposta in widgets/common solo quando lo usa una seconda schermata. Un file schermata non deve superare circa 400 righe: i passi o le sezioni diventano widget in widgets/. Prima di disegnare nastro, spilla, foglio, post-it, polaroid o simili, cerca in `widgets/common` e in `screens/*/widgets`. Se esiste, riusalo; se lo usano due schermate, spostalo in `common` con un commit separato.
 
 ### 2.2 Naming Conventions
 
@@ -384,6 +392,10 @@ Metafore per schermata: Home = stanza con mensola; schede = erbario; risultati d
 | `TornPaperSheet` | Foglio con bordo inferiore strappato, colori carta, righe opzionali e nastro o puntina |
 | `HangingTag` | Azione appesa per dialoghi, con varianti primaria, secondaria e pericolo |
 | `PaperDialogScaffold` / `showPaperDialog` | Struttura, transizione e sfondo oscurato dei dialoghi cartacei |
+| `paper_depth.dart` (`paintPaperDepth`, `irregularRectPath`, `drawDashedPath`, `paintTactilePin`) | Ombre sfalsate dei fogli, bordi irregolari deterministici, tracciati tratteggiati e spilla tattile |
+| `TactilePinDot` | Spilla tattile con ombra e riflesso (bacheca, cartellini stanza) |
+| `SketchPaperBorderPainter` | Foglio di carta con bordo irregolare, tre ombre (`paintPaperDepth`), contorno a inchiostro e crocette opzionali |
+| `PaperTape` / `paintPaperTape` | Nastro adesivo di carta con opacità, dimensioni, rotazione e bordo seghettato opzionale |
 | `CompassDialPainter` | Quadrante della bussola delle Stanze, Nord fisso e ago direzionale |
 | Puntina | Menu, bussola, cancella testo |
 | Testo con sottolineatura a mano | Azioni secondarie (Annulla) |
@@ -557,6 +569,21 @@ Ogni `catch` in repository o service DEVE rilanciare come `AppException`, mai co
 4. Se hai dubbi sulla sicurezza → **nega per default**, non procedere
 5. Mai fare assunzioni silenziose su percorsi Firestore o schemi Isar — sono definiti in `DATABASE_SCHEMA.md` e sono vincolanti
 
+## 14. Workflow per feature (`ai_specs/`)
+
+Ogni feature non banale si sviluppa con questo flusso. Non iniziare a scrivere codice se manca uno dei passi 1-3.
+
+1. **Requisiti**: leggi `ai_specs/NNN-nome-feature.md` per intero (obiettivo, fuori ambito, requisiti, criteri di accettazione).
+2. **Riferimenti visivi**: apri tutte le immagini in `ai_specs/imag/NNN-references/NNN-nome-feature/`. Sono la fonte di verità per proporzioni, spaziature, inclinazioni, ombre e testi. Se un'immagine e un requisito divergono, vale l'immagine: segnalalo nei tweaks.
+3. **Piano**: scrivi `ai_specs/NNN-nome-feature-plan.md` (approccio, fasi numerate, file nuovi e modificati, rischi, follow-up esclusi, stato a caselle). Mostralo ad Andrea e aspetta il via prima di implementare.
+4. **Implementazione a fasi**: una fase per volta, nell'ordine del piano. Alla fine di ogni fase aggiorna le caselle di stato nel piano.
+5. **Ritocchi**: ogni modifica che si discosta dal piano o dai requisiti (e ogni correzione chiesta da Andrea a lavoro fatto) si registra in `ai_specs/NNN-nome-feature-tweaks.md`: data, cosa, perché, file.
+6. **Verifica e consegna**: se non puoi eseguire analyze, test o golden, dichiaralo esplicitamente nel riepilogo finale e lascia i comandi da lanciare in `docs/TEST.md`. Andrea gestisce commit, push e PR (vedi 10); il piano è la descrizione della PR.
+
+Regole della cartella:
+- I file `ai_specs/` sono memoria persistente: non cancellarli, non riscriverli per intero, aggiornali.
+- Non modificare i requisiti (`NNN-nome-feature.md`) senza il consenso di Andrea; proponi la modifica nei tweaks.
+- Non spostare o rinominare le immagini.
 ---
 
-*Versione: 1.2.0 (bozza del 7 novembre 2026, scritta senza accesso al codice aggiornato) — da riallineare al repository e da aggiornare a ogni modifica architetturale significativa*
+*Versione: 1.3.0 (bozza del 01 dicembre 2026) — da riallineare al repository e da aggiornare a ogni modifica architetturale significativa*

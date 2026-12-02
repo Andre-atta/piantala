@@ -1,23 +1,44 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
-import 'package:piantala/presentation/screens/profile/profile_palette.dart';
 
-/// Parete d'intonaco dietro la Bacheca: luce morbida dall'alto, grana fine
-/// e vignettatura ai bordi. Riempie tutto lo schermo, barra di stato compresa.
+/// Parete d'intonaco con luce morbida, grana fine e vignettatura ai bordi.
 class WallBackdrop extends StatelessWidget {
-  const WallBackdrop({required this.child, super.key});
+  const WallBackdrop({
+    required this.child,
+    required this.wallColor,
+    required this.lightColor,
+    required this.shadeColor,
+    this.blotchCount = 36,
+    this.strokeCount = 90,
+    this.grainCount = 1600,
+    super.key,
+  });
 
   final Widget child;
+  final Color wallColor;
+  final Color lightColor;
+  final Color shadeColor;
+  final int blotchCount;
+  final int strokeCount;
+  final int grainCount;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const RepaintBoundary(
-          child: CustomPaint(painter: _WallPainter()),
+        RepaintBoundary(
+          child: CustomPaint(
+            painter: _WallPainter(
+              wallColor: wallColor,
+              lightColor: lightColor,
+              shadeColor: shadeColor,
+              blotchCount: blotchCount,
+              strokeCount: strokeCount,
+              grainCount: grainCount,
+            ),
+          ),
         ),
         child,
       ],
@@ -26,13 +47,27 @@ class WallBackdrop extends StatelessWidget {
 }
 
 class _WallPainter extends CustomPainter {
-  const _WallPainter();
+  const _WallPainter({
+    required this.wallColor,
+    required this.lightColor,
+    required this.shadeColor,
+    required this.blotchCount,
+    required this.strokeCount,
+    required this.grainCount,
+  });
+
+  final Color wallColor;
+  final Color lightColor;
+  final Color shadeColor;
+  final int blotchCount;
+  final int strokeCount;
+  final int grainCount;
 
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
     canvas
-      ..drawRect(rect, Paint()..color = ProfilePalette.wall)
+      ..drawRect(rect, Paint()..color = wallColor)
       ..drawRect(
         rect,
         Paint()
@@ -40,8 +75,8 @@ class _WallPainter extends CustomPainter {
             center: const Alignment(0, -0.5),
             radius: 1.1,
             colors: [
-              ProfilePalette.wallLight.withValues(alpha: 0.55),
-              ProfilePalette.wallLight.withValues(alpha: 0),
+              lightColor.withValues(alpha: 0.55),
+              lightColor.withValues(alpha: 0),
             ],
           ).createShader(rect),
       );
@@ -49,7 +84,7 @@ class _WallPainter extends CustomPainter {
     final random = math.Random(7);
 
     // Macchie morbide d'intonaco: zone più chiare e più scure.
-    for (var i = 0; i < ProfileMetrics.wallBlotchCount; i++) {
+    for (var i = 0; i < blotchCount; i++) {
       final at = Offset(
         random.nextDouble() * size.width,
         random.nextDouble() * size.height,
@@ -59,14 +94,15 @@ class _WallPainter extends CustomPainter {
         at,
         radius,
         Paint()
-          ..color = (i.isEven ? ProfilePalette.wallLight : ProfilePalette.wallShade)
-              .withValues(alpha: i.isEven ? 0.22 : 0.10)
+          ..color = (i.isEven ? lightColor : shadeColor).withValues(
+            alpha: i.isEven ? 0.22 : 0.10,
+          )
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.6),
       );
     }
 
     // Passate di spatola: tratti lunghi e leggeri, quasi orizzontali.
-    for (var i = 0; i < ProfileMetrics.wallStrokeCount; i++) {
+    for (var i = 0; i < strokeCount; i++) {
       final start = Offset(
         random.nextDouble() * size.width,
         random.nextDouble() * size.height,
@@ -84,8 +120,9 @@ class _WallPainter extends CustomPainter {
       canvas.drawPath(
         path,
         Paint()
-          ..color = (i.isEven ? ProfilePalette.wallLight : ProfilePalette.wallShade)
-              .withValues(alpha: i.isEven ? 0.35 : 0.12)
+          ..color = (i.isEven ? lightColor : shadeColor).withValues(
+            alpha: i.isEven ? 0.35 : 0.12,
+          )
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1 + random.nextDouble() * 2.2
           ..strokeCap = StrokeCap.round,
@@ -93,11 +130,9 @@ class _WallPainter extends CustomPainter {
     }
 
     // Grana fine.
-    final light = Paint()
-      ..color = ProfilePalette.wallLight.withValues(alpha: 0.6);
-    final dark = Paint()
-      ..color = ProfilePalette.wallShade.withValues(alpha: 0.22);
-    for (var i = 0; i < ProfileMetrics.wallGrainCount; i++) {
+    final light = Paint()..color = lightColor.withValues(alpha: 0.6);
+    final dark = Paint()..color = shadeColor.withValues(alpha: 0.22);
+    for (var i = 0; i < grainCount; i++) {
       final at = Offset(
         random.nextDouble() * size.width,
         random.nextDouble() * size.height,
@@ -115,8 +150,8 @@ class _WallPainter extends CustomPainter {
         ..shader = RadialGradient(
           radius: 0.95,
           colors: [
-            ProfilePalette.wallShade.withValues(alpha: 0),
-            ProfilePalette.wallShade.withValues(alpha: 0.32),
+            shadeColor.withValues(alpha: 0),
+            shadeColor.withValues(alpha: 0.32),
           ],
           stops: const [0.6, 1],
         ).createShader(rect),
@@ -124,5 +159,11 @@ class _WallPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_WallPainter oldDelegate) => false;
+  bool shouldRepaint(_WallPainter oldDelegate) =>
+      wallColor != oldDelegate.wallColor ||
+      lightColor != oldDelegate.lightColor ||
+      shadeColor != oldDelegate.shadeColor ||
+      blotchCount != oldDelegate.blotchCount ||
+      strokeCount != oldDelegate.strokeCount ||
+      grainCount != oldDelegate.grainCount;
 }

@@ -722,6 +722,282 @@ abstract class AppLocalizations {
   /// **'Errore: {error}'**
   String encyclopediaError(Object error);
 
+  /// No description provided for @addPlantStepSpecies.
+  ///
+  /// In it, this message translates to:
+  /// **'Specie'**
+  String get addPlantStepSpecies;
+
+  /// No description provided for @addPlantStepPlace.
+  ///
+  /// In it, this message translates to:
+  /// **'Posto'**
+  String get addPlantStepPlace;
+
+  /// No description provided for @addPlantStepPhoto.
+  ///
+  /// In it, this message translates to:
+  /// **'Foto'**
+  String get addPlantStepPhoto;
+
+  /// No description provided for @addPlantStepStatusCurrent.
+  ///
+  /// In it, this message translates to:
+  /// **'corrente'**
+  String get addPlantStepStatusCurrent;
+
+  /// No description provided for @addPlantStepStatusComplete.
+  ///
+  /// In it, this message translates to:
+  /// **'completato'**
+  String get addPlantStepStatusComplete;
+
+  /// No description provided for @addPlantStepStatusUpcoming.
+  ///
+  /// In it, this message translates to:
+  /// **'da fare'**
+  String get addPlantStepStatusUpcoming;
+
+  /// No description provided for @addPlantStepperSemantics.
+  ///
+  /// In it, this message translates to:
+  /// **'{step}, {status}'**
+  String addPlantStepperSemantics(String step, String status);
+
+  /// No description provided for @addPlantSpeciesTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'che pianta è?'**
+  String get addPlantSpeciesTitle;
+
+  /// No description provided for @addPlantSpeciesLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Specie'**
+  String get addPlantSpeciesLabel;
+
+  /// No description provided for @addPlantSpeciesSearchHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome comune o scientifico'**
+  String get addPlantSpeciesSearchHint;
+
+  /// No description provided for @addPlantSpeciesSearchSemantics.
+  ///
+  /// In it, this message translates to:
+  /// **'Cerca una specie'**
+  String get addPlantSpeciesSearchSemantics;
+
+  /// No description provided for @addPlantSpeciesNoResults.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna specie trovata.'**
+  String get addPlantSpeciesNoResults;
+
+  /// No description provided for @addPlantSpeciesSearchError.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è stato possibile cercare le specie: {error}'**
+  String addPlantSpeciesSearchError(Object error);
+
+  /// No description provided for @addPlantSpeciesSelectValidation.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona una specie o scegli l\'inserimento manuale.'**
+  String get addPlantSpeciesSelectValidation;
+
+  /// No description provided for @addPlantSpeciesManualEntry.
+  ///
+  /// In it, this message translates to:
+  /// **'Non la trovi? Inserimento manuale'**
+  String get addPlantSpeciesManualEntry;
+
+  /// No description provided for @addPlantSpeciesManualToggle.
+  ///
+  /// In it, this message translates to:
+  /// **'Non la trovo: inserimento manuale'**
+  String get addPlantSpeciesManualToggle;
+
+  /// No description provided for @addPlantSpeciesManualNameLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome della pianta'**
+  String get addPlantSpeciesManualNameLabel;
+
+  /// No description provided for @addPlantSpeciesManualNameHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Come la chiami?'**
+  String get addPlantSpeciesManualNameHint;
+
+  /// No description provided for @addPlantSpeciesManualNameRequired.
+  ///
+  /// In it, this message translates to:
+  /// **'Inserisci un nome per la pianta.'**
+  String get addPlantSpeciesManualNameRequired;
+
+  /// No description provided for @addPlantSpeciesCustomNameLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome personalizzato (opzionale)'**
+  String get addPlantSpeciesCustomNameLabel;
+
+  /// No description provided for @addPlantSpeciesCustomNameHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Come la chiami?'**
+  String get addPlantSpeciesCustomNameHint;
+
+  /// No description provided for @addPlantPlaceTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Dove sta?'**
+  String get addPlantPlaceTitle;
+
+  /// No description provided for @addPlantRoomEmptyTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna stanza'**
+  String get addPlantRoomEmptyTitle;
+
+  /// No description provided for @addPlantRoomEmptyBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Crea una stanza per assegnare qui la tua pianta.'**
+  String get addPlantRoomEmptyBody;
+
+  /// No description provided for @addPlantRoomCreateDefault.
+  ///
+  /// In it, this message translates to:
+  /// **'Crea stanza Soggiorno'**
+  String get addPlantRoomCreateDefault;
+
+  /// No description provided for @addPlantRoomDefaultName.
+  ///
+  /// In it, this message translates to:
+  /// **'Soggiorno'**
+  String get addPlantRoomDefaultName;
+
+  /// No description provided for @addPlantRoomCreateDefaultSemantics.
+  ///
+  /// In it, this message translates to:
+  /// **'Crea la stanza Soggiorno e selezionala'**
+  String get addPlantRoomCreateDefaultSemantics;
+
+  /// No description provided for @addPlantRoomSelectionLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli una stanza'**
+  String get addPlantRoomSelectionLabel;
+
+  /// No description provided for @addPlantRoomSelectionValidation.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona una stanza per continuare.'**
+  String get addPlantRoomSelectionValidation;
+
+  /// No description provided for @addPlantRoomLoadingError.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è stato possibile caricare le stanze: {error}'**
+  String addPlantRoomLoadingError(Object error);
+
+  /// No description provided for @addPlantRoomCreateError.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è stato possibile creare la stanza: {error}'**
+  String addPlantRoomCreateError(Object error);
+
+  /// No description provided for @addPlantCultivationTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Come la coltivi?'**
+  String get addPlantCultivationTitle;
+
+  /// No description provided for @addPlantCultivationSoil.
+  ///
+  /// In it, this message translates to:
+  /// **'In terra'**
+  String get addPlantCultivationSoil;
+
+  /// No description provided for @addPlantCultivationHydro.
+  ///
+  /// In it, this message translates to:
+  /// **'Idrocoltura'**
+  String get addPlantCultivationHydro;
+
+  /// No description provided for @addPlantPhotoTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'una foto di {plantName}'**
+  String addPlantPhotoTitle(String plantName);
+
+  /// No description provided for @addPlantPhotoEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'nessuna foto (facoltativa)'**
+  String get addPlantPhotoEmpty;
+
+  /// No description provided for @addPlantPhotoGallery.
+  ///
+  /// In it, this message translates to:
+  /// **'Galleria'**
+  String get addPlantPhotoGallery;
+
+  /// No description provided for @addPlantPhotoCamera.
+  ///
+  /// In it, this message translates to:
+  /// **'Scatta'**
+  String get addPlantPhotoCamera;
+
+  /// No description provided for @addPlantPhotoGallerySemantics.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli una foto dalla galleria'**
+  String get addPlantPhotoGallerySemantics;
+
+  /// No description provided for @addPlantPhotoCameraSemantics.
+  ///
+  /// In it, this message translates to:
+  /// **'Scatta una foto della pianta'**
+  String get addPlantPhotoCameraSemantics;
+
+  /// No description provided for @addPlantPhotoGuidance.
+  ///
+  /// In it, this message translates to:
+  /// **'Scatta con vaso e pianta interi: diventerà la sua scheda.'**
+  String get addPlantPhotoGuidance;
+
+  /// No description provided for @addPlantPhotoPickerError.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è stato possibile scegliere la foto: {error}'**
+  String addPlantPhotoPickerError(Object error);
+
+  /// No description provided for @addPlantSaveError.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è stato possibile salvare la pianta: {error}'**
+  String addPlantSaveError(Object error);
+
+  /// No description provided for @addPlantBack.
+  ///
+  /// In it, this message translates to:
+  /// **'Indietro'**
+  String get addPlantBack;
+
+  /// No description provided for @addPlantNext.
+  ///
+  /// In it, this message translates to:
+  /// **'Avanti'**
+  String get addPlantNext;
+
+  /// No description provided for @addPlantSave.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva pianta'**
+  String get addPlantSave;
+
   /// No description provided for @settingsLogout.
   ///
   /// In it, this message translates to:

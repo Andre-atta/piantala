@@ -6,12 +6,24 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/app_colors.dart';
+import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/domain/entities/plant_entity.dart';
 import 'package:piantala/domain/entities/room_entity.dart';
+import 'package:piantala/l10n/app_localizations.dart';
 import 'package:piantala/presentation/providers/auth_providers.dart';
 import 'package:piantala/presentation/providers/plant_providers.dart';
 import 'package:piantala/presentation/providers/room_providers.dart';
 import 'package:piantala/presentation/providers/species_search_providers.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_metrics.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_stepper.dart';
+import 'package:piantala/presentation/screens/add_plant/widgets/photo_step.dart';
+import 'package:piantala/presentation/screens/add_plant/widgets/place_step.dart';
+import 'package:piantala/presentation/screens/add_plant/widgets/species_paper_sheet.dart';
+import 'package:piantala/presentation/screens/add_plant/widgets/species_step.dart';
+import 'package:piantala/presentation/screens/rooms/widgets/room_dialog.dart';
+import 'package:piantala/presentation/widgets/common/hanging_tag.dart';
+import 'package:piantala/presentation/widgets/common/paper_dialog.dart';
+import 'package:piantala/presentation/widgets/common/wall_backdrop.dart';
 import 'package:piantala/presentation/widgets/opb_contribution_sheet.dart';
 import 'package:uuid/uuid.dart';
 
@@ -24,22 +36,20 @@ class AddPlantScreen extends ConsumerStatefulWidget {
 
 class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
   int _currentStep = 0;
-
-  // Step 1: Specie
   final _searchController = TextEditingController();
+  final _manualNameController = TextEditingController();
   Map<String, dynamic>? _selectedSpecies;
   bool _isManualEntry = false;
-  final _manualNameController = TextEditingController();
+  SpeciesValidationError? _speciesValidationError;
 
-  // Step 1: Metodo di coltivazione
-  String _cultivationMethod = 'soil'; // 'soil' | 'hydro'
-
-  // Step 2: Stanza
+  String _cultivationMethod = 'soil';
   String? _selectedRoomId;
-
-  // Step 3: Foto
   File? _selectedImage;
+  String? _photoError;
   bool _isSaving = false;
+  bool _isCreatingDefaultRoom = false;
+  bool _roomSelectionError = false;
+  String? _roomCreateError;
 
   @override
   void dispose() {
@@ -49,25 +59,124 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
   }
 
   void _onSearchChanged(String value) {
+    setState(() {
+      _selectedSpecies = null;
+      _speciesValidationError = null;
+    });
     ref.read(speciesSearchProvider.notifier).search(value);
   }
 
-  Future<void> _pickImage(ImageSource source) async {
-    final picker = ImagePicker();
-    final picked = await picker.pickImage(
-      source: source,
-      imageQuality: 70, // Compressione
-      maxWidth: 1024,
+  void _enterManualEntry() {
+    setState(() {
+      _isManualEntry = true;
+      _selectedSpecies = null;
+      _speciesValidationError = null;
+    });
+  }
+
+  void _toggleManualEntry() {
+    setState(() {
+      _isManualEntry = !_isManualEntry;
+      _selectedSpecies = null;
+      _speciesValidationError = null;
+    });
+  }
+
+  void _selectSpecies(Map<String, dynamic> species) {
+    final displayName = _displayCommonName(species);
+    setState(() {
+      _selectedSpecies = species;
+      _speciesValidationError = null;
+      _searchController.value = TextEditingValue(
+        text: displayName,
+        selection: TextSelection.collapsed(offset: displayName.length),
+      );
+    });
+    FocusScope.of(context).unfocus();
+  }
+
+  String _scientificName(Map<String, dynamic> species) {
+    final scientific = species['scientific_name'];
+    if (scientific is String) return scientific;
+    if (scientific is List && scientific.isNotEmpty) {
+      return scientific.first.toString();
+    }
+    return '';
+  }
+
+  String _displayCommonName(Map<String, dynamic> species) {
+    final commonName = (species['common_name'] as String?)?.trim();
+    return capitalizeFirst(
+      commonName == null || commonName.isEmpty
+          ? _scientificName(species)
+          : commonName,
     );
-    if (picked != null) {
-      setState(() {
-        _selectedImage = File(picked.path);
-      });
+  }
+
+  void _clearSpeciesSearch() {
+    _searchController.clear();
+    _onSearchChanged('');
+  }
+
+  void _continue() {
+    if (_currentStep == 0) {
+      if (_isManualEntry) {
+        if (_manualNameController.text.trim().isEmpty) {
+          setState(() {
+            _speciesValidationError = SpeciesValidationError.manualName;
+          });
+          return;
+        }
+      } else if (_selectedSpecies == null) {
+        setState(() {
+          _speciesValidationError = SpeciesValidationError.species;
+        });
+        return;
+      }
+    } else if (_currentStep == 1) {
+      final rooms = ref.read(roomsProvider).valueOrNull ?? const [];
+      if (_selectedRoomId == null ||
+          !rooms.any((room) => room.id == _selectedRoomId)) {
+        setState(() => _roomSelectionError = true);
+        return;
+      }
+    } else {
+      _savePlant();
+      return;
+    }
+
+    FocusScope.of(context).unfocus();
+    setState(() => _currentStep++);
+  }
+
+  Future<void> _pickImage(ImageSource source) async {
+    if (mounted) setState(() => _photoError = null);
+    try {
+      final picker = ImagePicker();
+      final picked = await picker.pickImage(
+        source: source,
+        imageQuality: 70,
+        maxWidth: 1024,
+      );
+      if (picked != null && mounted) {
+        setState(() => _selectedImage = File(picked.path));
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _photoError = AppLocalizations.of(
+            context,
+          )!.addPlantPhotoPickerError(error),
+        );
+      }
     }
   }
 
   Future<void> _savePlant() async {
-    setState(() => _isSaving = true);
+    setState(() {
+      _isSaving = true;
+      _photoError = null;
+    });
     try {
       final user = ref.read(currentUserProvider);
       if (user == null) throw Exception('Utente non autenticato');
@@ -84,10 +193,10 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
       String? photoUrl;
 
       if (_selectedImage != null) {
-        final storageRef = FirebaseStorage.instance
-            .ref()
-            .child('users/${user.uid}/plants/$plantId/'
-                '${DateTime.now().toUtc().millisecondsSinceEpoch}.jpg');
+        final storageRef = FirebaseStorage.instance.ref().child(
+          'users/${user.uid}/plants/$plantId/'
+          '${DateTime.now().toUtc().millisecondsSinceEpoch}.jpg',
+        );
 
         await storageRef.putFile(
           _selectedImage!,
@@ -107,16 +216,13 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
         }
       }
 
-      // Calcola defaults acqua in base al metodo di coltivazione
       final isHydro = _cultivationMethod == 'hydro';
-
-      // Scarica dettagli da cache se abbiamo apiId
       WateringConfigEntity? wateringConfig;
       if (speciesApiId != null && !isHydro) {
-        // Solo per terra: usa frequenza da Perenual
         try {
-          final details =
-              await ref.read(speciesDetailsProvider(speciesApiId).future);
+          final details = await ref.read(
+            speciesDetailsProvider(speciesApiId).future,
+          );
           wateringConfig = WateringConfigEntity(
             frequencyDays: details['wateringFrequencyDays'] as int? ?? 7,
           );
@@ -124,37 +230,27 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
             photoUrl = details['imageUrl'] as String?;
           }
         } catch (e) {
-          wateringConfig = const WateringConfigEntity(
-            frequencyDays: 7,
-          );
+          wateringConfig = const WateringConfigEntity(frequencyDays: 7);
         }
       } else if (isHydro) {
-        // Idrocoltura: ignora API, usa default 3 giorni per cambio/rabbocco
-        wateringConfig = const WateringConfigEntity(
-          frequencyDays: 3,
-        );
+        wateringConfig = const WateringConfigEntity(frequencyDays: 3);
         if (speciesApiId != null) {
-          // Prova comunque a recuperare la foto dall'API
           try {
-            final details =
-                await ref.read(speciesDetailsProvider(speciesApiId).future);
+            final details = await ref.read(
+              speciesDetailsProvider(speciesApiId).future,
+            );
             if (photoUrl == null && details['imageUrl'] != null) {
               photoUrl = details['imageUrl'] as String?;
             }
           } catch (_) {}
         }
       } else {
-        // Manuale senza specie: default terra 7 giorni
-        wateringConfig = const WateringConfigEntity(
-          frequencyDays: 7,
-        );
+        wateringConfig = const WateringConfigEntity(frequencyDays: 7);
       }
 
-      // FertilizingConfig: safe default opzionale
       final fertilizingConfig = FertilizingConfigEntity(
         frequencyDays: isHydro ? 15 : 30,
       );
-
       final newPlant = PlantEntity(
         id: plantId,
         userId: user.uid,
@@ -182,351 +278,257 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
             prefillPid: customName,
           );
         }
-        if (mounted) {
-          context.pop();
-        }
+        if (mounted) context.pop();
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Errore: $e')),
+        setState(
+          () =>
+              _photoError = AppLocalizations.of(context)!.addPlantSaveError(e),
         );
       }
     } finally {
-      if (mounted) {
-        setState(() => _isSaving = false);
-      }
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  void _goBack() {
+    if (_currentStep > 0) {
+      FocusScope.of(context).unfocus();
+      setState(() => _currentStep--);
+    } else {
+      context.pop();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Nuova Pianta',
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontFamily: 'DMSerifDisplay',
+    final l10n = AppLocalizations.of(context)!;
+    final theme = context.piantala;
+    final steps = [
+      l10n.addPlantStepSpecies,
+      l10n.addPlantStepPlace,
+      l10n.addPlantStepPhoto,
+    ];
+    final statuses = [
+      l10n.addPlantStepStatusCurrent,
+      l10n.addPlantStepStatusComplete,
+      l10n.addPlantStepStatusUpcoming,
+    ];
+    final semanticsLabels = [
+      for (var index = 0; index < steps.length; index++)
+        l10n.addPlantStepperSemantics(
+          steps[index],
+          index < _currentStep
+              ? statuses[1]
+              : index == _currentStep
+              ? statuses[0]
+              : statuses[2],
+        ),
+    ];
+    final isSpeciesStep = _currentStep == 0;
+    final footerTags = Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        SizedBox(
+          width: AddPlantMetrics.footerTagWidth,
+          child: HangingTag(
+            key: const ValueKey('add-plant-back'),
+            label: l10n.addPlantBack,
+            variant: HangingTagVariant.secondary,
+            mirrored: true,
+            rotationDegrees: isSpeciesStep
+                ? AddPlantMetrics.speciesBackTagRotationDegrees
+                : null,
+            onPressed: _isSaving ? null : _goBack,
           ),
         ),
-        backgroundColor: theme.scaffoldBackgroundColor,
-        elevation: 0,
-      ),
-      body: Stepper(
-        currentStep: _currentStep,
-        onStepContinue: () {
-          if (_currentStep == 0) {
-            if (!_isManualEntry && _selectedSpecies == null) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content:
-                      Text('Seleziona una specie o usa inserimento manuale'),
-                ),
-              );
-              return;
-            }
-            if (_isManualEntry && _manualNameController.text.trim().isEmpty) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                    content: Text('Inserisci un nome per la pianta'),),
-              );
-              return;
-            }
-            setState(() => _currentStep++);
-          } else if (_currentStep == 1) {
-            if (_selectedRoomId == null) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Seleziona una stanza')),
-              );
-              return;
-            }
-            setState(() => _currentStep++);
-          } else if (_currentStep == 2) {
-            _savePlant();
-          }
-        },
-        onStepCancel: () {
-          if (_currentStep > 0) {
-            setState(() => _currentStep--);
-          } else {
-            context.pop();
-          }
-        },
-        controlsBuilder: (context, details) {
-          final isLastStep = _currentStep == 2;
-          return Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.md),
-            child: Row(
-              children: [
-                FilledButton(
-                  onPressed: _isSaving ? null : details.onStepContinue,
-                  child: _isSaving
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : Text(isLastStep ? 'Salva Pianta' : 'Avanti'),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                TextButton(
-                  onPressed: _isSaving ? null : details.onStepCancel,
-                  child: const Text('Indietro'),
-                ),
-              ],
-            ),
-          );
-        },
-        steps: [
-          Step(
-            title: const Text('Specie'),
-            isActive: _currentStep >= 0,
-            state: _currentStep > 0 ? StepState.complete : StepState.indexed,
-            content: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // ── Selettore metodo di coltivazione ──
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Metodo di coltivazione',
-                        style: theme.textTheme.labelLarge,
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      SegmentedButton<String>(
-                        segments: const [
-                          ButtonSegment(
-                            value: 'soil',
-                            label: Text('In terra 🪴'),
-                            icon: Icon(Icons.grass),
-                          ),
-                          ButtonSegment(
-                            value: 'hydro',
-                            label: Text('Idrocoltura 💧'),
-                            icon: Icon(Icons.water),
-                          ),
-                        ],
-                        selected: {_cultivationMethod},
-                        onSelectionChanged: (sel) {
-                          setState(() => _cultivationMethod = sel.first);
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-                // ── Selezione specie ──
-                SwitchListTile(
-                  title: const Text('Inserimento manuale'),
-                  value: _isManualEntry,
-                  onChanged: (val) {
-                    setState(() {
-                      _isManualEntry = val;
-                      _selectedSpecies = null;
-                    });
-                  },
-                ),
-                TextField(
-                  controller: _manualNameController,
-                  decoration: InputDecoration(
-                    labelText: _isManualEntry
-                        ? 'Nome della pianta (obbligatorio)'
-                        : 'Nome personalizzato (opzionale)',
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                if (!_isManualEntry) ...[
-                  TextField(
-                    controller: _searchController,
-                    onChanged: _onSearchChanged,
-                    decoration: const InputDecoration(
-                      labelText: 'Cerca specie nel database...',
-                      prefixIcon: Icon(Icons.search),
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  _buildSearchResults(),
-                ],
-              ],
-            ),
+        SizedBox(
+          width: AddPlantMetrics.footerTagWidth,
+          child: HangingTag(
+            key: const ValueKey('add-plant-next'),
+            label: _currentStep == 2 ? l10n.addPlantSave : l10n.addPlantNext,
+            rotationDegrees: isSpeciesStep
+                ? AddPlantMetrics.speciesNextTagRotationDegrees
+                : null,
+            onPressed: _isSaving ? null : _continue,
           ),
-          Step(
-            title: const Text('Stanza'),
-            isActive: _currentStep >= 1,
-            state: _currentStep > 1 ? StepState.complete : StepState.indexed,
-            content: _buildRoomSelection(),
-          ),
-          Step(
-            title: const Text('Foto (opzionale)'),
-            isActive: _currentStep >= 2,
-            content: Column(
-              children: [
-                if (_selectedImage != null)
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                    child: Image.file(
-                      _selectedImage!,
-                      height: 200,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
-                  )
-                else
-                  Container(
-                    height: 200,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(AppRadius.md),
-                    ),
-                    child: Icon(
-                      Icons.camera_alt,
-                      size: 64,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                const SizedBox(height: AppSpacing.md),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    ElevatedButton.icon(
-                      icon: const Icon(Icons.camera),
-                      label: const Text('Fotocamera'),
-                      onPressed: () => _pickImage(ImageSource.camera),
-                    ),
-                    ElevatedButton.icon(
-                      icon: const Icon(Icons.photo_library),
-                      label: const Text('Galleria'),
-                      onPressed: () => _pickImage(ImageSource.gallery),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
-  }
 
-  Widget _buildSearchResults() {
-    final searchState = ref.watch(speciesSearchProvider);
-
-    return searchState.when(
-      data: (results) {
-        if (results.isEmpty && _searchController.text.isNotEmpty) {
-          return const Padding(
-            padding: EdgeInsets.all(AppSpacing.md),
-            child: Text('Nessun risultato trovato.'),
-          );
-        }
-        return ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: results.length > 5 ? 5 : results.length, // Max 5 risultati
-          itemBuilder: (context, index) {
-            final species = results[index];
-            final speciesId = species['pid'] as String?;
-            final isSelected = _selectedSpecies?['pid'] == speciesId;
-            final dynamic defaultImage = species['default_image'];
-            final imageUrl = (defaultImage is Map)
-                ? defaultImage['thumbnail'] as String?
-                : null;
-
-            return ListTile(
-              leading: imageUrl != null
-                  ? CircleAvatar(backgroundImage: NetworkImage(imageUrl))
-                  : const CircleAvatar(child: Icon(Icons.eco)),
-              title: Text((species['common_name'] as String?) ?? 'Sconosciuto'),
-              subtitle: Text(
-                (species['scientific_name'] as String?) ?? '',
-              ),
-              trailing: isSelected
-                  ? const Icon(Icons.check_circle, color: AppColors.success)
-                  : null,
-              selected: isSelected,
-              onTap: () {
-                setState(() {
-                  _selectedSpecies = species;
-                });
-              },
-            );
-          },
-        );
-      },
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, _) => Text(
-        'Errore: $error',
-        style: const TextStyle(color: AppColors.error),
-      ),
-    );
-  }
-
-  Widget _buildRoomSelection() {
-    final roomsState = ref.watch(roomsProvider);
-
-    return roomsState.when(
-      data: (rooms) {
-        if (rooms.isEmpty) {
-          // Creazione rapida di una stanza di default se non esistono
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: WallBackdrop(
+        wallColor: theme.paperTan,
+        lightColor: theme.cream,
+        shadeColor: theme.cabinetSide,
+        child: SafeArea(
+          child: Column(
             children: [
-              const Text('Nessuna stanza creata. Ne creeremo una di default.'),
-              const SizedBox(height: AppSpacing.sm),
-              FilledButton.tonal(
-                onPressed: () async {
-                  final repo = ref.read(roomRepositoryProvider);
-                  final user = ref.read(currentUserProvider);
-                  if (user == null) return;
-                  final newRoom = RoomEntity(
-                    id: const Uuid().v4(),
-                    userId: user.uid,
-                    name: 'Soggiorno',
-                    exposure: 'UNKNOWN',
-                    createdAt: DateTime.now(),
-                  );
-                  await repo.addRoom(newRoom);
-                  setState(() {
-                    _selectedRoomId = newRoom.id;
-                  });
-                },
-                child: const Text('Crea stanza "Soggiorno"'),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.md,
+                    AppSpacing.xl,
+                    AppSpacing.md,
+                    0,
+                  ),
+                  child: SpeciesPaperSheet(
+                    footer: isSpeciesStep ? footerTags : null,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: isSpeciesStep
+                              ? const SizedBox(
+                                  height: AddPlantMetrics.iconPillMinimumTarget,
+                                )
+                              : Semantics(
+                                  button: true,
+                                  label: l10n.commonButtonClose,
+                                  child: IconButton(
+                                    key: const ValueKey('add-plant-close'),
+                                    tooltip: l10n.commonButtonClose,
+                                    constraints: const BoxConstraints(
+                                      minWidth:
+                                          AddPlantMetrics.iconPillMinimumTarget,
+                                      minHeight:
+                                          AddPlantMetrics.iconPillMinimumTarget,
+                                    ),
+                                    padding: EdgeInsets.zero,
+                                    onPressed: () => context.pop(),
+                                    icon: Icon(
+                                      Icons.close,
+                                      color: theme.deepGreen,
+                                    ),
+                                  ),
+                                ),
+                        ),
+                        AddPlantStepper(
+                          currentStep: _currentStep,
+                          labels: steps,
+                          semanticsLabels: semanticsLabels,
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            keyboardDismissBehavior:
+                                ScrollViewKeyboardDismissBehavior.onDrag,
+                            child: _buildCurrentStep(l10n),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
+              if (!isSpeciesStep)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    AppSpacing.xs,
+                    AppSpacing.lg,
+                    AppSpacing.xxl,
+                  ),
+                  child: footerTags,
+                ),
             ],
-          );
-        }
-
-        return DropdownButtonFormField<String>(
-          initialValue: _selectedRoomId,
-          decoration: const InputDecoration(
-            labelText: 'Seleziona la stanza',
-            border: OutlineInputBorder(),
           ),
-          items: rooms.map((r) {
-            return DropdownMenuItem(
-              value: r.id,
-              child: Text(r.name),
-            );
-          }).toList(),
-          onChanged: (val) {
-            setState(() {
-              _selectedRoomId = val;
-            });
-          },
-        );
-      },
-      loading: () => const CircularProgressIndicator(),
-      error: (err, _) => Text('Errore: $err'),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCurrentStep(AppLocalizations l10n) {
+    return switch (_currentStep) {
+      0 => SpeciesStep(
+        searchController: _searchController,
+        manualNameController: _manualNameController,
+        isManualEntry: _isManualEntry,
+        selectedSpecies: _selectedSpecies,
+        validationError: _speciesValidationError,
+        onSearchChanged: _onSearchChanged,
+        onClearSearch: _clearSpeciesSearch,
+        onSelectSpecies: _selectSpecies,
+        onToggleManualEntry: _toggleManualEntry,
+        onEnterManualEntry: _enterManualEntry,
+        onClearManualNameValidation: _clearManualNameValidation,
+      ),
+      1 => PlaceStep(
+        selectedRoomId: _selectedRoomId,
+        cultivationMethod: _cultivationMethod,
+        roomSelectionError: _roomSelectionError,
+        roomCreateError: _roomCreateError,
+        isCreatingDefaultRoom: _isCreatingDefaultRoom,
+        onSelectRoom: (id) => setState(() {
+          _selectedRoomId = id;
+          _roomSelectionError = false;
+        }),
+        onCreateDefaultRoom: _createDefaultRoom,
+        onOpenNewRoomDialog: _openNewRoomDialog,
+        onSelectCultivationMethod: (method) =>
+            setState(() => _cultivationMethod = method),
+      ),
+      _ => PhotoStep(
+        plantName: _photoPlantName(),
+        selectedImage: _selectedImage,
+        error: _photoError,
+        onPickImage: _pickImage,
+      ),
+    };
+  }
+
+  String _photoPlantName() {
+    final customName = _manualNameController.text.trim();
+    if (customName.isNotEmpty) return customName;
+    if (_selectedSpecies != null) return _displayCommonName(_selectedSpecies!);
+    return '';
+  }
+
+  void _clearManualNameValidation() {
+    if (_speciesValidationError == SpeciesValidationError.manualName) {
+      setState(() => _speciesValidationError = null);
+    }
+  }
+
+  Future<void> _createDefaultRoom() async {
+    if (_isCreatingDefaultRoom) return;
+    setState(() {
+      _isCreatingDefaultRoom = true;
+      _roomCreateError = null;
+    });
+    try {
+      final user = ref.read(currentUserProvider);
+      if (user == null) throw StateError('Utente non autenticato');
+      final room = RoomEntity(
+        id: const Uuid().v4(),
+        userId: user.uid,
+        name: AppLocalizations.of(context)!.addPlantRoomDefaultName,
+        exposure: 'UNKNOWN',
+        createdAt: DateTime.now().toUtc(),
+      );
+      await ref.read(roomRepositoryProvider).addRoom(room);
+      if (mounted) {
+        setState(() {
+          _selectedRoomId = room.id;
+          _roomSelectionError = false;
+        });
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() => _roomCreateError = error.toString());
+      }
+    } finally {
+      if (mounted) setState(() => _isCreatingDefaultRoom = false);
+    }
+  }
+
+  Future<void> _openNewRoomDialog() async {
+    await showPaperDialog<void>(
+      context: context,
+      builder: (context) => const RoomDialog(),
     );
   }
 }

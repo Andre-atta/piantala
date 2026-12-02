@@ -214,6 +214,104 @@
       }
     }
   },
+  "addPlantStepSpecies": "Specie",
+  "addPlantStepPlace": "Posto",
+  "addPlantStepPhoto": "Foto",
+  "addPlantStepStatusCurrent": "corrente",
+  "addPlantStepStatusComplete": "completato",
+  "addPlantStepStatusUpcoming": "da fare",
+  "addPlantStepperSemantics": "{step}, {status}",
+  "@addPlantStepperSemantics": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "addPlantSpeciesTitle": "che pianta è?",
+  "addPlantSpeciesLabel": "Specie",
+  "addPlantSpeciesSearchHint": "Nome comune o scientifico",
+  "addPlantSpeciesSearchSemantics": "Cerca una specie",
+  "addPlantSpeciesNoResults": "Nessuna specie trovata.",
+  "addPlantSpeciesSearchError": "Non è stato possibile cercare le specie: {error}",
+  "@addPlantSpeciesSearchError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "addPlantSpeciesSelectValidation": "Seleziona una specie o scegli l'inserimento manuale.",
+  "addPlantSpeciesManualEntry": "Non la trovi? Inserimento manuale",
+  "addPlantSpeciesManualToggle": "Non la trovo: inserimento manuale",
+  "addPlantSpeciesManualNameLabel": "Nome della pianta",
+  "addPlantSpeciesManualNameHint": "Come la chiami?",
+  "addPlantSpeciesManualNameRequired": "Inserisci un nome per la pianta.",
+  "addPlantSpeciesCustomNameLabel": "Nome personalizzato (opzionale)",
+  "addPlantSpeciesCustomNameHint": "Come la chiami?",
+  "addPlantPlaceTitle": "Dove sta?",
+  "addPlantRoomEmptyTitle": "Nessuna stanza",
+  "addPlantRoomEmptyBody": "Crea una stanza per assegnare qui la tua pianta.",
+  "addPlantRoomCreateDefault": "Crea stanza Soggiorno",
+  "addPlantRoomDefaultName": "Soggiorno",
+  "addPlantRoomCreateDefaultSemantics": "Crea la stanza Soggiorno e selezionala",
+  "addPlantRoomSelectionLabel": "Scegli una stanza",
+  "addPlantRoomSelectionValidation": "Seleziona una stanza per continuare.",
+  "addPlantRoomLoadingError": "Non è stato possibile caricare le stanze: {error}",
+  "addPlantRoomCreateError": "Non è stato possibile creare la stanza: {error}",
+  "@addPlantRoomCreateError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "@addPlantRoomLoadingError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "addPlantCultivationTitle": "Come la coltivi?",
+  "addPlantCultivationSoil": "In terra",
+  "addPlantCultivationHydro": "Idrocoltura",
+  "addPlantPhotoTitle": "una foto di {plantName}",
+  "@addPlantPhotoTitle": {
+    "placeholders": {
+      "plantName": {
+        "type": "String"
+      }
+    }
+  },
+  "addPlantPhotoEmpty": "nessuna foto (facoltativa)",
+  "addPlantPhotoGallery": "Galleria",
+  "addPlantPhotoCamera": "Scatta",
+  "addPlantPhotoGallerySemantics": "Scegli una foto dalla galleria",
+  "addPlantPhotoCameraSemantics": "Scatta una foto della pianta",
+  "addPlantPhotoGuidance": "Scatta con vaso e pianta interi: diventerà la sua scheda.",
+  "addPlantPhotoPickerError": "Non è stato possibile scegliere la foto: {error}",
+  "@addPlantPhotoPickerError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "addPlantSaveError": "Non è stato possibile salvare la pianta: {error}",
+  "@addPlantSaveError": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "addPlantBack": "Indietro",
+  "addPlantNext": "Avanti",
+  "addPlantSave": "Salva pianta",
   "settingsLogout": "Esci dall'account",
   "settingsLanguageTitle": "Lingua",
   "settingsReminderTitle": "Orario promemoria mattutino",

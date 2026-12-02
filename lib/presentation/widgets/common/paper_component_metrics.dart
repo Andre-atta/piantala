@@ -1,5 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Uno strato dell'ombra di carta: offset, opacità e sfocatura.
+class PaperShadowLayer {
+  const PaperShadowLayer(this.dx, this.dy, this.opacity, this.blur);
+
+  final double dx;
+  final double dy;
+  final double opacity;
+  final double blur;
+}
+
 /// Torn-edge coordinates use a 360 dp reference width; vertical values stay dp.
 const kTornEdgePoints = <Offset>[
   Offset.zero,
@@ -89,12 +99,43 @@ abstract class PaperComponentMetrics {
   static const paperFieldFontSize = 15.0;
   static const paperFieldMinimumHeight = 48.0;
   static const paperFieldUnderlineWidth = 2.0;
+  static const paperFieldWavyUnderlineHeight = 6.0;
+  static const paperFieldWavyUnderlineWidth = 1.4;
+  static const paperFieldWavyUnderlineOpacity = 0.75;
+  static const paperFieldWavyViewBoxWidth = 317.0;
+  static const paperFieldWavyPathPoints = <Offset>[
+    Offset(1, 3),
+    Offset(30, 1),
+    Offset(60, 5),
+    Offset(100, 3),
+    Offset(140, 1),
+    Offset(170, 1),
+    Offset(210, 3),
+    Offset(250, 5),
+    Offset(280, 5),
+    Offset(317, 3),
+  ];
+  static const paperFieldLabelFontSize = 13.0;
   static const paperFieldErrorFontSize = 12.0;
   static const paperFieldEyeTargetSize = 48.0;
   static const paperFieldEyeIconSize = 22.0;
   static const paperTextLinkMinimumTarget = 48.0;
   static const paperTextLinkFontSize = 13.0;
   static const paperTextLinkUnderlineOffset = 3.0;
+
+  static const paperShadowLayers = <PaperShadowLayer>[
+    PaperShadowLayer(3, 3, 0.10, 0),
+    PaperShadowLayer(2, 5, 0.14, 1),
+    PaperShadowLayer(1, 1.8, 0.18, 0),
+  ];
+  static const paperEdgeJitter = 1.1;
+  static const paperEdgeStep = 26.0;
+  static const paperOutlineWidth = 1.2;
+  static const cropMarkOverhang = 6.0;
+  static const paperShadowInk = Color(0xFF2F1E10);
+  static const pinMetalGrey = Color(0xFF8C8C86);
+  static const tactilePinRadius = 7.0;
+  static const tactilePinBoxFactor = 3.2;
 
   static const dialogHorizontalMargin = 20.0;
   static const dialogTopInset = 84.0;

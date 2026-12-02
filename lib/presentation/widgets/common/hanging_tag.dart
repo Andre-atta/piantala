@@ -15,6 +15,7 @@ class HangingTag extends StatefulWidget {
     this.leading,
     this.variant = HangingTagVariant.primary,
     this.mirrored = false,
+    this.rotationDegrees,
     super.key,
   });
 
@@ -23,6 +24,7 @@ class HangingTag extends StatefulWidget {
   final Widget? leading;
   final HangingTagVariant variant;
   final bool mirrored;
+  final double? rotationDegrees;
 
   @override
   State<HangingTag> createState() => _HangingTagState();
@@ -46,10 +48,11 @@ class _HangingTagState extends State<HangingTag> {
           );
     final rotation = _isPressed
         ? 0.0
-        : (widget.mirrored ? -1 : 1) *
-            PaperComponentMetrics.tagPressedRotationDegrees *
-            math.pi /
-            180;
+        : (widget.rotationDegrees ??
+                  (widget.mirrored ? -1 : 1) *
+                      PaperComponentMetrics.tagPressedRotationDegrees) *
+              math.pi /
+              180;
     final labelPadding = EdgeInsets.only(
       left: widget.mirrored
           ? PaperComponentMetrics.tagLabelMirroredLeft
@@ -139,8 +142,9 @@ class _HangingTagState extends State<HangingTag> {
                                   overflow: TextOverflow.ellipsis,
                                   textAlign: TextAlign.center,
                                   style: theme.body.copyWith(
-                                    color:
-                                        enabled ? colors.text : theme.softInk,
+                                    color: enabled
+                                        ? colors.text
+                                        : theme.softInk,
                                     fontSize: PaperComponentMetrics.tagFontSize,
                                     letterSpacing:
                                         PaperComponentMetrics.tagLetterSpacing,
@@ -225,9 +229,7 @@ class _HangingTagPainter extends CustomPainter {
 
     final fillPaint = Paint()
       ..color = disabled
-          ? fill.withValues(
-              alpha: PaperComponentMetrics.disabledFillOpacity,
-            )
+          ? fill.withValues(alpha: PaperComponentMetrics.disabledFillOpacity)
           : fill;
     final outlinePaint = Paint()
       ..color = disabled
@@ -239,10 +241,13 @@ class _HangingTagPainter extends CustomPainter {
     if (disabled) {
       canvas.drawPath(body, fillPaint);
       for (final metric in body.computeMetrics()) {
-        for (var start = 0.0;
-            start < metric.length;
-            start += PaperComponentMetrics.disabledDashLength +
-                PaperComponentMetrics.disabledDashGap) {
+        for (
+          var start = 0.0;
+          start < metric.length;
+          start +=
+              PaperComponentMetrics.disabledDashLength +
+              PaperComponentMetrics.disabledDashGap
+        ) {
           final end = math.min(
             start + PaperComponentMetrics.disabledDashLength,
             metric.length,
@@ -256,8 +261,10 @@ class _HangingTagPainter extends CustomPainter {
         ..drawPath(body, outlinePaint);
     }
 
-    final holeCenter =
-        PaperComponentMetrics.tagHoleCenter.translate(centerOffset, 0);
+    final holeCenter = PaperComponentMetrics.tagHoleCenter.translate(
+      centerOffset,
+      0,
+    );
     canvas
       ..drawCircle(
         holeCenter,

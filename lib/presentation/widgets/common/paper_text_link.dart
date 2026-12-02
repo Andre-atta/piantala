@@ -9,12 +9,18 @@ class PaperTextLink extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.enabled = true,
+    this.uppercaseLabel = false,
+    this.wavyUnderline = false,
+    this.letterSpacing,
     super.key,
   });
 
   final String label;
   final VoidCallback onPressed;
   final bool enabled;
+  final bool uppercaseLabel;
+  final bool wavyUnderline;
+  final double? letterSpacing;
 
   @override
   State<PaperTextLink> createState() => _PaperTextLinkState();
@@ -66,20 +72,32 @@ class _PaperTextLinkState extends State<PaperTextLink> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        widget.label,
+                        widget.uppercaseLabel
+                            ? widget.label.toUpperCase()
+                            : widget.label,
                         style: theme.body.copyWith(
                           color: theme.deepGreen,
                           fontSize: PaperComponentMetrics.paperTextLinkFontSize,
+                          letterSpacing: widget.letterSpacing,
+                          decoration: widget.wavyUnderline
+                              ? TextDecoration.underline
+                              : TextDecoration.none,
+                          decorationStyle: widget.wavyUnderline
+                              ? TextDecorationStyle.wavy
+                              : TextDecorationStyle.solid,
+                          decorationColor: theme.deepGreen,
                         ),
                       ),
-                      const SizedBox(
-                        height:
-                            PaperComponentMetrics.paperTextLinkUnderlineOffset,
-                      ),
-                      SizedBox(
-                        height: 1,
-                        child: ColoredBox(color: theme.deepGreen),
-                      ),
+                      if (!widget.wavyUnderline) ...[
+                        const SizedBox(
+                          height: PaperComponentMetrics
+                              .paperTextLinkUnderlineOffset,
+                        ),
+                        SizedBox(
+                          height: 1,
+                          child: ColoredBox(color: theme.deepGreen),
+                        ),
+                      ],
                     ],
                   ),
                 ),

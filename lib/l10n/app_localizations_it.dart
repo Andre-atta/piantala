@@ -364,6 +364,165 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get addPlantStepSpecies => 'Specie';
+
+  @override
+  String get addPlantStepPlace => 'Posto';
+
+  @override
+  String get addPlantStepPhoto => 'Foto';
+
+  @override
+  String get addPlantStepStatusCurrent => 'corrente';
+
+  @override
+  String get addPlantStepStatusComplete => 'completato';
+
+  @override
+  String get addPlantStepStatusUpcoming => 'da fare';
+
+  @override
+  String addPlantStepperSemantics(String step, String status) {
+    return '$step, $status';
+  }
+
+  @override
+  String get addPlantSpeciesTitle => 'che pianta è?';
+
+  @override
+  String get addPlantSpeciesLabel => 'Specie';
+
+  @override
+  String get addPlantSpeciesSearchHint => 'Nome comune o scientifico';
+
+  @override
+  String get addPlantSpeciesSearchSemantics => 'Cerca una specie';
+
+  @override
+  String get addPlantSpeciesNoResults => 'Nessuna specie trovata.';
+
+  @override
+  String addPlantSpeciesSearchError(Object error) {
+    return 'Non è stato possibile cercare le specie: $error';
+  }
+
+  @override
+  String get addPlantSpeciesSelectValidation =>
+      'Seleziona una specie o scegli l\'inserimento manuale.';
+
+  @override
+  String get addPlantSpeciesManualEntry => 'Non la trovi? Inserimento manuale';
+
+  @override
+  String get addPlantSpeciesManualToggle => 'Non la trovo: inserimento manuale';
+
+  @override
+  String get addPlantSpeciesManualNameLabel => 'Nome della pianta';
+
+  @override
+  String get addPlantSpeciesManualNameHint => 'Come la chiami?';
+
+  @override
+  String get addPlantSpeciesManualNameRequired =>
+      'Inserisci un nome per la pianta.';
+
+  @override
+  String get addPlantSpeciesCustomNameLabel =>
+      'Nome personalizzato (opzionale)';
+
+  @override
+  String get addPlantSpeciesCustomNameHint => 'Come la chiami?';
+
+  @override
+  String get addPlantPlaceTitle => 'Dove sta?';
+
+  @override
+  String get addPlantRoomEmptyTitle => 'Nessuna stanza';
+
+  @override
+  String get addPlantRoomEmptyBody =>
+      'Crea una stanza per assegnare qui la tua pianta.';
+
+  @override
+  String get addPlantRoomCreateDefault => 'Crea stanza Soggiorno';
+
+  @override
+  String get addPlantRoomDefaultName => 'Soggiorno';
+
+  @override
+  String get addPlantRoomCreateDefaultSemantics =>
+      'Crea la stanza Soggiorno e selezionala';
+
+  @override
+  String get addPlantRoomSelectionLabel => 'Scegli una stanza';
+
+  @override
+  String get addPlantRoomSelectionValidation =>
+      'Seleziona una stanza per continuare.';
+
+  @override
+  String addPlantRoomLoadingError(Object error) {
+    return 'Non è stato possibile caricare le stanze: $error';
+  }
+
+  @override
+  String addPlantRoomCreateError(Object error) {
+    return 'Non è stato possibile creare la stanza: $error';
+  }
+
+  @override
+  String get addPlantCultivationTitle => 'Come la coltivi?';
+
+  @override
+  String get addPlantCultivationSoil => 'In terra';
+
+  @override
+  String get addPlantCultivationHydro => 'Idrocoltura';
+
+  @override
+  String addPlantPhotoTitle(String plantName) {
+    return 'una foto di $plantName';
+  }
+
+  @override
+  String get addPlantPhotoEmpty => 'nessuna foto (facoltativa)';
+
+  @override
+  String get addPlantPhotoGallery => 'Galleria';
+
+  @override
+  String get addPlantPhotoCamera => 'Scatta';
+
+  @override
+  String get addPlantPhotoGallerySemantics => 'Scegli una foto dalla galleria';
+
+  @override
+  String get addPlantPhotoCameraSemantics => 'Scatta una foto della pianta';
+
+  @override
+  String get addPlantPhotoGuidance =>
+      'Scatta con vaso e pianta interi: diventerà la sua scheda.';
+
+  @override
+  String addPlantPhotoPickerError(Object error) {
+    return 'Non è stato possibile scegliere la foto: $error';
+  }
+
+  @override
+  String addPlantSaveError(Object error) {
+    return 'Non è stato possibile salvare la pianta: $error';
+  }
+
+  @override
+  String get addPlantBack => 'Indietro';
+
+  @override
+  String get addPlantNext => 'Avanti';
+
+  @override
+  String get addPlantSave => 'Salva pianta';
+
+  @override
   String get settingsLogout => 'Esci dall\'account';
 
   @override

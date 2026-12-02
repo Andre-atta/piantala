@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
 import 'package:piantala/presentation/screens/profile/profile_palette.dart';
-import 'package:piantala/presentation/screens/profile/widgets/paper_depth.dart';
-import 'package:piantala/presentation/screens/profile/widgets/tactile_pin_dot.dart';
+import 'package:piantala/presentation/widgets/common/paper_depth.dart';
+import 'package:piantala/presentation/widgets/common/tactile_pin_dot.dart';
 
 /// Post-it giallo con l'orario del promemoria mattutino.
 class ReminderPostIt extends StatelessWidget {
