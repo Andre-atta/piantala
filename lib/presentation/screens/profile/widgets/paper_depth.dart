@@ -5,8 +5,12 @@ import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
 import 'package:piantala/presentation/screens/profile/profile_palette.dart';
 
 /// Disegna sotto `path` le tre ombre sfalsate dei fogli di carta.
-void paintPaperDepth(Canvas canvas, Path path) {
-  for (final layer in ProfileMetrics.paperShadowLayers) {
+void paintPaperDepth(
+  Canvas canvas,
+  Path path, {
+  List<PaperShadowLayer> layers = ProfileMetrics.paperShadowLayers,
+}) {
+  for (final layer in layers) {
     final paint = Paint()
       ..color = ProfilePalette.shadowInk.withValues(alpha: layer.opacity);
     if (layer.blur > 0) {

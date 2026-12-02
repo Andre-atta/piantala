@@ -89,6 +89,23 @@ abstract class PaperComponentMetrics {
   static const paperFieldFontSize = 15.0;
   static const paperFieldMinimumHeight = 48.0;
   static const paperFieldUnderlineWidth = 2.0;
+  static const paperFieldWavyUnderlineHeight = 6.0;
+  static const paperFieldWavyUnderlineWidth = 1.4;
+  static const paperFieldWavyUnderlineOpacity = 0.75;
+  static const paperFieldWavyViewBoxWidth = 317.0;
+  static const paperFieldWavyPathPoints = <Offset>[
+    Offset(1, 3),
+    Offset(30, 1),
+    Offset(60, 5),
+    Offset(100, 3),
+    Offset(140, 1),
+    Offset(170, 1),
+    Offset(210, 3),
+    Offset(250, 5),
+    Offset(280, 5),
+    Offset(317, 3),
+  ];
+  static const paperFieldLabelFontSize = 13.0;
   static const paperFieldErrorFontSize = 12.0;
   static const paperFieldEyeTargetSize = 48.0;
   static const paperFieldEyeIconSize = 22.0;

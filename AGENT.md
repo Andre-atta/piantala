@@ -557,6 +557,21 @@ Ogni `catch` in repository o service DEVE rilanciare come `AppException`, mai co
 4. Se hai dubbi sulla sicurezza → **nega per default**, non procedere
 5. Mai fare assunzioni silenziose su percorsi Firestore o schemi Isar — sono definiti in `DATABASE_SCHEMA.md` e sono vincolanti
 
+## 14. Workflow per feature (`ai_specs/`)
+
+Ogni feature non banale si sviluppa con questo flusso. Non iniziare a scrivere codice se manca uno dei passi 1-3.
+
+1. **Requisiti**: leggi `ai_specs/NNN-nome-feature.md` per intero (obiettivo, fuori ambito, requisiti, criteri di accettazione).
+2. **Riferimenti visivi**: apri tutte le immagini in `ai_specs/imag/NNN-references/NNN-nome-feature/`. Sono la fonte di verità per proporzioni, spaziature, inclinazioni, ombre e testi. Se un'immagine e un requisito divergono, vale l'immagine: segnalalo nei tweaks.
+3. **Piano**: scrivi `ai_specs/NNN-nome-feature-plan.md` (approccio, fasi numerate, file nuovi e modificati, rischi, follow-up esclusi, stato a caselle). Mostralo ad Andrea e aspetta il via prima di implementare.
+4. **Implementazione a fasi**: una fase per volta, nell'ordine del piano. Alla fine di ogni fase aggiorna le caselle di stato nel piano.
+5. **Ritocchi**: ogni modifica che si discosta dal piano o dai requisiti (e ogni correzione chiesta da Andrea a lavoro fatto) si registra in `ai_specs/NNN-nome-feature-tweaks.md`: data, cosa, perché, file.
+6. **Verifica e consegna**: se non puoi eseguire analyze, test o golden, dichiaralo esplicitamente nel riepilogo finale e lascia i comandi da lanciare in `docs/TEST.md`. Andrea gestisce commit, push e PR (vedi 10); il piano è la descrizione della PR.
+
+Regole della cartella:
+- I file `ai_specs/` sono memoria persistente: non cancellarli, non riscriverli per intero, aggiornali.
+- Non modificare i requisiti (`NNN-nome-feature.md`) senza il consenso di Andrea; proponi la modifica nei tweaks.
+- Non spostare o rinominare le immagini.
 ---
 
-*Versione: 1.2.0 (bozza del 7 novembre 2026, scritta senza accesso al codice aggiornato) — da riallineare al repository e da aggiornare a ogni modifica architetturale significativa*
+*Versione: 1.3.0 (bozza del 01 dicembre 2026) — da riallineare al repository e da aggiornare a ogni modifica architetturale significativa*

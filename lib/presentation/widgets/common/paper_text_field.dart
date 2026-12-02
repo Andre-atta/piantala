@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/l10n/app_localizations.dart';
 import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
+import 'package:piantala/presentation/widgets/common/paper_field_underline.dart';
 
 class PaperTextField extends StatefulWidget {
   const PaperTextField({
@@ -21,6 +22,8 @@ class PaperTextField extends StatefulWidget {
     this.textCapitalization = TextCapitalization.none,
     this.autofocus = false,
     this.obscureText = false,
+    this.wavyUnderline = false,
+    this.labelFontSize,
     super.key,
   });
 
@@ -39,6 +42,8 @@ class PaperTextField extends StatefulWidget {
   final TextCapitalization textCapitalization;
   final bool autofocus;
   final bool obscureText;
+  final bool wavyUnderline;
+  final double? labelFontSize;
 
   @override
   State<PaperTextField> createState() => _PaperTextFieldState();
@@ -65,6 +70,7 @@ class _PaperTextFieldState extends State<PaperTextField> {
         width: PaperComponentMetrics.paperFieldUnderlineWidth,
       ),
     );
+    final fieldBorder = widget.wavyUnderline ? InputBorder.none : underline;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -72,7 +78,10 @@ class _PaperTextFieldState extends State<PaperTextField> {
       children: [
         Text(
           widget.label.toUpperCase(),
-          style: theme.label.copyWith(color: theme.deepGreen),
+          style: theme.label.copyWith(
+            color: theme.deepGreen,
+            fontSize: widget.labelFontSize,
+          ),
         ),
         const SizedBox(height: PaperComponentMetrics.paperFieldLabelSpacing),
         TextFormField(
@@ -104,11 +113,11 @@ class _PaperTextFieldState extends State<PaperTextField> {
               fontSize: PaperComponentMetrics.paperFieldFontSize,
             ),
             contentPadding: const EdgeInsets.symmetric(vertical: 8),
-            border: underline,
-            enabledBorder: underline,
-            focusedBorder: underline,
-            errorBorder: underline,
-            focusedErrorBorder: underline,
+            border: fieldBorder,
+            enabledBorder: fieldBorder,
+            focusedBorder: fieldBorder,
+            errorBorder: fieldBorder,
+            focusedErrorBorder: fieldBorder,
             errorStyle: theme.body.copyWith(
               color: theme.terracotta,
               fontSize: PaperComponentMetrics.paperFieldErrorFontSize,
@@ -149,6 +158,7 @@ class _PaperTextFieldState extends State<PaperTextField> {
                 : null,
           ),
         ),
+        if (widget.wavyUnderline) const PaperFieldUnderline(),
       ],
     );
   }
