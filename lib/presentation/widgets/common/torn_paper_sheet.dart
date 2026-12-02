@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/app_colors.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
+import 'package:piantala/presentation/widgets/common/paper_tape.dart';
 
 enum TornPaperColor { warm, paperTan, light }
 
@@ -148,40 +149,22 @@ class _TornPaperPainter extends CustomPainter {
 
     switch (decoration) {
       case TornPaperDecoration.tape:
-        _paintTape(canvas, size);
+        paintPaperTape(
+          canvas: canvas,
+          center: Offset(
+            size.width / 2,
+            PaperComponentMetrics.decorationTopInset,
+          ),
+          width: PaperComponentMetrics.tapeWidth,
+          height: PaperComponentMetrics.tapeHeight,
+          fillColor: sprout,
+          borderColor: deepGreen,
+        );
       case TornPaperDecoration.pin:
         _paintPin(canvas, size);
       case TornPaperDecoration.none:
         return;
     }
-  }
-
-  void _paintTape(Canvas canvas, Size size) {
-    final center =
-        Offset(size.width / 2, PaperComponentMetrics.decorationTopInset);
-    final rect = Rect.fromCenter(
-      center: Offset.zero,
-      width: PaperComponentMetrics.tapeWidth,
-      height: PaperComponentMetrics.tapeHeight,
-    );
-    canvas
-      ..save()
-      ..translate(center.dx, center.dy)
-      ..rotate(PaperComponentMetrics.tapeRotationDegrees * math.pi / 180)
-      ..drawRect(
-        rect,
-        Paint()
-          ..color = sprout
-          ..style = PaintingStyle.fill,
-      )
-      ..drawRect(
-        rect,
-        Paint()
-          ..color = deepGreen
-          ..strokeWidth = AppStroke.hairline
-          ..style = PaintingStyle.stroke,
-      )
-      ..restore();
   }
 
   void _paintPin(Canvas canvas, Size size) {

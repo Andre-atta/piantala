@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
-import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
-import 'package:piantala/presentation/screens/profile/widgets/paper_depth.dart';
+import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
+import 'package:piantala/presentation/widgets/common/paper_depth.dart';
 
-/// Spilla da appuntare sulla bacheca. Il centro della testa coincide con il
-/// centro del widget, così si posiziona con il centro desiderato.
+/// Spilla da appuntare sui fogli. Il centro della testa coincide con il centro
+/// del widget, così si posiziona con il centro desiderato.
 class TactilePinDot extends StatelessWidget {
   const TactilePinDot({
     required this.fillColor,
-    this.radius = ProfileMetrics.pinRadius,
+    this.radius = PaperComponentMetrics.tactilePinRadius,
     super.key,
   });
 
@@ -18,7 +18,7 @@ class TactilePinDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.piantala;
-    final side = radius * ProfileMetrics.pinBoxFactor;
+    final side = radius * PaperComponentMetrics.tactilePinBoxFactor;
     return SizedBox(
       width: side,
       height: side,

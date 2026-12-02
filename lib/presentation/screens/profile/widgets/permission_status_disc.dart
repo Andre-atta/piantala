@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/app_colors.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
-import 'package:piantala/presentation/screens/profile/widgets/paper_depth.dart';
+import 'package:piantala/presentation/widgets/common/paper_depth.dart';
 
 /// Disco di stato: pieno con spunta se attivo, tratteggiato se no.
 class PermissionStatusDisc extends StatelessWidget {

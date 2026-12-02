@@ -4,8 +4,8 @@ import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/domain/entities/user_entity.dart';
 import 'package:piantala/presentation/providers/user_tier_providers.dart';
 import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
-import 'package:piantala/presentation/screens/profile/widgets/paper_depth.dart';
-import 'package:piantala/presentation/screens/profile/widgets/tactile_pin_dot.dart';
+import 'package:piantala/presentation/widgets/common/paper_depth.dart';
+import 'package:piantala/presentation/widgets/common/tactile_pin_dot.dart';
 
 /// Etichetta «Versione» appesa a una spilla con un filo.
 class VersionHangingTag extends ConsumerWidget {

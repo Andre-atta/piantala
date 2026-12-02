@@ -1,15 +1,10 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-/// Uno strato dell'ombra di carta: offset, opacità e sfocatura.
-class PaperShadowLayer {
-  const PaperShadowLayer(this.dx, this.dy, this.opacity, this.blur);
+import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
 
-  final double dx;
-  final double dy;
-  final double opacity;
-  final double blur;
-}
+export 'package:piantala/presentation/widgets/common/paper_component_metrics.dart'
+    show PaperShadowLayer;
 
 /// Misure della Bacheca. Le coordinate sono quelle della scheda di design
 /// (390 x 732 fino alla base della cornice); la schermata scala tutto con
@@ -74,18 +69,16 @@ abstract class ProfileMetrics {
   static const int corkSpeckCount = 520;
   static const int corkPatchCount = 16;
 
-  static const List<PaperShadowLayer> paperShadowLayers = [
-    PaperShadowLayer(3, 3, 0.10, 0),
-    PaperShadowLayer(2, 5, 0.14, 1),
-    PaperShadowLayer(1, 1.8, 0.18, 0),
-  ];
-  static const double paperEdgeJitter = 1.1;
-  static const double paperEdgeStep = 26;
-  static const double paperOutlineWidth = 1.2;
-  static const double cropMarkOverhang = 6;
+  static const List<PaperShadowLayer> paperShadowLayers =
+      PaperComponentMetrics.paperShadowLayers;
+  static const double paperEdgeJitter = PaperComponentMetrics.paperEdgeJitter;
+  static const double paperEdgeStep = PaperComponentMetrics.paperEdgeStep;
+  static const double paperOutlineWidth =
+      PaperComponentMetrics.paperOutlineWidth;
+  static const double cropMarkOverhang = PaperComponentMetrics.cropMarkOverhang;
 
-  static const double pinRadius = 7;
-  static const double pinBoxFactor = 3.2;
+  static const double pinRadius = PaperComponentMetrics.tactilePinRadius;
+  static const double pinBoxFactor = PaperComponentMetrics.tactilePinBoxFactor;
 
   static const double polaroidLeft = 38;
   static const double polaroidWidth = 146;

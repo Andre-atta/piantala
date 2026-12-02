@@ -1,18 +1,19 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
-import 'package:piantala/presentation/screens/profile/profile_palette.dart';
+import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
 
 /// Disegna sotto `path` le tre ombre sfalsate dei fogli di carta.
 void paintPaperDepth(
   Canvas canvas,
   Path path, {
-  List<PaperShadowLayer> layers = ProfileMetrics.paperShadowLayers,
+  List<PaperShadowLayer> layers = PaperComponentMetrics.paperShadowLayers,
 }) {
   for (final layer in layers) {
     final paint = Paint()
-      ..color = ProfilePalette.shadowInk.withValues(alpha: layer.opacity);
+      ..color = PaperComponentMetrics.paperShadowInk.withValues(
+        alpha: layer.opacity,
+      );
     if (layer.blur > 0) {
       paint.maskFilter = MaskFilter.blur(BlurStyle.normal, layer.blur);
     }
@@ -24,7 +25,7 @@ void paintPaperDepth(
 Path irregularRectPath(
   Rect rect, {
   required int seed,
-  double jitter = ProfileMetrics.paperEdgeJitter,
+  double jitter = PaperComponentMetrics.paperEdgeJitter,
 }) {
   final random = math.Random(seed);
   double offsetValue() => (random.nextDouble() * 2 - 1) * jitter;
@@ -32,7 +33,10 @@ Path irregularRectPath(
   final points = <Offset>[];
   void addEdge(Offset from, Offset to) {
     final length = (to - from).distance;
-    final steps = math.max(1, (length / ProfileMetrics.paperEdgeStep).round());
+    final steps = math.max(
+      1,
+      (length / PaperComponentMetrics.paperEdgeStep).round(),
+    );
     for (var i = 0; i < steps; i++) {
       final t = i / steps;
       final base = Offset.lerp(from, to, t)!;
@@ -85,14 +89,14 @@ void paintTactilePin({
         height: radius,
       ),
       Paint()
-        ..color = ProfilePalette.shadowInk.withValues(alpha: 0.28)
+        ..color = PaperComponentMetrics.paperShadowInk.withValues(alpha: 0.28)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.25),
     )
     ..drawLine(
       center,
       center.translate(radius * 0.3, radius * 1.3),
       Paint()
-        ..color = ProfilePalette.metalGrey
+        ..color = PaperComponentMetrics.pinMetalGrey
         ..strokeWidth = radius * 0.3
         ..strokeCap = StrokeCap.round,
     )

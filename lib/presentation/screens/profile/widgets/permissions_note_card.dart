@@ -4,7 +4,7 @@ import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/l10n/app_localizations.dart';
 import 'package:piantala/presentation/screens/profile/profile_metrics.dart';
 import 'package:piantala/presentation/screens/profile/widgets/permission_status_disc.dart';
-import 'package:piantala/presentation/screens/profile/widgets/sketch_paper_painter.dart';
+import 'package:piantala/presentation/widgets/common/sketch_paper_painter.dart';
 
 /// Nota «Permessi» con lo stato riassunto; il tocco apre i dettagli.
 class PermissionsNoteCard extends StatelessWidget {

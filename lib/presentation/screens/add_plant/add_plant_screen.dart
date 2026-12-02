@@ -9,17 +9,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/app_colors.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/domain/entities/plant_entity.dart';
+import 'package:piantala/domain/entities/room_entity.dart';
 import 'package:piantala/l10n/app_localizations.dart';
 import 'package:piantala/presentation/providers/auth_providers.dart';
 import 'package:piantala/presentation/providers/plant_providers.dart';
 import 'package:piantala/presentation/providers/room_providers.dart';
 import 'package:piantala/presentation/providers/species_search_providers.dart';
-import 'package:piantala/presentation/screens/profile/widgets/paper_depth.dart';
+import 'package:piantala/presentation/screens/rooms/widgets/room_dialog.dart';
+import 'package:piantala/presentation/utils/exposure_localization.dart';
+import 'package:piantala/presentation/widgets/add_plant/add_plant_room_card.dart';
+import 'package:piantala/presentation/widgets/add_plant/cultivation_method_card.dart';
 import 'package:piantala/presentation/widgets/common/add_plant_metrics.dart';
 import 'package:piantala/presentation/widgets/common/add_plant_stepper.dart';
 import 'package:piantala/presentation/widgets/common/hanging_tag.dart';
 import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
+import 'package:piantala/presentation/widgets/common/paper_depth.dart';
+import 'package:piantala/presentation/widgets/common/paper_dialog.dart';
 import 'package:piantala/presentation/widgets/common/paper_field_underline.dart';
+import 'package:piantala/presentation/widgets/common/paper_tape.dart';
 import 'package:piantala/presentation/widgets/common/paper_text_field.dart';
 import 'package:piantala/presentation/widgets/common/paper_text_link.dart';
 import 'package:piantala/presentation/widgets/common/torn_paper_sheet.dart';
@@ -45,6 +52,9 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
   String? _selectedRoomId;
   File? _selectedImage;
   bool _isSaving = false;
+  bool _isCreatingDefaultRoom = false;
+  bool _roomSelectionError = false;
+  String? _roomCreateError;
 
   @override
   void dispose() {
@@ -129,10 +139,10 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
         return;
       }
     } else if (_currentStep == 1) {
-      if (_selectedRoomId == null) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Seleziona una stanza')));
+      final rooms = ref.read(roomsProvider).valueOrNull ?? const [];
+      if (_selectedRoomId == null ||
+          !rooms.any((room) => room.id == _selectedRoomId)) {
+        setState(() => _roomSelectionError = true);
         return;
       }
     } else {
@@ -641,69 +651,159 @@ class _AddPlantScreenState extends ConsumerState<AddPlantScreen> {
   }
 
   Widget _buildRoomSelection(AppLocalizations l10n) {
-    final theme = context.piantala;
     final roomsState = ref.watch(roomsProvider);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.addPlantPlaceTitle,
-          style: theme.h1.copyWith(color: theme.deepGreen),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          l10n.addPlantCultivationTitle,
-          style: theme.label.copyWith(color: theme.deepGreen),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        SegmentedButton<String>(
-          segments: [
-            ButtonSegment(
-              value: 'soil',
-              label: Text(l10n.addPlantCultivationSoil),
-              icon: const Icon(Icons.grass),
-            ),
-            ButtonSegment(
-              value: 'hydro',
-              label: Text(l10n.addPlantCultivationHydro),
-              icon: const Icon(Icons.water),
-            ),
-          ],
-          selected: {_cultivationMethod},
-          onSelectionChanged: (selection) =>
-              setState(() => _cultivationMethod = selection.first),
-        ),
-        const SizedBox(height: AppSpacing.md),
+        _PlaceSectionTitle(text: l10n.addPlantPlaceTitle.toLowerCase()),
+        const SizedBox(height: AppSpacing.sm),
         roomsState.when(
           data: (rooms) => rooms.isEmpty
-              ? Text(
-                  l10n.addPlantRoomEmptyTitle,
-                  style: theme.body.copyWith(color: theme.ink),
-                )
-              : DropdownButtonFormField<String>(
-                  initialValue: _selectedRoomId,
-                  decoration: InputDecoration(
-                    labelText: l10n.addPlantRoomSelectionLabel,
-                  ),
-                  items: rooms
-                      .map(
-                        (room) => DropdownMenuItem(
-                          value: room.id,
-                          child: Text(room.name),
+              ? _buildEmptyRoomState(l10n)
+              : Column(
+                  children: [
+                    for (var index = 0; index < rooms.length; index++) ...[
+                      if (index > 0)
+                        const SizedBox(
+                          height: AddPlantMetrics.placeRoomCardSpacing,
                         ),
-                      )
-                      .toList(),
-                  onChanged: (value) => setState(() => _selectedRoomId = value),
+                      AddPlantRoomCard(
+                        key: ValueKey('add-plant-room-${rooms[index].id}'),
+                        name: rooms[index].name,
+                        exposure: l10n.roomsExposure(
+                          localizedExposure(rooms[index].exposure, l10n),
+                        ),
+                        selected: _selectedRoomId == rooms[index].id,
+                        rotationDegrees: index.isEven
+                            ? AddPlantMetrics.placeRoomCardFirstRotationDegrees
+                            : AddPlantMetrics
+                                  .placeRoomCardSecondRotationDegrees,
+                        onSelected: () => setState(() {
+                          _selectedRoomId = rooms[index].id;
+                          _roomSelectionError = false;
+                        }),
+                      ),
+                    ],
+                  ],
                 ),
           loading: () => Semantics(
             label: l10n.commonLoading,
-            child: const CircularProgressIndicator(),
+            child: const Center(child: CircularProgressIndicator()),
           ),
           error: (error, _) =>
               _InlinePaperNote(text: l10n.addPlantRoomLoadingError(error)),
         ),
+        if (_roomSelectionError) ...[
+          const SizedBox(height: AppSpacing.xs),
+          _InlinePaperNote(text: l10n.addPlantRoomSelectionValidation),
+        ],
+        if (_roomCreateError case final error?) ...[
+          const SizedBox(height: AppSpacing.xs),
+          _InlinePaperNote(text: l10n.addPlantRoomCreateError(error)),
+        ],
+        const SizedBox(height: AddPlantMetrics.placeNewRoomLinkDistance),
+        SizedBox(
+          height: AddPlantMetrics.placeNewRoomLinkHeight,
+          child: Center(
+            child: PaperTextLink(
+              label: '+ ${l10n.roomDialogNewTitle}',
+              uppercaseLabel: true,
+              wavyUnderline: true,
+              letterSpacing: AddPlantMetrics.placeNewRoomLinkLetterSpacing,
+              onPressed: _openNewRoomDialog,
+            ),
+          ),
+        ),
+        const SizedBox(height: AddPlantMetrics.placeCultivationTitleGap),
+        _PlaceSectionTitle(text: l10n.addPlantCultivationTitle.toLowerCase()),
+        const SizedBox(height: AddPlantMetrics.placeCultivationCardTopGap),
+        Row(
+          children: [
+            CultivationMethodCard(
+              key: const ValueKey('add-plant-cultivation-soil'),
+              method: CultivationMethod.soil,
+              label: l10n.addPlantCultivationSoil,
+              selected: _cultivationMethod == 'soil',
+              onSelected: () => setState(() => _cultivationMethod = 'soil'),
+            ),
+            const SizedBox(
+              width:
+                  AddPlantMetrics.placeCultivationCardSecondLeft -
+                  AddPlantMetrics.placeCultivationCardWidth,
+            ),
+            CultivationMethodCard(
+              key: const ValueKey('add-plant-cultivation-hydro'),
+              method: CultivationMethod.hydro,
+              label: l10n.addPlantCultivationHydro,
+              selected: _cultivationMethod == 'hydro',
+              onSelected: () => setState(() => _cultivationMethod = 'hydro'),
+            ),
+          ],
+        ),
       ],
+    );
+  }
+
+  Widget _buildEmptyRoomState(AppLocalizations l10n) {
+    final theme = context.piantala;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.addPlantRoomEmptyTitle,
+          style: theme.body.copyWith(color: theme.ink),
+        ),
+        Text(
+          l10n.addPlantRoomEmptyBody,
+          style: theme.body.copyWith(color: theme.softInk),
+        ),
+        PaperTextLink(
+          key: const ValueKey('add-plant-create-default-room'),
+          label: l10n.addPlantRoomCreateDefault,
+          enabled: !_isCreatingDefaultRoom,
+          onPressed: _createDefaultRoom,
+        ),
+      ],
+    );
+  }
+
+  Future<void> _createDefaultRoom() async {
+    if (_isCreatingDefaultRoom) return;
+    setState(() {
+      _isCreatingDefaultRoom = true;
+      _roomCreateError = null;
+    });
+    try {
+      final user = ref.read(currentUserProvider);
+      if (user == null) throw StateError('Utente non autenticato');
+      final room = RoomEntity(
+        id: const Uuid().v4(),
+        userId: user.uid,
+        name: AppLocalizations.of(context)!.addPlantRoomDefaultName,
+        exposure: 'UNKNOWN',
+        createdAt: DateTime.now().toUtc(),
+      );
+      await ref.read(roomRepositoryProvider).addRoom(room);
+      if (mounted) {
+        setState(() {
+          _selectedRoomId = room.id;
+          _roomSelectionError = false;
+        });
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() => _roomCreateError = error.toString());
+      }
+    } finally {
+      if (mounted) setState(() => _isCreatingDefaultRoom = false);
+    }
+  }
+
+  Future<void> _openNewRoomDialog() async {
+    await showPaperDialog<void>(
+      context: context,
+      builder: (context) => const RoomDialog(),
     );
   }
 
@@ -980,6 +1080,29 @@ class _SpeciesResultCard extends StatelessWidget {
   }
 }
 
+class _PlaceSectionTitle extends StatelessWidget {
+  const _PlaceSectionTitle({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.piantala;
+    return Transform.rotate(
+      angle: AddPlantMetrics.placeTitleRotationDegrees * math.pi / 180,
+      alignment: Alignment.centerLeft,
+      child: Text(
+        text,
+        style: theme.h2.copyWith(
+          color: theme.deepGreen,
+          fontSize: AddPlantMetrics.placeTitleFontSize,
+          height: AddPlantMetrics.placeTitleLineHeight,
+        ),
+      ),
+    );
+  }
+}
+
 class _SpeciesPaperSheet extends StatelessWidget {
   const _SpeciesPaperSheet({required this.child, this.footer});
 
@@ -1075,51 +1198,22 @@ class _SpeciesPaperPainter extends CustomPainter {
           ..strokeWidth = AddPlantMetrics.speciesSheetBorderWidth
           ..style = PaintingStyle.stroke,
       );
-    _paintTape(canvas);
-  }
-
-  void _paintTape(Canvas canvas) {
-    const halfWidth = AddPlantMetrics.speciesSheetTapeWidth / 2;
-    const halfHeight = AddPlantMetrics.speciesSheetTapeHeight / 2;
-    final path = Path()
-      ..moveTo(-halfWidth + 3, -halfHeight)
-      ..lineTo(halfWidth - 3, -halfHeight)
-      ..lineTo(halfWidth - 5, -halfHeight + 4)
-      ..lineTo(halfWidth, -halfHeight + 8)
-      ..lineTo(halfWidth - 4, -halfHeight + 12)
-      ..lineTo(halfWidth, -halfHeight + 16)
-      ..lineTo(halfWidth - 5, -halfHeight + 20)
-      ..lineTo(halfWidth, -halfHeight + 24)
-      ..lineTo(halfWidth - 3, halfHeight)
-      ..lineTo(-halfWidth + 3, halfHeight)
-      ..lineTo(-halfWidth + 5, halfHeight - 4)
-      ..lineTo(-halfWidth, halfHeight - 8)
-      ..lineTo(-halfWidth + 4, halfHeight - 12)
-      ..lineTo(-halfWidth, halfHeight - 16)
-      ..lineTo(-halfWidth + 5, halfHeight - 20)
-      ..lineTo(-halfWidth, halfHeight - 24)
-      ..close();
-    canvas
-      ..save()
-      ..translate(AddPlantMetrics.speciesSheetTapeLeft + halfWidth, halfHeight)
-      ..rotate(AddPlantMetrics.speciesSheetTapeRotationDegrees * math.pi / 180)
-      ..drawPath(
-        path,
-        Paint()
-          ..color = sproutColor.withValues(
-            alpha: AddPlantMetrics.speciesTapeFillOpacity,
-          ),
-      )
-      ..drawPath(
-        path,
-        Paint()
-          ..color = inkColor.withValues(
-            alpha: AddPlantMetrics.speciesTapeBorderOpacity,
-          )
-          ..strokeWidth = AddPlantMetrics.speciesSheetBorderWidth
-          ..style = PaintingStyle.stroke,
-      )
-      ..restore();
+    paintPaperTape(
+      canvas: canvas,
+      center: const Offset(
+        AddPlantMetrics.speciesSheetTapeLeft +
+            AddPlantMetrics.speciesSheetTapeWidth / 2,
+        AddPlantMetrics.speciesSheetTapeHeight / 2,
+      ),
+      width: AddPlantMetrics.speciesSheetTapeWidth,
+      height: AddPlantMetrics.speciesSheetTapeHeight,
+      fillColor: sproutColor,
+      borderColor: inkColor,
+      fillOpacity: AddPlantMetrics.speciesTapeFillOpacity,
+      borderOpacity: AddPlantMetrics.speciesTapeBorderOpacity,
+      strokeWidth: AddPlantMetrics.speciesSheetBorderWidth,
+      serrated: true,
+    );
   }
 
   @override
