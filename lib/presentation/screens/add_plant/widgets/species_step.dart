@@ -12,6 +12,7 @@ import 'package:piantala/presentation/widgets/common/paper_component_metrics.dar
 import 'package:piantala/presentation/widgets/common/paper_field_underline.dart';
 import 'package:piantala/presentation/widgets/common/paper_text_field.dart';
 import 'package:piantala/presentation/widgets/common/paper_text_link.dart';
+import 'package:piantala/presentation/widgets/common/sketch_paper_painter.dart';
 
 /// Errore di validazione del passo Specie.
 enum SpeciesValidationError { species, manualName }
@@ -266,61 +267,30 @@ String capitalizeFirst(String value) {
   return '${value.substring(0, 1).toUpperCase()}${value.substring(1)}';
 }
 
-class _ManualEntryCheckboxPainter extends CustomPainter {
-  const _ManualEntryCheckboxPainter({
-    required this.ink,
-    required this.fill,
-    required this.selected,
-  });
+class _ManualCheckmarkPainter extends CustomPainter {
+  const _ManualCheckmarkPainter({required this.ink});
 
   final Color ink;
-  final Color fill;
-  final bool selected;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final points = <Offset>[
-      Offset(size.width * 0.04, size.height * 0.02),
-      Offset(size.width * 0.94, size.height * 0.06),
-      Offset(size.width * 0.98, size.height * 0.94),
-      Offset(size.width * 0.02, size.height * 0.98),
-    ];
-    final path = Path()..moveTo(points.first.dx, points.first.dy);
-    for (final point in points.skip(1)) {
-      path.lineTo(point.dx, point.dy);
-    }
-    path.close();
-
-    canvas
-      ..drawPath(path, Paint()..color = fill)
-      ..drawPath(
-        path,
-        Paint()
-          ..color = ink
-          ..strokeWidth = AddPlantMetrics.speciesSheetBorderWidth
-          ..style = PaintingStyle.stroke,
-      );
-    if (selected) {
-      canvas.drawPath(
-        Path()
-          ..moveTo(size.width * 0.22, size.height * 0.52)
-          ..lineTo(size.width * 0.43, size.height * 0.74)
-          ..lineTo(size.width * 0.8, size.height * 0.27),
-        Paint()
-          ..color = ink
-          ..strokeWidth = AddPlantMetrics.speciesSheetBorderWidth
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
-          ..style = PaintingStyle.stroke,
-      );
-    }
+    canvas.drawPath(
+      Path()
+        ..moveTo(size.width * 0.22, size.height * 0.52)
+        ..lineTo(size.width * 0.43, size.height * 0.74)
+        ..lineTo(size.width * 0.8, size.height * 0.27),
+      Paint()
+        ..color = ink
+        ..strokeWidth = AddPlantMetrics.speciesSheetBorderWidth
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..style = PaintingStyle.stroke,
+    );
   }
 
   @override
-  bool shouldRepaint(_ManualEntryCheckboxPainter oldDelegate) =>
-      ink != oldDelegate.ink ||
-      fill != oldDelegate.fill ||
-      selected != oldDelegate.selected;
+  bool shouldRepaint(_ManualCheckmarkPainter oldDelegate) =>
+      ink != oldDelegate.ink;
 }
 
 class _ManualEntryToggle extends StatelessWidget {
@@ -357,11 +327,17 @@ class _ManualEntryToggle extends StatelessWidget {
                   key: const ValueKey('add-plant-manual-checkbox'),
                   dimension: checkboxSize,
                   child: CustomPaint(
-                    painter: _ManualEntryCheckboxPainter(
-                      ink: theme.ink,
-                      fill: selected ? theme.sproutGreen : theme.paper,
-                      selected: selected,
+                    painter: SketchPaperBorderPainter(
+                      fillColor: selected ? theme.sproutGreen : theme.paper,
+                      inkColor: theme.ink,
+                      seed: 5,
+                      showCropMarks: false,
                     ),
+                    child: selected
+                        ? CustomPaint(
+                            painter: _ManualCheckmarkPainter(ink: theme.ink),
+                          )
+                        : null,
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
@@ -440,9 +416,12 @@ class _SpeciesResultCard extends StatelessWidget {
             ),
             child: CustomPaint(
               painter: selected
-                  ? _SpeciesResultPainter(
-                      fill: theme.sproutGreen,
-                      ink: theme.ink,
+                  ? SketchPaperBorderPainter(
+                      fillColor: theme.sproutGreen,
+                      inkColor: theme.ink,
+                      seed: semanticsLabel.hashCode,
+                      showCropMarks: false,
+                      strokeWidth: AddPlantMetrics.iconPillOutlineWidth,
                     )
                   : null,
               child: Padding(
@@ -486,40 +465,6 @@ class _SpeciesResultCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _SpeciesResultPainter extends CustomPainter {
-  const _SpeciesResultPainter({required this.fill, required this.ink});
-
-  final Color fill;
-  final Color ink;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(
-        AddPlantMetrics.iconPillShapePoints.first.dx * size.width,
-        AddPlantMetrics.iconPillShapePoints.first.dy * size.height,
-      );
-    for (final point in AddPlantMetrics.iconPillShapePoints.skip(1)) {
-      path.lineTo(point.dx * size.width, point.dy * size.height);
-    }
-
-    path.close();
-    canvas
-      ..drawPath(path, Paint()..color = fill)
-      ..drawPath(
-        path,
-        Paint()
-          ..color = ink
-          ..strokeWidth = AddPlantMetrics.iconPillOutlineWidth
-          ..style = PaintingStyle.stroke,
-      );
-  }
-
-  @override
-  bool shouldRepaint(_SpeciesResultPainter oldDelegate) =>
-      fill != oldDelegate.fill || ink != oldDelegate.ink;
 }
 
 class _SpeciesDividerPainter extends CustomPainter {

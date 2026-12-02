@@ -89,6 +89,9 @@ Se un plugin non supporta iOS, usare un'interfaccia con stub implementation iOS.
 | Asset illustrazione (PNG) | `assets/illustrations/<categoria>/<nome>.png` — categoria ∈ `plants`, `rooms`, `icons` |
 | Test unit | `test/unit/<dominio>/<nome>_test.dart` |
 | Test widget | `test/widget/<schermata>/<nome>_test.dart` |
+| Widget di una sola schermata | lib/presentation/screens/<nome>/widgets/<nome>.dart (misure e costanti in lib/presentation/screens/<nome>/<nome>_metrics.dart, come Home e Profilo) |
+
+Regola: un widget si sposta in widgets/common solo quando lo usa una seconda schermata. Un file schermata non deve superare circa 400 righe: i passi o le sezioni diventano widget in widgets/. Prima di disegnare nastro, spilla, foglio, post-it, polaroid o simili, cerca in `widgets/common` e in `screens/*/widgets`. Se esiste, riusalo; se lo usano due schermate, spostalo in `common` con un commit separato.
 
 ### 2.2 Naming Conventions
 
@@ -384,6 +387,10 @@ Metafore per schermata: Home = stanza con mensola; schede = erbario; risultati d
 | `TornPaperSheet` | Foglio con bordo inferiore strappato, colori carta, righe opzionali e nastro o puntina |
 | `HangingTag` | Azione appesa per dialoghi, con varianti primaria, secondaria e pericolo |
 | `PaperDialogScaffold` / `showPaperDialog` | Struttura, transizione e sfondo oscurato dei dialoghi cartacei |
+| `paper_depth.dart` (`paintPaperDepth`, `irregularRectPath`, `drawDashedPath`, `paintTactilePin`) | Ombre sfalsate dei fogli, bordi irregolari deterministici, tracciati tratteggiati e spilla tattile |
+| `TactilePinDot` | Spilla tattile con ombra e riflesso (bacheca, cartellini stanza) |
+| `SketchPaperBorderPainter` | Foglio di carta con bordo irregolare, tre ombre (`paintPaperDepth`), contorno a inchiostro e crocette opzionali |
+| `PaperTape` / `paintPaperTape` | Nastro adesivo di carta con opacità, dimensioni, rotazione e bordo seghettato opzionale |
 | `CompassDialPainter` | Quadrante della bussola delle Stanze, Nord fisso e ago direzionale |
 | Puntina | Menu, bussola, cancella testo |
 | Testo con sottolineatura a mano | Azioni secondarie (Annulla) |

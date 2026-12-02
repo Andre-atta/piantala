@@ -3,6 +3,10 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/presentation/widgets/common/add_plant_metrics.dart';
+import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
+import 'package:piantala/presentation/widgets/common/paper_tape.dart';
+import 'package:piantala/presentation/widgets/common/sketch_paper_painter.dart';
+import 'package:piantala/presentation/widgets/common/tactile_pin_dot.dart';
 
 class AddPlantRoomCard extends StatelessWidget {
   const AddPlantRoomCard({
@@ -23,6 +27,10 @@ class AddPlantRoomCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.piantala;
+    const pinSide =
+        AddPlantMetrics.placeRoomPinRadius *
+        PaperComponentMetrics.tactilePinBoxFactor;
+
     return Semantics(
       container: true,
       inMutuallyExclusiveGroup: true,
@@ -43,17 +51,54 @@ class AddPlantRoomCard extends StatelessWidget {
               child: Transform.rotate(
                 angle: rotationDegrees * math.pi / 180,
                 child: CustomPaint(
-                  painter: _AddPlantRoomCardPainter(
-                    paper: theme.cream,
-                    ink: theme.ink,
-                    deepGreen: theme.deepGreen,
-                    sprout: theme.sproutGreen,
-                    terracotta: theme.terracotta,
-                    selected: selected,
+                  painter: SketchPaperBorderPainter(
+                    fillColor: theme.cream,
+                    inkColor: theme.ink,
+                    seed: name.hashCode,
+                    showCropMarks: false,
+                    strokeWidth: AddPlantMetrics.placeRoomCardBorderWidth,
                   ),
                   child: Stack(
                     fit: StackFit.expand,
+                    clipBehavior: Clip.none,
                     children: [
+                      if (selected) ...[
+                        Positioned(
+                          left:
+                              AddPlantMetrics.placeRoomPinCenter.dx -
+                              pinSide / 2,
+                          top:
+                              AddPlantMetrics.placeRoomPinCenter.dy -
+                              pinSide / 2,
+                          child: TactilePinDot(
+                            fillColor: theme.terracotta,
+                            radius: AddPlantMetrics.placeRoomPinRadius,
+                          ),
+                        ),
+                        Positioned(
+                          right: AddPlantMetrics.placeRoomSelectionBadgeRight,
+                          top: AddPlantMetrics.placeRoomSelectionBadgeTop,
+                          width: AddPlantMetrics.placeRoomSelectionBadgeSize,
+                          height: AddPlantMetrics.placeRoomSelectionBadgeSize,
+                          child: CustomPaint(
+                            painter: _CheckBadgePainter(
+                              sprout: theme.sproutGreen,
+                              deepGreen: theme.deepGreen,
+                            ),
+                          ),
+                        ),
+                      ] else
+                        Positioned(
+                          left: AddPlantMetrics.placeRoomRibbonLeft,
+                          top: AddPlantMetrics.placeRoomRibbonTop,
+                          child: PaperTape(
+                            width: AddPlantMetrics.placeRoomRibbonWidth,
+                            fillColor: theme.sproutGreen,
+                            borderColor: theme.ink,
+                            borderOpacity:
+                                AddPlantMetrics.placeRoomRibbonBorderOpacity,
+                          ),
+                        ),
                       Positioned(
                         left: AddPlantMetrics.placeRoomNameLeft,
                         top: AddPlantMetrics.placeRoomNameTop,
@@ -96,105 +141,16 @@ class AddPlantRoomCard extends StatelessWidget {
   }
 }
 
-class _AddPlantRoomCardPainter extends CustomPainter {
-  const _AddPlantRoomCardPainter({
-    required this.paper,
-    required this.ink,
-    required this.deepGreen,
-    required this.sprout,
-    required this.terracotta,
-    required this.selected,
-  });
+class _CheckBadgePainter extends CustomPainter {
+  const _CheckBadgePainter({required this.sprout, required this.deepGreen});
 
-  final Color paper;
-  final Color ink;
-  final Color deepGreen;
   final Color sprout;
-  final Color terracotta;
-  final bool selected;
+  final Color deepGreen;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(0, 3)
-      ..lineTo(size.width * 0.06, 1)
-      ..lineTo(size.width * 0.14, 3)
-      ..lineTo(size.width * 0.22, 1)
-      ..lineTo(size.width * 0.31, 3)
-      ..lineTo(size.width * 0.4, 1)
-      ..lineTo(size.width * 0.49, 3)
-      ..lineTo(size.width * 0.6, 1)
-      ..lineTo(size.width * 0.69, 3)
-      ..lineTo(size.width * 0.79, 1)
-      ..lineTo(size.width * 0.89, 3)
-      ..lineTo(size.width, 1)
-      ..lineTo(size.width - 1, size.height * 0.32)
-      ..lineTo(size.width, size.height * 0.42)
-      ..lineTo(size.width - 1, size.height * 0.54)
-      ..lineTo(size.width, size.height * 0.66)
-      ..lineTo(size.width - 1, size.height * 0.77)
-      ..lineTo(size.width, size.height * 0.9)
-      ..lineTo(size.width - 2, size.height - 2)
-      ..lineTo(size.width * 0.88, size.height - 1)
-      ..lineTo(size.width * 0.78, size.height - 3)
-      ..lineTo(size.width * 0.68, size.height - 1)
-      ..lineTo(size.width * 0.58, size.height - 3)
-      ..lineTo(size.width * 0.48, size.height - 1)
-      ..lineTo(size.width * 0.38, size.height - 3)
-      ..lineTo(size.width * 0.28, size.height - 1)
-      ..lineTo(size.width * 0.18, size.height - 3)
-      ..lineTo(size.width * 0.08, size.height - 1)
-      ..lineTo(1, size.height - 2)
-      ..lineTo(0, size.height * 0.78)
-      ..lineTo(1, size.height * 0.65)
-      ..lineTo(0, size.height * 0.53)
-      ..lineTo(1, size.height * 0.4)
-      ..lineTo(0, size.height * 0.28)
-      ..close();
-    canvas
-      ..drawPath(path, Paint()..color = paper)
-      ..drawPath(
-        path,
-        Paint()
-          ..color = ink
-          ..strokeWidth = AddPlantMetrics.placeRoomCardBorderWidth
-          ..style = PaintingStyle.stroke,
-      );
-    if (selected) {
-      _paintPin(canvas);
-      _paintCheckBadge(canvas, size);
-    } else {
-      _paintRibbon(canvas);
-    }
-  }
-
-  void _paintPin(Canvas canvas) {
-    const center = AddPlantMetrics.placeRoomPinCenter;
-    canvas
-      ..drawCircle(
-        center,
-        AddPlantMetrics.placeRoomPinRadius,
-        Paint()..color = terracotta,
-      )
-      ..drawCircle(
-        center,
-        AddPlantMetrics.placeRoomPinRadius,
-        Paint()
-          ..color = ink
-          ..strokeWidth = AddPlantMetrics.placeRoomPinBorderWidth
-          ..style = PaintingStyle.stroke,
-      );
-  }
-
-  void _paintCheckBadge(Canvas canvas, Size size) {
-    final badgeCenter = Offset(
-      size.width -
-          AddPlantMetrics.placeRoomSelectionBadgeRight -
-          AddPlantMetrics.placeRoomSelectionBadgeSize / 2,
-      AddPlantMetrics.placeRoomSelectionBadgeTop +
-          AddPlantMetrics.placeRoomSelectionBadgeSize / 2,
-    );
-    const radius = AddPlantMetrics.placeRoomSelectionBadgeSize / 2;
+    final badgeCenter = size.center(Offset.zero);
+    final radius = size.width / 2;
     canvas
       ..drawCircle(badgeCenter, radius, Paint()..color = sprout)
       ..drawCircle(
@@ -220,41 +176,7 @@ class _AddPlantRoomCardPainter extends CustomPainter {
     );
   }
 
-  void _paintRibbon(Canvas canvas) {
-    const center = Offset(
-      AddPlantMetrics.placeRoomRibbonLeft +
-          AddPlantMetrics.placeRoomRibbonWidth / 2,
-      AddPlantMetrics.placeRoomRibbonTop +
-          AddPlantMetrics.placeRoomRibbonHeight / 2,
-    );
-    final rect = Rect.fromCenter(
-      center: center,
-      width: AddPlantMetrics.placeRoomRibbonWidth,
-      height: AddPlantMetrics.placeRoomRibbonHeight,
-    );
-    canvas
-      ..save()
-      ..translate(center.dx, center.dy)
-      ..rotate(AddPlantMetrics.placeRoomRibbonRotationDegrees * math.pi / 180)
-      ..drawRect(rect.shift(-center), Paint()..color = sprout)
-      ..drawRect(
-        rect.shift(-center),
-        Paint()
-          ..color = ink.withValues(
-            alpha: AddPlantMetrics.placeRoomRibbonBorderOpacity,
-          )
-          ..strokeWidth = AddPlantMetrics.placeRoomRibbonBorderWidth
-          ..style = PaintingStyle.stroke,
-      )
-      ..restore();
-  }
-
   @override
-  bool shouldRepaint(_AddPlantRoomCardPainter oldDelegate) =>
-      paper != oldDelegate.paper ||
-      ink != oldDelegate.ink ||
-      deepGreen != oldDelegate.deepGreen ||
-      sprout != oldDelegate.sprout ||
-      terracotta != oldDelegate.terracotta ||
-      selected != oldDelegate.selected;
+  bool shouldRepaint(_CheckBadgePainter oldDelegate) =>
+      sprout != oldDelegate.sprout || deepGreen != oldDelegate.deepGreen;
 }
