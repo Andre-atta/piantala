@@ -1399,6 +1399,90 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'PAROLA DI CONFERMA'**
   String get profileDeleteConfirmLabel;
+
+  /// No description provided for @plantDetailWithYouSince.
+  ///
+  /// In it, this message translates to:
+  /// **'Con te da'**
+  String get plantDetailWithYouSince;
+
+  /// No description provided for @plantDetailAdviceTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Consigli di oggi'**
+  String get plantDetailAdviceTitle;
+
+  /// No description provided for @plantDetailGenericAdvice.
+  ///
+  /// In it, this message translates to:
+  /// **'Controlla il terriccio con un dito prima di annaffiare.'**
+  String get plantDetailGenericAdvice;
+
+  /// No description provided for @plantDetailWatering.
+  ///
+  /// In it, this message translates to:
+  /// **'ANNAFFIA'**
+  String get plantDetailWatering;
+
+  /// No description provided for @plantDetailFertilizing.
+  ///
+  /// In it, this message translates to:
+  /// **'CONCIMA'**
+  String get plantDetailFertilizing;
+
+  /// No description provided for @plantDetailToDo.
+  ///
+  /// In it, this message translates to:
+  /// **'da fare'**
+  String get plantDetailToDo;
+
+  /// No description provided for @plantDetailDone.
+  ///
+  /// In it, this message translates to:
+  /// **'fatto'**
+  String get plantDetailDone;
+
+  /// No description provided for @plantDetailBack.
+  ///
+  /// In it, this message translates to:
+  /// **'Indietro'**
+  String get plantDetailBack;
+
+  /// No description provided for @plantDetailEdit.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica'**
+  String get plantDetailEdit;
+
+  /// No description provided for @plantDetailWateredDaysAgo.
+  ///
+  /// In it, this message translates to:
+  /// **'annaffiata {days} giorni fa'**
+  String plantDetailWateredDaysAgo(int days);
+
+  /// No description provided for @plantDetailNeverWatered.
+  ///
+  /// In it, this message translates to:
+  /// **'mai annaffiata'**
+  String get plantDetailNeverWatered;
+
+  /// No description provided for @plantDetailFertilizedDaysAgo.
+  ///
+  /// In it, this message translates to:
+  /// **'concimata {days} giorni fa'**
+  String plantDetailFertilizedDaysAgo(int days);
+
+  /// No description provided for @plantDetailNeverFertilized.
+  ///
+  /// In it, this message translates to:
+  /// **'mai concimata'**
+  String get plantDetailNeverFertilized;
+
+  /// No description provided for @plantDetailPlantFallback.
+  ///
+  /// In it, this message translates to:
+  /// **'Pianta'**
+  String get plantDetailPlantFallback;
 }
 
 class _AppLocalizationsDelegate

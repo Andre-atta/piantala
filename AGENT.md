@@ -584,6 +584,12 @@ Regole della cartella:
 - I file `ai_specs/` sono memoria persistente: non cancellarli, non riscriverli per intero, aggiornali.
 - Non modificare i requisiti (`NNN-nome-feature.md`) senza il consenso di Andrea; proponi la modifica nei tweaks.
 - Non spostare o rinominare le immagini.
+
+## 15. Controllo della verbosità
+
+- Il piano vive su una sola pagina: solo file, fasi e rischi.
+- Nel piano non ripetere misure, testi o contenuti già presenti nel requisito; rimanda al requisito.
+- Nei riepiloghi finali elenca solo file toccati e motivo essenziale, senza riepiloghi delle misure.
 ---
 
 *Versione: 1.3.0 (bozza del 01 dicembre 2026) — da riallineare al repository e da aggiornare a ogni modifica architetturale significativa*

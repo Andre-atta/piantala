@@ -1,6 +1,6 @@
 # 009 — Card "Mia pianta" (fronte e retro)
 
-Obiettivo: rifare il dettaglio pianta (oggi `plant_detail_screen.dart`) come card a due facce, con girata animata. Solo UI: logica di annaffiatura/concimazione, provider e repository non cambiano. Riferimenti: `ai_specs/img/010-references/Pianta-3.png` (fronte) e `Pianta-retro-3.png` (retro). Dati e testi del retro: `dati-delle-card.md`, non inventare regole.
+Obiettivo: rifare il dettaglio pianta (oggi `plant_detail_screen.dart`) come card a due facce, con girata animata. Solo UI: logica di annaffiatura/concimazione, provider e repository non cambiano. Riferimenti: `ai_specs/img/009-references/Pianta-3.png` (fronte) e `Pianta-retro-3.png` (retro). Dati e testi del retro: `dati-delle-card.md`, non inventare regole.
 
 ## Regole
 - Struttura: `screens/plant_detail/` con `plant_detail_metrics.dart` e `widgets/`. Prima di disegnare nastro, spilla, foglio, post-it, ombre, riusa `widgets/common/` (`SketchPaperBorderPainter`, `paintPaperDepth`, `TactilePinDot`, `PaperTape`, `GridPhotoBackdrop`, `WallBackdrop`). Post-it: promuovi `ReminderPostIt` in `common` se lo riusi.

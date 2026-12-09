@@ -725,4 +725,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileDeleteConfirmLabel => 'CONFIRMATION WORD';
+
+  @override
+  String get plantDetailWithYouSince => 'With you since';
+
+  @override
+  String get plantDetailAdviceTitle => 'Today\'s advice';
+
+  @override
+  String get plantDetailGenericAdvice =>
+      'Check the soil with a finger before watering.';
+
+  @override
+  String get plantDetailWatering => 'WATER';
+
+  @override
+  String get plantDetailFertilizing => 'FERTILIZE';
+
+  @override
+  String get plantDetailToDo => 'to do';
+
+  @override
+  String get plantDetailDone => 'done';
+
+  @override
+  String get plantDetailBack => 'Back';
+
+  @override
+  String get plantDetailEdit => 'Edit';
+
+  @override
+  String plantDetailWateredDaysAgo(int days) {
+    return 'watered $days days ago';
+  }
+
+  @override
+  String get plantDetailNeverWatered => 'never watered';
+
+  @override
+  String plantDetailFertilizedDaysAgo(int days) {
+    return 'fertilized $days days ago';
+  }
+
+  @override
+  String get plantDetailNeverFertilized => 'never fertilized';
+
+  @override
+  String get plantDetailPlantFallback => 'Plant';
 }

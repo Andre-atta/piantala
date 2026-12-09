@@ -732,4 +732,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get profileDeleteConfirmLabel => 'PAROLA DI CONFERMA';
+
+  @override
+  String get plantDetailWithYouSince => 'Con te da';
+
+  @override
+  String get plantDetailAdviceTitle => 'Consigli di oggi';
+
+  @override
+  String get plantDetailGenericAdvice =>
+      'Controlla il terriccio con un dito prima di annaffiare.';
+
+  @override
+  String get plantDetailWatering => 'ANNAFFIA';
+
+  @override
+  String get plantDetailFertilizing => 'CONCIMA';
+
+  @override
+  String get plantDetailToDo => 'da fare';
+
+  @override
+  String get plantDetailDone => 'fatto';
+
+  @override
+  String get plantDetailBack => 'Indietro';
+
+  @override
+  String get plantDetailEdit => 'Modifica';
+
+  @override
+  String plantDetailWateredDaysAgo(int days) {
+    return 'annaffiata $days giorni fa';
+  }
+
+  @override
+  String get plantDetailNeverWatered => 'mai annaffiata';
+
+  @override
+  String plantDetailFertilizedDaysAgo(int days) {
+    return 'concimata $days giorni fa';
+  }
+
+  @override
+  String get plantDetailNeverFertilized => 'mai concimata';
+
+  @override
+  String get plantDetailPlantFallback => 'Pianta';
 }

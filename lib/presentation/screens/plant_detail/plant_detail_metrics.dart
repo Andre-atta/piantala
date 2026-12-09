@@ -1,0 +1,40 @@
+import 'dart:math' as math;
+
+abstract class PlantDetailMetrics {
+  static const cardWidth = 362.0;
+  static const cardHeight = 754.0;
+  static const double cardRotationDegrees = 0.5;
+  static const double cardRotation = cardRotationDegrees * math.pi / 180;
+  static const photoFrameWidth = 310.0;
+  static const photoFrameHeight = 225.0;
+  static const photoFrameTop = 112.0;
+  static const photoFrameRotationDegrees = -1.0;
+  static const speciesAssetWidth = 290.0;
+  static const speciesAssetHeight = 286.0;
+  static const speciesAssetBottomOverflow = 17.0;
+  static const postItWidth = 98.0;
+  static const postItHeight = 98.0;
+  static const postItLeft = 224.0;
+  static const postItTop = 64.0;
+  static const postItRotationDegrees = 3.0;
+  static const stampSize = 100.0;
+  static const wateringStampLeft = -7.0;
+  static const wateringStampTop = 320.0;
+  static const fertilizingStampLeft = 233.0;
+  static const fertilizingStampTop = 328.0;
+  static const wateringStampRotationDegrees = -10.0;
+  static const fertilizingStampRotationDegrees = 9.0;
+  static const statusTop = 439.0;
+  static const adviceTop = 485.0;
+  static const titleFontSize = 64.0;
+  static const double titleLineHeight = 70.0 / titleFontSize;
+  static const stampIconSize = 22.0;
+  static const stampLabelFontSize = 10.0;
+  static const stampStateFontSize = 13.0;
+  static const statusFontSize = 12.0;
+  static const double statusLineHeight = 17.0 / statusFontSize;
+  static const adviceTitleFontSize = 22.0;
+  static const adviceTextFontSize = 14.0;
+  static const double adviceTextLineHeight = 20.0 / adviceTextFontSize;
+  static const minimumTarget = 48.0;
+}

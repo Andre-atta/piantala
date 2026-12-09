@@ -1,12 +1,12 @@
 # 009 — Piano refactor card "Mia pianta"
 
-**Stato:** piano in attesa di approvazione; implementazione non avviata.
+**Stato:** Fase 0 completata; Fase 1 approvata e in corso.
 
 ## Approccio
 
 Rifare `plant_detail_screen.dart` come scheda fronte/retro mantenendo invariati provider, repository e comportamento delle azioni di cura. Usare il requisito 009 come fonte per misure e dettagli visivi, questo piano per ordine e confini del lavoro. Niente meteo, geolocalizzazione, rimozione sfondo o modifiche all'enciclopedia.
 
-**Prerequisiti:** non risultano nel repository i riferimenti `ai_specs/img/010-references/Pianta-3.png`, `Pianta-retro-3.png` né `dati-delle-card.md`. Servono prima dell'implementazione: le immagini determinano il layout e i testi del retro non vanno inventati. Se hanno un percorso diverso, individuarle prima di procedere.
+**Prerequisiti:** riferimenti verificati in `ai_specs/img/009-references/`: `Pianta-3.png`, `Pianta-retro-3.png`. La card è **009**; la fotocamera guidata è **010**. `dati-delle-card.md` non serve al fronte. Il retro resta bloccato fino al relativo dato e approvazione.
 
 ## File previsti
 
@@ -15,6 +15,7 @@ Rifare `plant_detail_screen.dart` come scheda fronte/retro mantenendo invariati 
 - `lib/presentation/screens/plant_detail/widgets/watering_action_card.dart`
 - `lib/presentation/screens/plant_detail/widgets/fertilizing_action_card.dart`
 - `lib/l10n/app_it.arb` e `lib/l10n/app_en.arb`
+- `lib/presentation/widgets/common/paper_post_it.dart`
 
 **Creare**
 - `lib/presentation/screens/plant_detail/plant_detail_metrics.dart`
@@ -23,12 +24,12 @@ Rifare `plant_detail_screen.dart` come scheda fronte/retro mantenendo invariati 
 - `lib/presentation/screens/plant_detail/widgets/plant_card_back.dart`
 - `test/widget/plant_detail/plant_detail_screen_test.dart` — fumo delle azioni esistenti
 
-La generazione l10n aggiorna i file generati, senza modificarli a mano. Riutilizzare i painter e gli sfondi comuni già presenti. `ReminderPostIt` dipende dalle metriche e dalla palette Profilo: non riusarlo né spostarlo senza prima verificarne una promozione neutra a `common`; se richiede file ulteriori, fermarsi e chiedere.
+La generazione l10n aggiorna i file generati, senza modificarli a mano. Riutilizzare i painter e gli sfondi comuni già presenti. Creare `PaperPostIt` neutro in `widgets/common/`; non riusare `ReminderPostIt`.
 
 ## Fasi
 
-- [ ] **0 — Prerequisiti e ricognizione:** ottenere i due riferimenti e `dati-delle-card.md`; verificare token tema, resolver immagini, azioni/provider e regole per i valori mancanti. Nessuna modifica al codice prima dell'approvazione del piano.
-- [ ] **1 — Fondamenta e fronte:** aggiungere stringhe IT/EN, metriche e card frontale. Implementare nome, frecce (indietro/modifica), data di acquisizione con fallback `createdAt`, foto o PNG specie, timbri di cura, stato e un solo consiglio generico. Mantenere i callback di annaffiatura/concimazione esistenti; non aggiungere meteo o richiesta di posizione.
+- [x] **0 — Prerequisiti e ricognizione:** riferimenti 009 verificati; dati retro non necessari per il fronte.
+- [x] **1 — Fondamenta e fronte:** aggiunte stringhe IT/EN, metriche, `PaperPostIt`, card frontale e callback esistenti. Il consiglio generico usa provvisoriamente l'ARB `Controlla il terriccio con un dito prima di annaffiare.`
 - [ ] **2 — Retro e girata (solo dopo approvazione del fronte):** card con gli otto dati e l'attribuzione OPB secondo tavola e `dati-delle-card.md`; tap/swipe, animazione rispettosa di `disableAnimations` e indizio iniziale. Nessun pulsante Gira; azione Semantics localizzata.
 - [ ] **3 — Verifica:** test di fumo che le due azioni chiamino la logica esistente; `gen-l10n` se cambiano gli ARB; `flutter analyze` sui file toccati. Niente golden né test widget d'aspetto durante l'iterazione; aggiungerli solo a design stabile.
 

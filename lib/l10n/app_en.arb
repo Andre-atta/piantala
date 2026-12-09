@@ -389,5 +389,21 @@
   "profileAccountSignOutTag": "Sign out",
   "profileDeleteConfirmWord": "DELETE",
   "profileDeleteConfirmPrompt": "Type DELETE below to confirm.",
-  "profileDeleteConfirmLabel": "CONFIRMATION WORD"
+  "profileDeleteConfirmLabel": "CONFIRMATION WORD",
+  "plantDetailWithYouSince": "With you since",
+  "plantDetailAdviceTitle": "Today's advice",
+  "plantDetailGenericAdvice": "Check the soil with a finger before watering.",
+  "plantDetailWatering": "WATER",
+  "plantDetailFertilizing": "FERTILIZE",
+  "plantDetailToDo": "to do",
+  "plantDetailDone": "done",
+  "plantDetailBack": "Back",
+  "plantDetailEdit": "Edit",
+  "plantDetailWateredDaysAgo": "watered {days} days ago",
+  "@plantDetailWateredDaysAgo": {"placeholders": {"days": {"type": "int"}}},
+  "plantDetailNeverWatered": "never watered",
+  "plantDetailFertilizedDaysAgo": "fertilized {days} days ago",
+  "@plantDetailFertilizedDaysAgo": {"placeholders": {"days": {"type": "int"}}},
+  "plantDetailNeverFertilized": "never fertilized",
+  "plantDetailPlantFallback": "Plant"
 }

@@ -398,5 +398,21 @@
   "profileAccountSignOutTag": "Esci",
   "profileDeleteConfirmWord": "ELIMINA",
   "profileDeleteConfirmPrompt": "Per confermare scrivi ELIMINA qui sotto.",
-  "profileDeleteConfirmLabel": "PAROLA DI CONFERMA"
+  "profileDeleteConfirmLabel": "PAROLA DI CONFERMA",
+  "plantDetailWithYouSince": "Con te da",
+  "plantDetailAdviceTitle": "Consigli di oggi",
+  "plantDetailGenericAdvice": "Controlla il terriccio con un dito prima di annaffiare.",
+  "plantDetailWatering": "ANNAFFIA",
+  "plantDetailFertilizing": "CONCIMA",
+  "plantDetailToDo": "da fare",
+  "plantDetailDone": "fatto",
+  "plantDetailBack": "Indietro",
+  "plantDetailEdit": "Modifica",
+  "plantDetailWateredDaysAgo": "annaffiata {days} giorni fa",
+  "@plantDetailWateredDaysAgo": {"placeholders": {"days": {"type": "int"}}},
+  "plantDetailNeverWatered": "mai annaffiata",
+  "plantDetailFertilizedDaysAgo": "concimata {days} giorni fa",
+  "@plantDetailFertilizedDaysAgo": {"placeholders": {"days": {"type": "int"}}},
+  "plantDetailNeverFertilized": "mai concimata",
+  "plantDetailPlantFallback": "Pianta"
 }
