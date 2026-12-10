@@ -45,16 +45,11 @@ class PlantbookCloudService {
     }
   }
 
-  Future<Map<String, dynamic>?> getSpeciesDetail(String pid) async {
-    try {
-      final callable = _functions.httpsCallable('getSpeciesDetail');
-      final result = await callable.call<dynamic>({'pid': pid});
+  Future<Map<String, dynamic>> getSpeciesDetail(String pid) async {
+    final callable = _functions.httpsCallable('getSpeciesDetail');
+    final result = await callable.call<dynamic>({'pid': pid});
 
-      return _toStringDynamic(result.data);
-    } catch (e) {
-      debugPrint('Errore durante getSpeciesDetail su Cloud Functions: $e');
-      return null;
-    }
+    return _toStringDynamic(result.data);
   }
 
   // ── Callable di scrittura (nuove — Feature 1) ──────────────────────────────

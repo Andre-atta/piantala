@@ -55,6 +55,7 @@ Otto colori di base, nient'altro. Poca saturazione, nessun neon, nessuna sfumatu
 - **Nessuna ombra morbida, sfumatura o luce proiettata.** La profondità viene da bordi sottili e da strati di carta.
 - La mensola ha profondità senza ombre morbide: fondo tono su tono, fianchi, piano visibile e segno di contatto, solo forme piatte.
 - Eccezione: I pulsanti tondi (ciottolo) e i dischi icona hanno una base scura sfalsata di 2–4 px e un puntino chiaro; nessuna ombra morbida, nessuna sfumatura, nessuna luce proiettata.
+- **Ombre della carta:** tre copie sfalsate in `#2F1E10` a opacità `.10`, `.14` e `.18`.
 - **Nessuna luce.** Niente fasci, riflessi o sorgenti luminose disegnate. Il volume nasce da variazioni di tono (2-3 toni per forma, dalla palette).
 - **Linee.** Nessun contorno nero pieno. Dove serve separazione: linea sottile da 1 px in inchiostro `#292D25` a opacità 40-55%.
 - **Forme quasi squadrate.** Schede e post-it a spigolo vivo (0), controlli a 2 px. I cerchi solo per l'anello dell'acqua, la spilla del post-it e i marcatori.
@@ -116,7 +117,7 @@ Un'unica famiglia di schede, usata in due modi:
 
 - Area toccabile minima **48 dp** con almeno 8 dp tra i bersagli, sempre un rettangolo dritto anche se il disegno è inclinato.
 - Azioni frequenti reversibili: dopo "Annaffia" compare un messaggio breve con "Annulla".
-- La scheda si gira toccandola o con swipe. Nessun pulsante "Gira", né sul fronte né sul retro; l'indizio è un'animazione in codice. Azione accessibile personalizzata "Gira la scheda" per TalkBack/VoiceOver.
+- La card "Mia pianta" si gira con un link testuale accessibile "Gira la scheda", presente sul fronte e sul retro; lo swipe orizzontale passa alla pianta precedente o successiva e non gira la card. L'indicatore sopra la card è a puntini fino a 8 piante, poi diventa "n / m"; con una sola pianta è assente. I gruppi seguono stanza e ordine della mensola; agli estremi non si fa wrap-around.
 - Rispettare `MediaQuery.disableAnimations`.
 
 #### Pulsanti: tutto ciò che si preme è attaccato a qualcosa e obbedisce alla gravità

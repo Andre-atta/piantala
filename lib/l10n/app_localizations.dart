@@ -1483,6 +1483,258 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Pianta'**
   String get plantDetailPlantFallback;
+
+  /// No description provided for @plantCardFlipSemantics.
+  ///
+  /// In it, this message translates to:
+  /// **'Gira la scheda'**
+  String get plantCardFlipSemantics;
+
+  /// No description provided for @plantCardFlipToBack.
+  ///
+  /// In it, this message translates to:
+  /// **'dati di cura'**
+  String get plantCardFlipToBack;
+
+  /// No description provided for @plantCardFlipToFront.
+  ///
+  /// In it, this message translates to:
+  /// **'la mia pianta'**
+  String get plantCardFlipToFront;
+
+  /// No description provided for @plantDetailPageSemantics.
+  ///
+  /// In it, this message translates to:
+  /// **'Pianta {current} di {total}'**
+  String plantDetailPageSemantics(int current, int total);
+
+  /// No description provided for @plantCardTurnError.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è stato possibile girare la scheda. Riprova.'**
+  String get plantCardTurnError;
+
+  /// No description provided for @plantCardDataError.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile caricare i dati della specie.'**
+  String get plantCardDataError;
+
+  /// No description provided for @plantCardBackHeading.
+  ///
+  /// In it, this message translates to:
+  /// **'scheda di cura'**
+  String get plantCardBackHeading;
+
+  /// No description provided for @plantCardHydroAdvice.
+  ///
+  /// In it, this message translates to:
+  /// **'Controlla l\'acqua: cambiala se è torbida.'**
+  String get plantCardHydroAdvice;
+
+  /// No description provided for @plantCardLight.
+  ///
+  /// In it, this message translates to:
+  /// **'Luce'**
+  String get plantCardLight;
+
+  /// No description provided for @plantCardWater.
+  ///
+  /// In it, this message translates to:
+  /// **'Acqua'**
+  String get plantCardWater;
+
+  /// No description provided for @plantCardHumidity.
+  ///
+  /// In it, this message translates to:
+  /// **'Umidità'**
+  String get plantCardHumidity;
+
+  /// No description provided for @plantCardTemperature.
+  ///
+  /// In it, this message translates to:
+  /// **'Temperatura'**
+  String get plantCardTemperature;
+
+  /// No description provided for @plantCardSoil.
+  ///
+  /// In it, this message translates to:
+  /// **'Terreno'**
+  String get plantCardSoil;
+
+  /// No description provided for @plantCardFertilizer.
+  ///
+  /// In it, this message translates to:
+  /// **'Concime'**
+  String get plantCardFertilizer;
+
+  /// No description provided for @plantCardPruning.
+  ///
+  /// In it, this message translates to:
+  /// **'Potatura'**
+  String get plantCardPruning;
+
+  /// No description provided for @plantCardToxicity.
+  ///
+  /// In it, this message translates to:
+  /// **'Tossicità'**
+  String get plantCardToxicity;
+
+  /// No description provided for @plantCardLightLow.
+  ///
+  /// In it, this message translates to:
+  /// **'Anche poca'**
+  String get plantCardLightLow;
+
+  /// No description provided for @plantCardLightMedium.
+  ///
+  /// In it, this message translates to:
+  /// **'Luce media'**
+  String get plantCardLightMedium;
+
+  /// No description provided for @plantCardLightBright.
+  ///
+  /// In it, this message translates to:
+  /// **'Molta luce'**
+  String get plantCardLightBright;
+
+  /// No description provided for @plantCardLightDirect.
+  ///
+  /// In it, this message translates to:
+  /// **'Sole diretto'**
+  String get plantCardLightDirect;
+
+  /// No description provided for @plantCardWaterLow.
+  ///
+  /// In it, this message translates to:
+  /// **'Poca'**
+  String get plantCardWaterLow;
+
+  /// No description provided for @plantCardWaterModerate.
+  ///
+  /// In it, this message translates to:
+  /// **'Moderata'**
+  String get plantCardWaterModerate;
+
+  /// No description provided for @plantCardWaterAbundant.
+  ///
+  /// In it, this message translates to:
+  /// **'Abbondante'**
+  String get plantCardWaterAbundant;
+
+  /// No description provided for @plantCardWaterLowAdvice.
+  ///
+  /// In it, this message translates to:
+  /// **'lascia asciugare bene il terriccio tra due annaffiature'**
+  String get plantCardWaterLowAdvice;
+
+  /// No description provided for @plantCardWaterModerateAdvice.
+  ///
+  /// In it, this message translates to:
+  /// **'lascia asciugare la superficie tra due annaffiature'**
+  String get plantCardWaterModerateAdvice;
+
+  /// No description provided for @plantCardWaterAbundantAdvice.
+  ///
+  /// In it, this message translates to:
+  /// **'tieni il terriccio sempre leggermente umido'**
+  String get plantCardWaterAbundantAdvice;
+
+  /// No description provided for @plantCardHydroWater.
+  ///
+  /// In it, this message translates to:
+  /// **'In acqua: cambiala quando si intorbidisce.'**
+  String get plantCardHydroWater;
+
+  /// No description provided for @plantCardHumidityLow.
+  ///
+  /// In it, this message translates to:
+  /// **'Bassa'**
+  String get plantCardHumidityLow;
+
+  /// No description provided for @plantCardHumidityMedium.
+  ///
+  /// In it, this message translates to:
+  /// **'Media'**
+  String get plantCardHumidityMedium;
+
+  /// No description provided for @plantCardHumidityHigh.
+  ///
+  /// In it, this message translates to:
+  /// **'Alta'**
+  String get plantCardHumidityHigh;
+
+  /// No description provided for @plantCardHumidityLowAdvice.
+  ///
+  /// In it, this message translates to:
+  /// **'va bene anche in aria secca'**
+  String get plantCardHumidityLowAdvice;
+
+  /// No description provided for @plantCardHumidityMediumAdvice.
+  ///
+  /// In it, this message translates to:
+  /// **'in casa va bene'**
+  String get plantCardHumidityMediumAdvice;
+
+  /// No description provided for @plantCardHumidityHighAdvice.
+  ///
+  /// In it, this message translates to:
+  /// **'ama aria umida: vaporizza o avvicina altre piante'**
+  String get plantCardHumidityHighAdvice;
+
+  /// No description provided for @plantCardTemperatureRange.
+  ///
+  /// In it, this message translates to:
+  /// **'minima e massima'**
+  String get plantCardTemperatureRange;
+
+  /// No description provided for @plantCardUnavailable.
+  ///
+  /// In it, this message translates to:
+  /// **'Dato non disponibile per questa specie.'**
+  String get plantCardUnavailable;
+
+  /// No description provided for @plantCardToxicPets.
+  ///
+  /// In it, this message translates to:
+  /// **'Tossica per cani e gatti se masticata.'**
+  String get plantCardToxicPets;
+
+  /// No description provided for @plantCardToxicHumans.
+  ///
+  /// In it, this message translates to:
+  /// **'Anche per le persone se ingerita.'**
+  String get plantCardToxicHumans;
+
+  /// No description provided for @plantCardToxicNone.
+  ///
+  /// In it, this message translates to:
+  /// **'Non risulta tossica per animali domestici e persone.'**
+  String get plantCardToxicNone;
+
+  /// No description provided for @plantCardVetCaution.
+  ///
+  /// In it, this message translates to:
+  /// **'Verifica con il veterinario in caso di dubbio.'**
+  String get plantCardVetCaution;
+
+  /// No description provided for @plantCardSeeEncyclopedia.
+  ///
+  /// In it, this message translates to:
+  /// **'vedi in enciclopedia'**
+  String get plantCardSeeEncyclopedia;
+
+  /// No description provided for @plantCardAttributionOpb.
+  ///
+  /// In it, this message translates to:
+  /// **'Dati numerici: OpenPlantBook. Testi: Piantala. Non cambiano le scadenze di {plantName}.'**
+  String plantCardAttributionOpb(String plantName);
+
+  /// No description provided for @plantCardAttributionCurated.
+  ///
+  /// In it, this message translates to:
+  /// **'Testi: Piantala. Non cambiano le scadenze di {plantName}.'**
+  String plantCardAttributionCurated(String plantName);
 }
 
 class _AppLocalizationsDelegate

@@ -414,5 +414,67 @@
   "plantDetailFertilizedDaysAgo": "concimata {days} giorni fa",
   "@plantDetailFertilizedDaysAgo": {"placeholders": {"days": {"type": "int"}}},
   "plantDetailNeverFertilized": "mai concimata",
-  "plantDetailPlantFallback": "Pianta"
+  "plantDetailPlantFallback": "Pianta",
+  "plantCardFlipSemantics": "Gira la scheda",
+  "plantCardFlipToBack": "dati di cura",
+  "plantCardFlipToFront": "la mia pianta",
+  "plantDetailPageSemantics": "Pianta {current} di {total}",
+  "@plantDetailPageSemantics": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "plantCardTurnError": "Non è stato possibile girare la scheda. Riprova.",
+  "plantCardDataError": "Impossibile caricare i dati della specie.",
+  "plantCardBackHeading": "scheda di cura",
+  "plantCardHydroAdvice": "Controlla l'acqua: cambiala se è torbida.",
+  "plantCardLight": "Luce",
+  "plantCardWater": "Acqua",
+  "plantCardHumidity": "Umidità",
+  "plantCardTemperature": "Temperatura",
+  "plantCardSoil": "Terreno",
+  "plantCardFertilizer": "Concime",
+  "plantCardPruning": "Potatura",
+  "plantCardToxicity": "Tossicità",
+  "plantCardLightLow": "Anche poca",
+  "plantCardLightMedium": "Luce media",
+  "plantCardLightBright": "Molta luce",
+  "plantCardLightDirect": "Sole diretto",
+  "plantCardWaterLow": "Poca",
+  "plantCardWaterModerate": "Moderata",
+  "plantCardWaterAbundant": "Abbondante",
+  "plantCardWaterLowAdvice": "lascia asciugare bene il terriccio tra due annaffiature",
+  "plantCardWaterModerateAdvice": "lascia asciugare la superficie tra due annaffiature",
+  "plantCardWaterAbundantAdvice": "tieni il terriccio sempre leggermente umido",
+  "plantCardHydroWater": "In acqua: cambiala quando si intorbidisce.",
+  "plantCardHumidityLow": "Bassa",
+  "plantCardHumidityMedium": "Media",
+  "plantCardHumidityHigh": "Alta",
+  "plantCardHumidityLowAdvice": "va bene anche in aria secca",
+  "plantCardHumidityMediumAdvice": "in casa va bene",
+  "plantCardHumidityHighAdvice": "ama aria umida: vaporizza o avvicina altre piante",
+  "plantCardTemperatureRange": "minima e massima",
+  "plantCardUnavailable": "Dato non disponibile per questa specie.",
+  "plantCardToxicPets": "Tossica per cani e gatti se masticata.",
+  "plantCardToxicHumans": "Anche per le persone se ingerita.",
+  "plantCardToxicNone": "Non risulta tossica per animali domestici e persone.",
+  "plantCardVetCaution": "Verifica con il veterinario in caso di dubbio.",
+  "plantCardSeeEncyclopedia": "vedi in enciclopedia",
+  "plantCardAttributionOpb": "Dati numerici: OpenPlantBook. Testi: Piantala. Non cambiano le scadenze di {plantName}.",
+  "@plantCardAttributionOpb": {
+    "placeholders": {
+      "plantName": {
+        "type": "String"
+      }
+    }
+  },
+  "plantCardAttributionCurated": "Testi: Piantala. Non cambiano le scadenze di {plantName}.",
+  "@plantCardAttributionCurated": {
+    "placeholders": {
+      "plantName": {
+        "type": "String"
+      }
+    }
+  }
 }

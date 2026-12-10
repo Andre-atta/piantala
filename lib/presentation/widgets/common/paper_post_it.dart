@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
+import 'package:piantala/presentation/widgets/common/tactile_pin_dot.dart';
 
 class PaperPostIt extends StatelessWidget {
   const PaperPostIt({
@@ -70,16 +71,11 @@ class PaperPostIt extends StatelessWidget {
                 ),
               ),
               Positioned(
-                left: (width - pinRadius * 2) / 2,
-                top: -pinRadius,
-                child: Container(
-                  width: pinRadius * 2,
-                  height: pinRadius * 2,
-                  decoration: BoxDecoration(
-                    color: theme.terracotta,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: theme.ink, width: 1),
-                  ),
+                left: (width - pinRadius * 2.7) / 2,
+                top: -pinRadius * 1.35,
+                child: TactilePinDot(
+                  fillColor: theme.terracotta,
+                  radius: pinRadius,
                 ),
               ),
             ],

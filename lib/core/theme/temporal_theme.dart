@@ -14,22 +14,6 @@ enum TemporalPeriod {
 }
 
 extension TemporalPeriodX on TemporalPeriod {
-  String get greeting => switch (this) {
-        TemporalPeriod.night => 'Buonanotte',
-        TemporalPeriod.dawn => 'Buongiorno',
-        TemporalPeriod.day => 'Ciao',
-        TemporalPeriod.dusk => 'Buon pomeriggio',
-        TemporalPeriod.evening => 'Buonasera',
-      };
-
-  String get icon => switch (this) {
-        TemporalPeriod.night => '🌙',
-        TemporalPeriod.dawn => '🌅',
-        TemporalPeriod.day => '☀️',
-        TemporalPeriod.dusk => '🌇',
-        TemporalPeriod.evening => '🌆',
-      };
-
   /// Restituisce il periodo corretto per un'ora data (0–23).
   static TemporalPeriod fromHour(int hour) => switch (hour) {
         >= 0 && < 6 => TemporalPeriod.night,

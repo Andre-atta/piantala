@@ -56,27 +56,6 @@ void main() {
     });
   });
 
-  group('TemporalPeriod.greeting', () {
-    test('ogni periodo ha un saluto diverso e non vuoto', () {
-      final greetings = TemporalPeriod.values.map((p) => p.greeting).toList();
-      expect(
-        greetings.toSet().length,
-        equals(TemporalPeriod.values.length),
-        reason: 'Ogni periodo deve avere un saluto UNICO',
-      );
-      for (final g in greetings) {
-        expect(g.isNotEmpty, isTrue);
-      }
-    });
-  });
-
-  group('TemporalPeriod.icon', () {
-    test('ogni periodo ha un icon emoji diverso', () {
-      final icons = TemporalPeriod.values.map((p) => p.icon).toList();
-      expect(icons.toSet().length, equals(TemporalPeriod.values.length));
-    });
-  });
-
   group('TemporalTheme.buildTheme', () {
     test('ogni periodo restituisce un ThemeData diverso', () {
       final themes =

@@ -142,7 +142,6 @@ abstract class AddPlantMetrics {
   static const photoFrameWidth = 318.0;
   static const photoFrameHeight = 276.0;
   static const photoTitleToFrameGap = 46.0;
-  static const photoEmptyLabelColor = Color(0xFFFAF7EF);
   static const photoEmptyLabelPadding = EdgeInsets.symmetric(
     horizontal: 8,
     vertical: 4,

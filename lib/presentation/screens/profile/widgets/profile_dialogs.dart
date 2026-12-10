@@ -653,7 +653,6 @@ class _AvatarDialogState extends State<_AvatarDialog> {
               crossAxisCount: 3,
               mainAxisSpacing: ProfileMetrics.avatarGridSpacing,
               crossAxisSpacing: ProfileMetrics.avatarGridSpacing,
-              childAspectRatio: 1,
             ),
             itemCount: _availableAvatars.length,
             itemBuilder: (context, index) {

@@ -772,4 +772,141 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plantDetailPlantFallback => 'Plant';
+
+  @override
+  String get plantCardFlipSemantics => 'Flip the card';
+
+  @override
+  String get plantCardFlipToBack => 'care details';
+
+  @override
+  String get plantCardFlipToFront => 'my plant';
+
+  @override
+  String plantDetailPageSemantics(int current, int total) {
+    return 'Plant $current of $total';
+  }
+
+  @override
+  String get plantCardTurnError => 'Couldn\'t turn the card. Please try again.';
+
+  @override
+  String get plantCardDataError => 'Couldn\'t load the species data.';
+
+  @override
+  String get plantCardBackHeading => 'care card';
+
+  @override
+  String get plantCardHydroAdvice =>
+      'Check the water: change it if it looks cloudy.';
+
+  @override
+  String get plantCardLight => 'Light';
+
+  @override
+  String get plantCardWater => 'Water';
+
+  @override
+  String get plantCardHumidity => 'Humidity';
+
+  @override
+  String get plantCardTemperature => 'Temperature';
+
+  @override
+  String get plantCardSoil => 'Soil';
+
+  @override
+  String get plantCardFertilizer => 'Fertilizer';
+
+  @override
+  String get plantCardPruning => 'Pruning';
+
+  @override
+  String get plantCardToxicity => 'Toxicity';
+
+  @override
+  String get plantCardLightLow => 'Low light';
+
+  @override
+  String get plantCardLightMedium => 'Medium light';
+
+  @override
+  String get plantCardLightBright => 'Bright light';
+
+  @override
+  String get plantCardLightDirect => 'Direct sun';
+
+  @override
+  String get plantCardWaterLow => 'Low';
+
+  @override
+  String get plantCardWaterModerate => 'Moderate';
+
+  @override
+  String get plantCardWaterAbundant => 'Abundant';
+
+  @override
+  String get plantCardWaterLowAdvice =>
+      'let the soil dry out well between waterings';
+
+  @override
+  String get plantCardWaterModerateAdvice =>
+      'let the surface dry between waterings';
+
+  @override
+  String get plantCardWaterAbundantAdvice =>
+      'keep the soil slightly moist at all times';
+
+  @override
+  String get plantCardHydroWater => 'In water: change it when it turns cloudy.';
+
+  @override
+  String get plantCardHumidityLow => 'Low';
+
+  @override
+  String get plantCardHumidityMedium => 'Medium';
+
+  @override
+  String get plantCardHumidityHigh => 'High';
+
+  @override
+  String get plantCardHumidityLowAdvice => 'it is fine in dry air';
+
+  @override
+  String get plantCardHumidityMediumAdvice => 'it does well indoors';
+
+  @override
+  String get plantCardHumidityHighAdvice =>
+      'it loves humid air: mist it or group it with other plants';
+
+  @override
+  String get plantCardTemperatureRange => 'minimum and maximum';
+
+  @override
+  String get plantCardUnavailable => 'Data not available for this species.';
+
+  @override
+  String get plantCardToxicPets => 'Toxic to dogs and cats if chewed.';
+
+  @override
+  String get plantCardToxicHumans => 'Also toxic to people if ingested.';
+
+  @override
+  String get plantCardToxicNone => 'Not known to be toxic to pets or people.';
+
+  @override
+  String get plantCardVetCaution => 'Ask a veterinarian if you are unsure.';
+
+  @override
+  String get plantCardSeeEncyclopedia => 'see in encyclopedia';
+
+  @override
+  String plantCardAttributionOpb(String plantName) {
+    return 'Numerical data: OpenPlantBook. Texts: Piantala. They do not change the care schedule for $plantName.';
+  }
+
+  @override
+  String plantCardAttributionCurated(String plantName) {
+    return 'Texts: Piantala. They do not change the care schedule for $plantName.';
+  }
 }

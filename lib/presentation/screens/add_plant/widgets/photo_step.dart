@@ -45,7 +45,6 @@ class PhotoStep extends StatelessWidget {
                 l10n.addPlantPhotoTitle(plantName),
                 key: const ValueKey('add-plant-photo-title'),
                 softWrap: true,
-                maxLines: null,
                 overflow: TextOverflow.visible,
                 style: theme.h2.copyWith(
                   color: theme.deepGreen,
@@ -71,8 +70,8 @@ class PhotoStep extends StatelessWidget {
                     else
                       Center(
                         child: DecoratedBox(
-                          decoration: const BoxDecoration(
-                            color: AddPlantMetrics.photoEmptyLabelColor,
+                          decoration: BoxDecoration(
+                            color: theme.cream,
                           ),
                           child: Padding(
                             padding: AddPlantMetrics.photoEmptyLabelPadding,
@@ -126,7 +125,6 @@ class PhotoStep extends StatelessWidget {
               l10n.addPlantPhotoGuidance,
               key: const ValueKey('add-plant-photo-guidance'),
               softWrap: true,
-              maxLines: null,
               overflow: TextOverflow.visible,
               textAlign: TextAlign.center,
               style: theme.body.copyWith(

@@ -82,7 +82,7 @@ class ProfileBoard extends StatelessWidget {
                 ProfileMetrics.boardWidth /
                 constraints.maxWidth)
             .clamp(ProfileMetrics.minBoardHeight, ProfileMetrics.maxBoardHeight)
-            .toDouble();
+            ;
         final y = _RowTops.compute(boardHeight);
         return SizedBox(
           width: constraints.maxWidth,
@@ -226,7 +226,7 @@ class _RowTops {
         ProfileMetrics.frameTop -
         ProfileMetrics.boardBottomMargin;
     final corkHeight = frameHeight - 2 * ProfileMetrics.frameBevel;
-    final start = ProfileMetrics.corkTop + ProfileMetrics.corkContentTopInset;
+    const start = ProfileMetrics.corkTop + ProfileMetrics.corkContentTopInset;
     final end = ProfileMetrics.corkTop +
         corkHeight +
         ProfileMetrics.accountOverhang;

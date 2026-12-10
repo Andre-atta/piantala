@@ -6,11 +6,11 @@ import 'package:piantala/core/theme/app_colors.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/l10n/app_localizations.dart';
 import 'package:piantala/presentation/providers/room_providers.dart';
+import 'package:piantala/presentation/screens/add_plant/add_plant_metrics.dart';
 import 'package:piantala/presentation/screens/add_plant/widgets/add_plant_room_card.dart';
 import 'package:piantala/presentation/screens/add_plant/widgets/cultivation_method_card.dart';
 import 'package:piantala/presentation/screens/add_plant/widgets/inline_paper_note.dart';
 import 'package:piantala/presentation/utils/exposure_localization.dart';
-import 'package:piantala/presentation/screens/add_plant/add_plant_metrics.dart';
 import 'package:piantala/presentation/widgets/common/paper_text_link.dart';
 
 /// Passo 2 di Aggiungi pianta: scelta della stanza e del metodo di coltivazione.

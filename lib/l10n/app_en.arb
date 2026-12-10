@@ -405,5 +405,67 @@
   "plantDetailFertilizedDaysAgo": "fertilized {days} days ago",
   "@plantDetailFertilizedDaysAgo": {"placeholders": {"days": {"type": "int"}}},
   "plantDetailNeverFertilized": "never fertilized",
-  "plantDetailPlantFallback": "Plant"
+  "plantDetailPlantFallback": "Plant",
+  "plantCardFlipSemantics": "Flip the card",
+  "plantCardFlipToBack": "care details",
+  "plantCardFlipToFront": "my plant",
+  "plantDetailPageSemantics": "Plant {current} of {total}",
+  "@plantDetailPageSemantics": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "plantCardTurnError": "Couldn't turn the card. Please try again.",
+  "plantCardDataError": "Couldn't load the species data.",
+  "plantCardBackHeading": "care card",
+  "plantCardHydroAdvice": "Check the water: change it if it looks cloudy.",
+  "plantCardLight": "Light",
+  "plantCardWater": "Water",
+  "plantCardHumidity": "Humidity",
+  "plantCardTemperature": "Temperature",
+  "plantCardSoil": "Soil",
+  "plantCardFertilizer": "Fertilizer",
+  "plantCardPruning": "Pruning",
+  "plantCardToxicity": "Toxicity",
+  "plantCardLightLow": "Low light",
+  "plantCardLightMedium": "Medium light",
+  "plantCardLightBright": "Bright light",
+  "plantCardLightDirect": "Direct sun",
+  "plantCardWaterLow": "Low",
+  "plantCardWaterModerate": "Moderate",
+  "plantCardWaterAbundant": "Abundant",
+  "plantCardWaterLowAdvice": "let the soil dry out well between waterings",
+  "plantCardWaterModerateAdvice": "let the surface dry between waterings",
+  "plantCardWaterAbundantAdvice": "keep the soil slightly moist at all times",
+  "plantCardHydroWater": "In water: change it when it turns cloudy.",
+  "plantCardHumidityLow": "Low",
+  "plantCardHumidityMedium": "Medium",
+  "plantCardHumidityHigh": "High",
+  "plantCardHumidityLowAdvice": "it is fine in dry air",
+  "plantCardHumidityMediumAdvice": "it does well indoors",
+  "plantCardHumidityHighAdvice": "it loves humid air: mist it or group it with other plants",
+  "plantCardTemperatureRange": "minimum and maximum",
+  "plantCardUnavailable": "Data not available for this species.",
+  "plantCardToxicPets": "Toxic to dogs and cats if chewed.",
+  "plantCardToxicHumans": "Also toxic to people if ingested.",
+  "plantCardToxicNone": "Not known to be toxic to pets or people.",
+  "plantCardVetCaution": "Ask a veterinarian if you are unsure.",
+  "plantCardSeeEncyclopedia": "see in encyclopedia",
+  "plantCardAttributionOpb": "Numerical data: OpenPlantBook. Texts: Piantala. They do not change the care schedule for {plantName}.",
+  "@plantCardAttributionOpb": {
+    "placeholders": {
+      "plantName": {
+        "type": "String"
+      }
+    }
+  },
+  "plantCardAttributionCurated": "Texts: Piantala. They do not change the care schedule for {plantName}.",
+  "@plantCardAttributionCurated": {
+    "placeholders": {
+      "plantName": {
+        "type": "String"
+      }
+    }
+  }
 }

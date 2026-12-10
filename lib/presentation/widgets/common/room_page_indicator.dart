@@ -9,12 +9,14 @@ class RoomPageIndicator extends StatelessWidget {
     required this.pageCount,
     required this.currentPage,
     required this.onPageSelected,
+    this.semanticsLabelBuilder,
     super.key,
   });
 
   final int pageCount;
   final int currentPage;
   final ValueChanged<int> onPageSelected;
+  final String Function(int currentPage, int pageCount)? semanticsLabelBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +24,7 @@ class RoomPageIndicator extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     final animationDuration = MediaQuery.of(context).disableAnimations
         ? Duration.zero
-        : const Duration(
-            milliseconds: HomeMetrics.pageTransitionMilliseconds,
-          );
+        : const Duration(milliseconds: HomeMetrics.pageTransitionMilliseconds);
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -35,7 +35,9 @@ class RoomPageIndicator extends StatelessWidget {
           return Semantics(
             button: true,
             selected: isActive,
-            label: localizations.homeRoomPageSemantics(index + 1, pageCount),
+            label:
+                semanticsLabelBuilder?.call(index + 1, pageCount) ??
+                localizations.homeRoomPageSemantics(index + 1, pageCount),
             child: SizedBox(
               width: HomeMetrics.pageIndicatorTouchSize,
               height: HomeMetrics.pageIndicatorTouchSize,

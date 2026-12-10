@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:piantala/core/theme/app_colors.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/presentation/widgets/common/navigation_metrics.dart';
 import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
@@ -9,18 +10,22 @@ class PaperTextLink extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.enabled = true,
+    this.semanticsLabel,
     this.uppercaseLabel = false,
     this.wavyUnderline = false,
     this.letterSpacing,
+    this.trailing,
     super.key,
   });
 
   final String label;
   final VoidCallback onPressed;
   final bool enabled;
+  final String? semanticsLabel;
   final bool uppercaseLabel;
   final bool wavyUnderline;
   final double? letterSpacing;
+  final Widget? trailing;
 
   @override
   State<PaperTextLink> createState() => _PaperTextLinkState();
@@ -39,7 +44,7 @@ class _PaperTextLinkState extends State<PaperTextLink> {
 
     return Semantics(
       button: true,
-      label: widget.label,
+      label: widget.semanticsLabel ?? widget.label,
       enabled: widget.enabled,
       onTap: widget.enabled ? widget.onPressed : null,
       child: ExcludeSemantics(
@@ -71,22 +76,35 @@ class _PaperTextLinkState extends State<PaperTextLink> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        widget.uppercaseLabel
-                            ? widget.label.toUpperCase()
-                            : widget.label,
-                        style: theme.body.copyWith(
-                          color: theme.deepGreen,
-                          fontSize: PaperComponentMetrics.paperTextLinkFontSize,
-                          letterSpacing: widget.letterSpacing,
-                          decoration: widget.wavyUnderline
-                              ? TextDecoration.underline
-                              : TextDecoration.none,
-                          decorationStyle: widget.wavyUnderline
-                              ? TextDecorationStyle.wavy
-                              : TextDecorationStyle.solid,
-                          decorationColor: theme.deepGreen,
-                        ),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              widget.uppercaseLabel
+                                  ? widget.label.toUpperCase()
+                                  : widget.label,
+                              softWrap: true,
+                              style: theme.body.copyWith(
+                                color: theme.deepGreen,
+                                fontSize: PaperComponentMetrics
+                                    .paperTextLinkFontSize,
+                                letterSpacing: widget.letterSpacing,
+                                decoration: widget.wavyUnderline
+                                    ? TextDecoration.underline
+                                    : TextDecoration.none,
+                                decorationStyle: widget.wavyUnderline
+                                    ? TextDecorationStyle.wavy
+                                    : TextDecorationStyle.solid,
+                                decorationColor: theme.deepGreen,
+                              ),
+                            ),
+                          ),
+                          if (widget.trailing != null) ...[
+                            const SizedBox(width: AppSpacing.xs),
+                            widget.trailing!,
+                          ],
+                        ],
                       ),
                       if (!widget.wavyUnderline) ...[
                         const SizedBox(

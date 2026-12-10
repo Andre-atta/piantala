@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:isar/isar.dart';
+import 'package:piantala/core/errors/app_exception.dart';
 import 'package:piantala/core/utils/scheduling_engine.dart';
 import 'package:piantala/data/local/collections/species_cache_collection.dart';
 import 'package:piantala/data/local/isar_service.dart';
@@ -63,42 +65,60 @@ class SpeciesRepositoryImpl {
   }
 
   Future<SpeciesCacheCollection> getSpeciesDetails(String pid) async {
-    // 1. Check in cache
     final cached = await _isar.speciesCacheCollections
         .filter()
         .apiIdEqualTo(pid)
         .findFirst();
 
-    // Cache valida solo se il commonName è stato effettivamente risolto
-    // (non è più il pid grezzo come "pilea peperomioides")
-    final cacheIsValid = cached != null &&
+    if (cached != null && cached.commonName == 'Sconosciuto') {
+      await _isar.writeTxn(() async {
+        await _isar.speciesCacheCollections.delete(cached.id);
+      });
+      _logSpeciesLoad(pid, 'removed-placeholder');
+    }
+
+    final resolvedCache = cached != null &&
         cached.commonName != cached.apiId &&
         cached.commonName != 'Sconosciuto';
 
-    if (cacheIsValid) {
+    if (cached != null && resolvedCache) {
       final now = DateTime.now();
       final age = now.difference(cached.cachedAt).inDays;
       if (age < cached.ttlDays) {
+        _logSpeciesLoad(pid, 'cache');
         return cached;
       }
     }
 
-    // 2. Cerca nel catalogo locale
     final localData = await _localCatalogService.getSpeciesDetail(pid);
-
-    // Chiama sempre l'API per avere i dati di cura (min/max lux, temp, ecc.)
-    // anche se abbiamo dati locali — così la scheda è sempre completa.
-    final apiData = await _cloudService.getSpeciesDetail(pid);
-
-    if (localData == null && apiData == null) {
-      // Se fallisce anche l'API (es. 429, no network) usa cache scaduta se esiste
-      if (cached != null) return cached;
-
-      // Fallback estremo: record fittizio
-      return _createFallbackCache(pid);
+    Map<String, dynamic>? apiData;
+    Object? functionError;
+    try {
+      apiData = await _cloudService.getSpeciesDetail(pid);
+    } catch (error) {
+      functionError = error;
     }
 
-    // 3. Costruisci il nuovo oggetto SpeciesCacheCollection unendo le fonti
+    if (localData == null && apiData == null) {
+      if (cached != null && resolvedCache) {
+        _logSpeciesLoad(pid, 'stale-cache', error: functionError);
+        return cached;
+      }
+
+      final error = functionError;
+      _logSpeciesLoad(pid, 'error', error: error);
+      if (error is AppException) throw error;
+      throw const EncyclopediaApiException(
+        'Impossibile caricare i dati della specie.',
+      );
+    }
+
+    final source = [
+      if (localData != null) 'catalog',
+      if (apiData != null) 'function',
+    ].join('+');
+    _logSpeciesLoad(pid, source, error: functionError);
+
     const locale = 'it';
     final localCommonName =
         localData?['commonName'] as Map<String, dynamic>?;
@@ -182,7 +202,6 @@ class SpeciesRepositoryImpl {
       newCache.id = cached.id; // Aggiorniamo l'id per sovrascrivere
     }
 
-    // 4. Salva in Isar
     await _isar.writeTxn(() async {
       await _isar.speciesCacheCollections.put(newCache);
     });
@@ -190,19 +209,19 @@ class SpeciesRepositoryImpl {
     return newCache;
   }
 
-  SpeciesCacheCollection _createFallbackCache(String pid) {
-    return SpeciesCacheCollection()
-      ..apiId = pid
-      ..commonName = pid
-      ..scientificName = pid
-      ..wateringFrequencyDays = 7
-      ..lightRequirement = 'medium'
-      ..humidityRequirement = 'medium'
-      ..needsMisting = false
-      ..directSunTolerance = false
-      ..droughtTolerant = false
-      ..cachedAt = DateTime.now()
-      ..ttlDays = 1; // Riprova presto
+  void _logSpeciesLoad(
+    String pid,
+    String result, {
+    Object? error,
+  }) {
+    assert(() {
+      final exceptionType = error?.runtimeType.toString() ?? 'none';
+      debugPrint(
+        'Species details: species=$pid result=$result '
+        'exception=$exceptionType at=${DateTime.now().toIso8601String()}',
+      );
+      return true;
+    }(), 'Temporary species loading diagnostic');
   }
 
   String _parseLightLux(int? minLux, int? maxLux) {

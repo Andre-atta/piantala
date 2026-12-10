@@ -36,6 +36,10 @@ Eventuali segreti dell'utente vivono SOLO in `flutter_secure_storage`, dietro un
 Si sfruttano le protezioni di Firebase già attive: **Firebase App Check** attivo sui servizi usati e Security Rules sempre attive. Non si aggiungono sistemi di sicurezza paralleli se Firebase già copre il caso.
 Non esistono integrazioni con AI né chiamate AI: sono in backlog (vedi sotto).
 
+I valori (hex, px, rotazioni) in requisiti e messaggi sono misure di riferimento della tavola, non costanti nuove.
+Mappali sui token esistenti (AppColors, AppSpacing, AppStroke, ThemeExtension, file *_metrics.dart). 
+Se un valore non ha un token, fermati e chiedi: non creare costanti. Nel riepilogo elenca ogni costante nuova, o scrivi "nessuna".
+
 ### 1.2 Architettura — Non derogare mai da questi pattern
 
 ```
@@ -296,6 +300,8 @@ Container(color: AppColors.plantGreen)  // costante da app_colors.dart
 Vale anche per i font (mai `fontFamily: 'Delius'` in un widget: si usa il tema) e per le misure (8.3).
 I valori di palette e tipografia sono quelli di `docs/design/art-direction.md` (v2.3.0): se un colore o un font non è lì, non si introduce.
 
+Un colore usato solo per disegnare un'illustrazione (legno, sughero, tracce di una polaroid) può stare in un file <schermata>_palette.dart, con un commento in testa. I colori dell'interfaccia (testo, superfici, pulsanti, bordi) arrivano solo dal tema. Un valore uguale a un token non basta per riusarlo: il token deve avere lo stesso significato. Non si rifattorizzano le schermate in attesa di rifacimento (Enciclopedia, contributi OpenPlantBook).
+
 ### 8.2 Il tema temporale è read-only per i widget
 
 I widget non calcolano mai l'ora corrente per determinare il tema.  
@@ -374,6 +380,7 @@ Questa normalizzazione è esposta dalla property `canonicalSpeciesSlug` in `Plan
 ✅ Tipografia e colori arrivano da un ThemeExtension, non da valori sparsi
 ✅ Il testo scala con le impostazioni di sistema; le altezze sono minimi, non valori fissi
 ✅ Rispettare MediaQuery.disableAnimations
+✅ La card "Mia pianta" si gira con il link accessibile "Gira la scheda"; lo swipe orizzontale cambia pianta e non gira la card. Riutilizzare l'indicatore pagine condiviso in widgets/common.
 ❌ Niente ombre, sfumature, vetro, neumorfismo; niente angoli molto arrotondati
 ❌ Mai un'intera schermata come immagine unica (non scala e blocca il tema temporale)
 ```

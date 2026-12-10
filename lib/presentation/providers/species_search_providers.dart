@@ -31,7 +31,10 @@ Future<Map<String, dynamic>> speciesDetails(
 ) async {
   final repo = ref.watch(speciesRepositoryProvider);
   final cache = await repo.getSpeciesDetails(apiId);
+  final isStale =
+      DateTime.now().difference(cache.cachedAt).inDays >= cache.ttlDays;
   return {
+    'isStale': isStale,
     'common_name': cache.commonName,
     'scientific_name': cache.scientificName,
     'imageUrl': cache.imageUrl,

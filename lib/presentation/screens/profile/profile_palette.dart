@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:piantala/presentation/widgets/common/paper_component_metrics.dart';
+
 /// Colori della Bacheca che non hanno ancora un token nel tema.
 /// Quando il design si stabilizza, spostarli in `piantala_theme.dart`.
 abstract class ProfilePalette {
@@ -32,7 +34,7 @@ abstract class ProfilePalette {
   static const Color corkDark = Color(0xFF7A5A34);
   static const Color corkShade = Color(0xFF5A3A20);
 
-  static const Color shadowInk = Color(0xFF2F1E10);
+  static const Color shadowInk = PaperComponentMetrics.paperShadowInk;
 
   static const Color tape = Color(0xFFE6DAC0);
   static const Color tapeEdge = Color(0xFFA89268);
