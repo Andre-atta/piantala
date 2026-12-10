@@ -4,7 +4,7 @@ import 'package:piantala/core/theme/app_colors.dart';
 import 'package:piantala/core/theme/build_context_extensions.dart';
 import 'package:piantala/l10n/app_localizations.dart';
 import 'package:piantala/presentation/screens/home/home_metrics.dart';
-import 'package:piantala/presentation/screens/home/widgets/room_page_indicator.dart';
+import 'package:piantala/presentation/widgets/common/room_page_indicator.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({
